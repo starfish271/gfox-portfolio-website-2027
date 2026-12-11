@@ -71,7 +71,7 @@
 <rect x="350" y="443.8" width="740" height="52" rx="10" fill="#ffffff" fill-opacity="0.4" id="fill_4"/>
 <g id="span" transform="translate(373 469.8) matrix(0.9962 0.08716 -0.08716 0.9962 0 0) translate(-373 -469.8)">
 <rect x="359" y="453.8" width="30" height="36" fill="#000000" fill-opacity="0.3" id="shadow_2"/>
-<rect x="358" y="451.8" width="30" height="36" fill="#ff5a1f" id="fill_5"/>
+<rect x="358" y="451.8" width="30" height="36" fill="#F85D8E" id="fill_5"/>
 <text id="text-h" x="365.87" y="476.95" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">H</text>
 </g>
 <g id="span_2" transform="translate(407 469.8) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-407 -469.8)">
@@ -96,12 +96,12 @@
 </g>
 <g id="span_6" transform="translate(561 469.8) matrix(0.99985 -0.01745 0.01745 0.99985 0 0) translate(-561 -469.8)">
 <rect x="547" y="453.8" width="30" height="36" fill="#000000" fill-opacity="0.3" id="shadow_7"/>
-<rect x="546" y="451.8" width="30" height="36" fill="#ff5a1f" id="fill_10"/>
+<rect x="546" y="451.8" width="30" height="36" fill="#F85D8E" id="fill_10"/>
 <text id="text-n" x="553.98" y="476.95" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">N</text>
 </g>
 <g id="span_7" transform="translate(595 469.8) matrix(0.9962 -0.08716 0.08716 0.9962 0 0) translate(-595 -469.8)">
 <rect x="581" y="453.8" width="30" height="36" fill="#000000" fill-opacity="0.3" id="shadow_8"/>
-<rect x="580" y="451.8" width="30" height="36" fill="#ff5a1f" id="fill_11"/>
+<rect x="580" y="451.8" width="30" height="36" fill="#F85D8E" id="fill_11"/>
 <text id="text" x="591.87" y="476.95" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">!</text>
 </g>
 </g>
@@ -114,7 +114,7 @@
 </g>
 <g id="mag_2" transform="translate(552 527.8) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-552 -527.8)">
 <rect x="531" y="508.8" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_10"/>
-<rect x="531" y="505.8" width="42" height="44" rx="6" fill="#ff5a1f" id="fill_13"/>
+<rect x="531" y="505.8" width="42" height="44" rx="6" fill="#F85D8E" id="fill_13"/>
 <text id="text-w_2" x="541.96" y="534.7" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">W</text>
 </g>
 <g id="mag_3" transform="translate(600 527.8) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-600 -527.8)">
@@ -129,7 +129,7 @@
 </g>
 <g id="mag_5" transform="translate(696 527.8) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-696 -527.8)">
 <rect x="675" y="508.8" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_13"/>
-<rect x="675" y="505.8" width="42" height="44" rx="6" fill="#ff5a1f" id="fill_16"/>
+<rect x="675" y="505.8" width="42" height="44" rx="6" fill="#F85D8E" id="fill_16"/>
 <text id="text-t" x="689.64" y="534.7" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">T</text>
 </g>
 <g id="mag_6" transform="translate(744 527.8) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-744 -527.8)">
@@ -196,7 +196,7 @@
 </g>
 <g id="mag_18" transform="translate(864 577.8) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-864 -577.8)">
 <rect x="843" y="558.8" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_26"/>
-<rect x="843" y="555.8" width="42" height="44" rx="6" fill="#ff5a1f" id="fill_29"/>
+<rect x="843" y="555.8" width="42" height="44" rx="6" fill="#F85D8E" id="fill_29"/>
 <text id="text-k" x="857.43" y="584.7" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">K</text>
 </g>
 <g id="mag_19" transform="translate(912 577.8) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-912 -577.8)">
@@ -208,7 +208,7 @@
 <g id="fr__row_3">
 <g id="mag_20" transform="translate(576 627.8) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-576 -627.8)">
 <rect x="555" y="608.8" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_28"/>
-<rect x="555" y="605.8" width="42" height="44" rx="6" fill="#ff5a1f" id="fill_31"/>
+<rect x="555" y="605.8" width="42" height="44" rx="6" fill="#F85D8E" id="fill_31"/>
 <text id="text-z" x="569.66" y="634.7" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">Z</text>
 </g>
 <g id="mag_21" transform="translate(624 627.8) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-624 -627.8)">
@@ -228,7 +228,7 @@
 </g>
 <g id="mag_24" transform="translate(768 627.8) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-768 -627.8)">
 <rect x="747" y="608.8" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_32"/>
-<rect x="747" y="605.8" width="42" height="44" rx="6" fill="#ff5a1f" id="fill_35"/>
+<rect x="747" y="605.8" width="42" height="44" rx="6" fill="#F85D8E" id="fill_35"/>
 <text id="text-b" x="761.72" y="634.7" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">B</text>
 </g>
 <g id="mag_25" transform="translate(816 627.8) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-816 -627.8)">
@@ -250,7 +250,7 @@
 </g>
 <g id="mag_28" transform="translate(648 677.8) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-648 -677.8)">
 <rect x="627" y="658.8" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_36"/>
-<rect x="627" y="655.8" width="42" height="44" rx="6" fill="#ff5a1f" id="fill_39"/>
+<rect x="627" y="655.8" width="42" height="44" rx="6" fill="#F85D8E" id="fill_39"/>
 <text id="text_3" x="642.7" y="684.7" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">?</text>
 </g>
 <g id="mag_29" transform="translate(696 677.8) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-696 -677.8)">

@@ -2,7 +2,7 @@
 
 A one-page portfolio in three sections:
 
-1. **Hero**: big name, a cutout photo, a short intro, and a time-of-day slider (sunrise → day → sunset → night) next to the lights switch
+1. **Hero**: big name, a short intro, a time-of-day slider (sunrise → day → sunset → night) next to the lights switch, and an interactive photo: its edge tiles dissolve into the page colour, hovering the dome leaves an ASCII dot trail, hovering you turns you into ASCII and you jump, and the hole glows as you get closer (click it for About)
 2. **Zine**: projects as spreads in a flip book; scrolling turns the pages
 3. **My World**: keep scrolling past the zine and the camera pulls back from the zine on my table out to a two-story loft. Everything in it is clickable.
 
@@ -53,7 +53,7 @@ Almost everything lives in two files:
 | Name, intro, tagline, email, socials | `js/projects.js` → `SITE` |
 | Zine spreads | `js/projects.js` → `PROJECTS` |
 | **Everything in the room** (project cards, stair links, TV channels, gallery frames, tapestry, rack, wall words, positions, 3D scans) | `js/content.js` |
-| Your hero photo | Save a **transparent PNG cutout** as `assets/img/hero.png`, then change the `<img src>` in `index.html` |
+| Your hero photo | `assets/img/hero/hero-plate.webp` (background, hole see-through) + `hero-me.webp` (just you). How they were made: `tools/hero-photo/`. Effects + hole position: top of `js/hero.js` |
 | Pictures in a card | `images: ['assets/img/wings-1.jpg', ...]` on that project |
 | A video in a card | `video: 'https://youtu.be/…'` (YouTube, Vimeo or an `.mp4`) |
 | Interactive demos (e.g. Mochi) | `demos: [{ label: 'Play', url: 'https://…' }]` |
@@ -116,7 +116,8 @@ The admin and blog pages are hidden from search engines, but anyone with the URL
 ```
 index.html            page structure
 css/style.css         all styles (+ css/pages.css for about/blog/admin)
-js/main.js            hero, cursor, time of day, zine hookup, loads the room
+js/main.js            hero parallax, cursor, time of day, zine hookup, loads the room
+js/hero.js            the interactive hero photo (tiles, ASCII hover, jump, hole light)
 js/zine.js            the flip book
 js/window.js          the project card window
 js/content.js         ← everything in the room

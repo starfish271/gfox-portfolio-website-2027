@@ -34,7 +34,7 @@ export const PROJECTS = [
     year: '2025',
     role: 'Lead designer',
     tools: ['Figma', 'Illustrator', 'Procreate'],
-    color: '#ff8a5b',
+    color: '#fb8fb0',
     paper: '#fff1e4',
     blurb: 'A warm, hand-drawn identity for a neighbourhood bakery: logo, packaging, menus and a very smug croissant mascot.',
     notes: ['hand-lettered wordmark', '12 pastry icons', 'packaging system'],

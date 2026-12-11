@@ -242,7 +242,7 @@ export async function initRoom({ openProject, track }) {
       focus(p, c, 'focus', () => P.openFridge({ onType: W.writeFridge, onSent: W.fridgeSent, onClose: goHome }));
     },
     gallery(obj) {
-      const [p, c] = frontOf(W.galleryFrames || obj, new THREE.Vector3(0.08, 0.05, 1).normalize(), 3.3, 0);
+      const [p, c] = frontOf(W.galleryFrames || obj, new THREE.Vector3(0.05, 0.04, 1).normalize(), 4.6, 0);
       focus(p, c, 'gallery', () => { galleryBack = P.backButton('BACK TO ROOM', () => { galleryBack = null; goHome(); }); });
     },
     galleryFrame(id, list) { openProject(id, { list }); },

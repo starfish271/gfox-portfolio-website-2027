@@ -128,7 +128,7 @@ export function openTv({ onClose, onChannel }) {
 }
 
 /* ---------- fridge magnet keyboard ---------- */
-const MAGNET_COLORS = ['#ff5a1f', '#f2c94c', '#7aa7ff', '#5fd3b4', '#ff8fb1', '#b38cff'];
+const MAGNET_COLORS = ['#F85D8E', '#f2c94c', '#7aa7ff', '#5fd3b4', '#ff8fb1', '#b38cff'];
 export function magnetColor(ch, k) { return MAGNET_COLORS[(ch.charCodeAt(0) * 7 + k * 3) % MAGNET_COLORS.length]; }
 
 export function openFridge({ onType, onClose, onSent }) {

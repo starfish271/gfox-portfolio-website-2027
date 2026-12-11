@@ -2,6 +2,7 @@ import { SITE } from './projects.js';
 import { ROOM_PROJECTS, STAIRS } from './content.js';
 import { initZine } from './zine.js';
 import { openProject } from './window.js';
+import { initHero } from './hero.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -62,6 +63,7 @@ addEventListener('cursor:label', (e) => { roomLabel = e.detail || ''; setLabel(r
 
 /* ---------- hero: mouse parallax + scroll drift ---------- */
 const photo = $('#heroPhoto');
+initHero({ root: photo, link: $('#heroHole'), reduced }).catch((e) => console.warn('hero photo', e));
 const title = $('.hero__title');
 let mx = 0, my = 0, pmx = 0, pmy = 0;
 addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });

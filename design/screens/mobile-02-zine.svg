@@ -512,7 +512,7 @@
 <g id="face_7">
 <rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_15"/>
 <g clip-path="url(#face-clip_7)"><g id="page_7">
-<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#ff5a1f" id="fill_16"/>
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#F85D8E" id="fill_16"/>
 <g id="grain_7" opacity="0.35">
 <image id="bg-image_7" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
 </g>

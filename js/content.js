@@ -159,12 +159,12 @@ export const ROOM_PROJECTS = [
 
   /* --- gallery wall (visual art + digital design) --- */
   {
-    id: 'symphony-zine', title: 'Symphony Zine', kind: 'Zine / visual art', year: '2026', color: '#ff8a5b', paper: '#fff1e4',
+    id: 'symphony-zine', title: 'Symphony Zine', kind: 'Zine / visual art', year: '2026', color: '#fb8fb0', paper: '#fff1e4',
     blurb: 'PLACEHOLDER', details: { overview: 'PLACEHOLDER overview.', process: [], outcome: '', links: [] },
   },
   {
     id: 'lyric-zine', title: 'Expressive Type Booklet', kind: 'Lyric zine / typography', year: '2026', tools: ['Illustrator'],
-    color: '#ff5a1f', paper: '#fff1e4',
+    color: '#F85D8E', paper: '#fff1e4',
     blurb: 'An accordion booklet built from the lyrics of "Everybody Wants to Rule the World", using one or two typefaces and a single spot colour.',
     details: { overview: 'PLACEHOLDER overview.', process: [], outcome: '', links: [] },
   },
@@ -183,6 +183,22 @@ export const ROOM_PROJECTS = [
     color: '#5fd3b4', paper: '#e6f8f2',
     blurb: 'A campus courtyard redesigned as a gathering space: sunken seating, LED-lit stairs, solar flowers from recycled plastic and a concrete flower centrepiece.',
     details: { overview: 'PLACEHOLDER overview.', process: [], outcome: '', links: [] },
+  },
+  {
+    id: 'gallery-6', title: 'PLACEHOLDER piece 6', kind: 'Visual art', year: '2026', color: '#b38cff', paper: '#f3edff',
+    blurb: 'PLACEHOLDER: an empty frame on the long gallery wall. Rename it and add an image in GALLERY below.', details: { overview: 'PLACEHOLDER overview.', process: [], outcome: '', links: [] },
+  },
+  {
+    id: 'gallery-7', title: 'PLACEHOLDER piece 7', kind: 'Visual art', year: '2026', color: '#f2c94c', paper: '#fff8df',
+    blurb: 'PLACEHOLDER: an empty frame on the long gallery wall. Rename it and add an image in GALLERY below.', details: { overview: 'PLACEHOLDER overview.', process: [], outcome: '', links: [] },
+  },
+  {
+    id: 'gallery-8', title: 'PLACEHOLDER piece 8', kind: 'Visual art', year: '2026', color: '#ff8fb1', paper: '#fff0f6',
+    blurb: 'PLACEHOLDER: an empty frame on the long gallery wall. Rename it and add an image in GALLERY below.', details: { overview: 'PLACEHOLDER overview.', process: [], outcome: '', links: [] },
+  },
+  {
+    id: 'gallery-9', title: 'PLACEHOLDER piece 9', kind: 'Visual art', year: '2026', color: '#151515', paper: '#f4efe6',
+    blurb: 'PLACEHOLDER: an empty frame on the long gallery wall. Rename it and add an image in GALLERY below.', details: { overview: 'PLACEHOLDER overview.', process: [], outcome: '', links: [] },
   },
 ];
 
@@ -203,21 +219,27 @@ export const STAIRS = [
    src   → an .mp4 in assets/video/ (plays on the TV in the room AND full screen)
    embed → a YouTube / Vimeo link (plays full screen only; the room TV shows the title card) */
 export const TV_CHANNELS = [
-  { title: 'Connection', sub: 'hand-drawn animated short', color: '#ff8a5b', src: '', embed: '' },
+  { title: 'Connection', sub: 'hand-drawn animated short', color: '#fb8fb0', src: '', embed: '' },
   { title: 'Digital Art Game', sub: 'game video', color: '#7aa7ff', src: '', embed: '' },
   { title: 'Summer Road Trip', sub: 'footage edit', color: '#f2c94c', src: '', embed: '' },
   { title: 'Earth Simulator', sub: 'compositing project', color: '#5fd3b4', src: '', embed: '' },
 ];
 
-/* ---------- GALLERY WALL (on the side of the stairs) ----------
+/* ---------- GALLERY WALL (side of the stairs + the wall under the stair top) ----------
    image → a picture for the frame (otherwise a title card is drawn)
    x, y  → where the frame hangs on the wall (metres), w/h → frame size */
 export const GALLERY = [
+  // on the side of the stairs
   { project: 'symphony-zine', image: '', x: -2.45, y: 2.05, w: 0.5, h: 0.66 },
   { project: 'lyric-zine', image: '', x: -1.9, y: 1.95, w: 0.44, h: 0.44 },
   { project: 'social-templates', image: '', x: -2.5, y: 1.36, w: 0.42, h: 0.42 },
   { project: 'packaging', image: '', x: -1.95, y: 1.32, w: 0.42, h: 0.34 },
   { project: 'digital-bloom', image: '', x: -1.42, y: 1.38, w: 0.4, h: 0.44 },
+  // along the wall under the stair top, out to the left wall
+  { project: 'gallery-6', image: '', x: -3.3, y: 1.85, w: 0.6, h: 0.8 },
+  { project: 'gallery-7', image: '', x: -4.2, y: 2.2, w: 0.56, h: 0.42 },
+  { project: 'gallery-8', image: '', x: -4.25, y: 1.48, w: 0.44, h: 0.56 },
+  { project: 'gallery-9', image: '', x: -3.35, y: 1.12, w: 0.42, h: 0.3 },
 ];
 
 /* ---------- TAPESTRY (above the bed) ---------- */

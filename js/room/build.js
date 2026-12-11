@@ -90,7 +90,7 @@ export function buildWorld({ THREE, room, T, hot }) {
   box(room, 10.6, H, 0.3, [edge, wallM, edge, wallM, wallM, wallM], 0, H / 2, -5.15);
   box(room, 0.04, 0.16, 10, '#ffffff', -4.98, 0.08, 0.3);              // skirting
   box(room, 10, 0.16, 0.04, '#ffffff', 0, 0.08, -4.98);
-  box(room, 0.04, 0.16, 3.3, '#ffffff', -4.98, LY + 0.08, -3.3);
+  box(room, 0.04, 0.16, 4.55, '#ffffff', -4.98, LY + 0.08, -2.675);
   box(room, 10, 0.16, 0.04, '#ffffff', 0, LY + 0.08, -4.98);
 
   // loft slab
@@ -98,31 +98,24 @@ export function buildWorld({ THREE, room, T, hot }) {
   loftTop.map.repeat.set(2, 0.7);
   const loftSide = std('#f3ece1');
   box(room, 10, 0.25, 3.4, [loftSide, loftSide, loftTop, std('#efe7da'), loftSide, loftSide], 0, LY - 0.125, -3.3);
-  deco(box(room, 10, 0.04, 0.04, INK, 0, LY, LZ));
-  box(room, 0.14, LY - 0.25, 0.14, '#f3ece1', 1.45, (LY - 0.25) / 2, LZ - 0.08);
-  box(room, 0.14, LY - 0.25, 0.14, '#f3ece1', 4.86, (LY - 0.25) / 2, LZ - 0.08);
-  // railing (thin, so it never blocks clicks)
-  const rail = new THREE.Group(); room.add(rail);
-  const railRun = (x0, x1) => {
-    box(rail, x1 - x0, 0.035, 0.035, INK, (x0 + x1) / 2, LY + 0.86, LZ - 0.05);
-    for (let x = x0; x <= x1 + 0.01; x += (x1 - x0) / Math.max(1, Math.round((x1 - x0) / 0.55))) box(rail, 0.025, 0.86, 0.025, INK, x, LY + 0.43, LZ - 0.05);
-  };
-  railRun(-4.95, SX0 - STEPS * RUN - 0.06);
-  railRun(SX0 - (STEPS - 1.5) * RUN, 4.95);
-  deco(rail);
-
+  // stair top + its supporting wall run all the way to the left wall (no railing, no columns)
+  const TOPX = SX0 - STEPS * RUN;   // where the last step ends
+  const landTop = texMat(T.floorTex()); landTop.map.repeat.set(0.65, 0.25);
+  box(room, TOPX + 5, LY, SD, [loftSide, loftSide, landTop, loftSide, loftSide, loftSide], (TOPX - 5) / 2, LY / 2, SZ);
+  deco(box(room, 10 - (TOPX + 5), 0.04, 0.04, INK, (TOPX + 5) / 2, LY, LZ));
+  deco(box(room, TOPX + 5, 0.04, 0.04, INK, (TOPX - 5) / 2, LY, SZ + SD / 2));
   /* ---------- practical lights (string lights, lamps) ---------- */
   const practicals = [];
   const bulbs = [];
   {
     const g = new THREE.Group(); room.add(g);
-    const cols = ['#ffd27a', '#ff8a5b', '#fff1c4', '#ff8fb1'];
+    const cols = ['#ffd27a', '#fb8fb0', '#fff1c4', '#ff8fb1'];
     for (let i = 0; i <= 44; i++) {
-      const x = -4.9 + (i / 44) * 9.8, seg = ((x + 4.9) % 1.4) / 1.4;
-      const y = LY + 1.05 - Math.sin(seg * Math.PI) * 0.14;
+      const x = -2.7 + (i / 44) * 7.6, seg = ((x + 2.7) % 1.27) / 1.27;
+      const y = LY - 0.3 - Math.sin(seg * Math.PI) * 0.16;
       const m = new THREE.MeshStandardMaterial({ color: cols[i % 4], emissive: cols[i % 4], emissiveIntensity: 0.2 });
       bulbs.push(m);
-      mesh(new THREE.SphereGeometry(0.035, 10, 8), m, x, y, LZ - 0.02, g).castShadow = false;
+      mesh(new THREE.SphereGeometry(0.035, 10, 8), m, x, y, LZ + 0.06, g).castShadow = false;
     }
     deco(g);
     const fillLoft = new THREE.PointLight('#ffcf9a', 0, 9, 1.4); fillLoft.position.set(-0.5, 4.3, -2.6); room.add(fillLoft);
@@ -221,7 +214,7 @@ export function buildWorld({ THREE, room, T, hot }) {
   cyl(room, 0.025, 0.025, 2.15, INK, tapPos.x, tapPos.y + 0.04, tapPos.z + 0.04).rotation.z = Math.PI / 2;
   const ledC = T.makeCanvas(1024, 768), ledX = ledC.getContext('2d');
   ledX.fillStyle = '#000'; ledX.fillRect(0, 0, 1024, 768);
-  const ledCols = ['#ff8a5b', '#f2c94c', '#7aa7ff', '#ff8fb1', '#5fd3b4'];
+  const ledCols = ['#fb8fb0', '#f2c94c', '#7aa7ff', '#ff8fb1', '#5fd3b4'];
   for (let gy = 0; gy < 3; gy++) for (let gx = 0; gx < 12; gx++) { ledX.fillStyle = ledCols[(gx + gy) % 5]; ledX.shadowColor = ledX.fillStyle; ledX.shadowBlur = 24; ledX.beginPath(); ledX.arc(110 + gx * 73, 495 + gy * 70, 14, 0, 7); ledX.fill(); }
   const tapTex = new THREE.CanvasTexture(T.tapestryCanvas(0)); tapTex.colorSpace = THREE.SRGBColorSpace; tapTex.anisotropy = 8;
   const ledTex = new THREE.CanvasTexture(ledC); ledTex.colorSpace = THREE.SRGBColorSpace;
@@ -420,7 +413,7 @@ export function buildWorld({ THREE, room, T, hot }) {
     deco(box(g, 0.03, 0.03, SD, INK, SX0 - i * RUN - 0.005, h, SZ));
     const s = C.STAIRS[i];
     if (!s) continue;
-    const lm = new THREE.MeshStandardMaterial({ map: T.stairLabelTex(s.label), emissive: '#ff5a1f', emissiveIntensity: 0, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 });
+    const lm = new THREE.MeshStandardMaterial({ map: T.stairLabelTex(s.label), emissive: '#F85D8E', emissiveIntensity: 0, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 });
     const label = mesh(new THREE.PlaneGeometry(SD - 0.06, RISE - 0.04), lm, SX0 - i * RUN + 0.003, i * RISE + RISE / 2, SZ, g);
     label.rotation.y = Math.PI / 2; label.castShadow = false;
     hot(g, {
@@ -437,7 +430,7 @@ export function buildWorld({ THREE, room, T, hot }) {
     const s = new THREE.Shape();
     s.moveTo(SX0, 0);
     for (let i = 0; i < STEPS; i++) { s.lineTo(SX0 - i * RUN, (i + 1) * RISE); s.lineTo(SX0 - (i + 1) * RUN, (i + 1) * RISE); }
-    s.lineTo(SX0 - STEPS * RUN, 0); s.closePath();
+    s.lineTo(-4.99, LY); s.lineTo(-4.99, 0); s.closePath();
     const wall = mesh(new THREE.ShapeGeometry(s), std('#dfe6d6'), 0, 0, SZ + SD / 2 + 0.004, gallery);
     wall.castShadow = false;
     const frames = new THREE.Group(); gallery.add(frames); W.galleryFrames = frames;
@@ -473,7 +466,7 @@ export function buildWorld({ THREE, room, T, hot }) {
     box(p, 1.8, 0.56, 0.22, fabric, 0, 0.62, -0.32);
     [-0.92, 0.92].forEach((x) => box(p, 0.18, 0.56, 0.85, fabric, x, 0.36, 0));
     [[-0.8, -0.35], [0.8, -0.35], [-0.8, 0.35], [0.8, 0.35]].forEach(([x, z]) => cyl(p, 0.03, 0.02, 0.08, woodDark, x, 0.04, z, 8));
-    ball(p, 0.17, '#ff5a1f', -0.62, 0.68, -0.12, [1, 1, 0.45]).rotation.z = 0.3; // throw pillow
+    ball(p, 0.17, '#F85D8E', -0.62, 0.68, -0.12, [1, 1, 0.45]).rotation.z = 0.3; // throw pillow
   });
   slot('mochi', (p, g) => {
     const white = std('#fffaf3', { roughness: 0.95 });
@@ -490,7 +483,7 @@ export function buildWorld({ THREE, room, T, hot }) {
   slot('sideTableR', (p) => tableShape(p, { w: 0.46, d: 0.46, h: 0.52 }));
   slot('zineTable', (p) => {
     tableShape(p, { w: 1.5, d: 0.5, h: 0.74 });
-    ['#ff5a1f', '#7aa7ff', '#f2c94c', '#151515'].forEach((c, i) => box(p, 0.06, 0.26, 0.34, c, -0.55 + i * 0.07, 0.38, 0));
+    ['#F85D8E', '#7aa7ff', '#f2c94c', '#151515'].forEach((c, i) => box(p, 0.06, 0.26, 0.34, c, -0.55 + i * 0.07, 0.38, 0));
   });
   const zine = slot('zine', (p, g) => {
     const cover = T.zineCoverTex();
@@ -534,7 +527,7 @@ export function buildWorld({ THREE, room, T, hot }) {
   function drawTv(t) {
     const c = C.TV_CHANNELS[tvCh], w = 512, h = 288, x = tvX;
     x.fillStyle = c.color; x.fillRect(0, 0, w, h);
-    const bars = ['#fff', '#f2c94c', '#5fd3b4', '#7aa7ff', '#ff8fb1', '#ff5a1f', '#151515'];
+    const bars = ['#fff', '#f2c94c', '#5fd3b4', '#7aa7ff', '#ff8fb1', '#F85D8E', '#151515'];
     bars.forEach((b, i) => { x.fillStyle = b; x.globalAlpha = 0.25; x.fillRect((i * w) / 7, 0, w / 7, h * 0.18); });
     x.globalAlpha = 1; x.fillStyle = '#151515';
     x.font = `700 20px ${T.FONT.mono}`; x.fillText(`CH ${String(tvCh + 1).padStart(2, '0')}  ▶ ON LOOP`, 22, h * 0.32);
@@ -555,7 +548,7 @@ export function buildWorld({ THREE, room, T, hot }) {
   {
     const g = new THREE.Group(); g.position.set(-4.0, 0, -4.72); room.add(g);
     box(g, 1.7, 1.9, 0.5, '#f3ece1', 0, 0.95, 0);
-    const r = T.rng(30), cols = ['#ff5a1f', '#151515', '#7aa7ff', '#f2c94c', '#e8b4a0', '#5fd3b4'];
+    const r = T.rng(30), cols = ['#F85D8E', '#151515', '#7aa7ff', '#f2c94c', '#e8b4a0', '#5fd3b4'];
     [0.45, 1.05, 1.62].forEach((y) => { let x = -0.75; while (x < 0.7) { const w = 0.05 + r() * 0.05, h = 0.32 + r() * 0.16; box(g, w, h, 0.36, cols[Math.floor(r() * 6)], x + w / 2, y - 0.22 + h / 2, 0.05); x += w + 0.01; } });
   }
 
@@ -570,11 +563,11 @@ export function buildWorld({ THREE, room, T, hot }) {
     box(p, 0.5, 0.02, 0.36, '#9aa3ab', 0.45, 0.93, 0.03);
     cyl(p, 0.015, 0.015, 0.28, '#c9c9c9', 0.45, 1.07, -0.18, 8);
     box(p, 1.5, 0.04, 0.26, wood, -0.2, 1.6, -0.17);
-    ['#ff5a1f', '#f2c94c', '#ffffff', '#5fd3b4'].forEach((c, i) => cyl(p, 0.06, 0.06, 0.18, c, -0.75 + i * 0.22, 1.71, -0.17, 14));
+    ['#F85D8E', '#f2c94c', '#ffffff', '#5fd3b4'].forEach((c, i) => cyl(p, 0.06, 0.06, 0.18, c, -0.75 + i * 0.22, 1.71, -0.17, 14));
     ball(p, 0.13, '#ffffff', -0.55, 0.98, 0.05, [1, 0.45, 1]);
-    ['#ff5a1f', '#f2c94c', '#ff8fb1'].forEach((c, i) => ball(p, 0.05, c, -0.6 + i * 0.05, 1.04, 0.05 + (i % 2) * 0.04));
+    ['#F85D8E', '#f2c94c', '#ff8fb1'].forEach((c, i) => ball(p, 0.05, c, -0.6 + i * 0.05, 1.04, 0.05 + (i % 2) * 0.04));
     cyl(p, 0.008, 0.008, 0.45, INK, -0.1, 2.42, 0.32, 6);
-    const shade = cyl(p, 0.04, 0.17, 0.16, '#ff5a1f', -0.1, 2.15, 0.32, 20);
+    const shade = cyl(p, 0.04, 0.17, 0.16, '#F85D8E', -0.1, 2.15, 0.32, 20);
     const bulbM = new THREE.MeshStandardMaterial({ color: '#fff3d0', emissive: '#ffd27a', emissiveIntensity: 0.2 });
     ball(p, 0.05, bulbM, -0.1, 2.08, 0.32);
     const pl = new THREE.PointLight('#ffd27a', 0, 6, 1.5); pl.position.set(-0.1, 2.0, 0.4); p.add(pl);
@@ -617,7 +610,7 @@ export function buildWorld({ THREE, room, T, hot }) {
     W.freezer = door;
     // a polaroid + a couple of magnets on the lower door
     const pol = mesh(new THREE.PlaneGeometry(0.2, 0.24), std('#ffffff'), 0.15, 0.95, 0.353, p); pol.rotation.z = 0.12;
-    mesh(new THREE.PlaneGeometry(0.16, 0.15), std('#ff8a5b'), 0.15, 0.97, 0.354, p).rotation.z = 0.12;
+    mesh(new THREE.PlaneGeometry(0.16, 0.15), std('#fb8fb0'), 0.15, 0.97, 0.354, p).rotation.z = 0.12;
     hot(g, {
       key: 'fridge', tip: 'My fridge · leave me a note in magnets', cursor: 'leave a note',
       click: () => A.fridge(),
@@ -633,7 +626,7 @@ export function buildWorld({ THREE, room, T, hot }) {
     box(p, 2.2, 0.9, 0.62, '#f7f3ec', 0, 0.45, 0);
     box(p, 2.34, 0.05, 0.74, INK, 0, 0.925, 0);
     [-0.5, 0.5].forEach((x) => {
-      cyl(p, 0.2, 0.2, 0.06, '#ff5a1f', x, 0.7, 0.72, 20);
+      cyl(p, 0.2, 0.2, 0.06, '#F85D8E', x, 0.7, 0.72, 20);
       [0, 2.1, 4.2].forEach((a) => { const l = cyl(p, 0.015, 0.015, 0.7, INK, x + Math.cos(a) * 0.13, 0.35, 0.72 + Math.sin(a) * 0.13, 6); l.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); });
     });
   });

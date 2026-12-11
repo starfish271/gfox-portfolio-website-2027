@@ -36,7 +36,7 @@ function render(p) {
   const imgs = p.images && p.images.length ? p.images.slice(0, 3) : [null, null, null];
   const soon = p.status === 'coming soon';
   body.innerHTML = `
-    <div class="pw-hero" style="background:${esc(p.color || '#ff5a1f')}"><div class="ph"></div>
+    <div class="pw-hero" style="background:${esc(p.color || '#F85D8E')}"><div class="ph"></div>
       ${p.status ? `<span class="pw-status">${esc(p.status)}</span>` : ''}
       <h2 id="pwinTitle">${esc(p.title)}</h2><p>${esc(p.kind)}</p></div>
     ${soon ? `<div class="pw-sec"><p>${esc(p.blurb)}</p></div>` : `
@@ -49,7 +49,7 @@ function render(p) {
     <div class="pw-sec"><h3>Overview</h3><p>${esc(d.overview || p.blurb)}</p></div>
     ${p.video ? '' : `<div class="pw-gallery">
       ${imgs.map((src, k) => src ? `<div><img src="${esc(src)}" alt="" loading="lazy"></div>`
-        : `<div style="background:${k ? esc(p.paper || '#f4efe6') : esc(p.color || '#ff5a1f')}"><span>image ${k + 1}</span></div>`).join('')}
+        : `<div style="background:${k ? esc(p.paper || '#f4efe6') : esc(p.color || '#F85D8E')}"><span>image ${k + 1}</span></div>`).join('')}
     </div>`}
     ${p.demos && p.demos.length ? `<div class="pw-sec"><h3>Try it</h3>
       <div class="pw-demotabs">${p.demos.map((x, k) => `<button class="pill" data-demo="${k}"><span data-roll>${esc(x.label)}</span></button>`).join('')}</div>

@@ -63,9 +63,10 @@
 
       <a class="pill pill--big hero__cta" href="#zine" data-cursor="let's go"><span data-roll>ENTER ↓</span></a>
 
-      <!-- Replace with a transparent PNG cutout of you: assets/img/hero.png -->
+      <!-- The hero photo is drawn by js/hero.js (assets/img/hero/). The image below is only a fallback. -->
       <div class="hero__photo" id="heroPhoto">
-        <img src="assets/img/hero-placeholder.svg" alt="Gwyn" draggable="false">
+        <a class="hero__hole" id="heroHole" href="about.html" data-cursor="about me ↗" aria-label="About me"></a>
+        <noscript><img src="assets/img/hero/hero-plate.webp" alt="Gwyn reaching up toward a hole in a rainbow-tiled dome"></noscript>
       </div>
 
       <div class="hero__strip">

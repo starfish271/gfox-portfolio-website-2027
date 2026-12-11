@@ -8,7 +8,7 @@ export const FONT = {
   mono: '"Space Mono", ui-monospace, monospace',
   hand: '"Permanent Marker", cursive',
 };
-export const INK = '#0e0e0e', ACCENT = '#ff5a1f', PAPER = '#f4efe6';
+export const INK = '#0e0e0e', ACCENT = '#F85D8E', PAPER = '#f4efe6';
 
 export async function loadFonts() {
   await Promise.all([
@@ -189,7 +189,7 @@ export function sheetLayers(w = 768, h = 640) {
   weave(v, '#ff8fb1', '#ff6f9c');               // warm: pink
   // hidden design woven in: a colour block + the word "Hi"
   v.fillStyle = '#ffd34d'; v.fillRect(0, h * 0.72, w, h * 0.1);
-  v.fillStyle = '#ff5a1f'; v.fillRect(0, h * 0.82, w, h * 0.05);
+  v.fillStyle = '#F85D8E'; v.fillRect(0, h * 0.82, w, h * 0.05);
   v.fillStyle = '#fff3c4'; v.font = `700 ${h * 0.42}px ${FONT.sans}`; v.textBaseline = 'middle';
   const t = 'Hi'; v.fillText(t, (w - v.measureText(t).width) / 2, h * 0.42);
   // folded top band
@@ -202,7 +202,7 @@ export function tapestryCanvas(lit = 0, w = 1024, h = 768) {
   const c = makeCanvas(w, h), x = c.getContext('2d'), r = rng(21);
   x.fillStyle = '#2b2440'; x.fillRect(0, 0, w, h);
   // woven stripes
-  const cols = ['#ff8a5b', '#f2c94c', '#7aa7ff', '#ff8fb1', '#5fd3b4'];
+  const cols = ['#fb8fb0', '#f2c94c', '#7aa7ff', '#ff8fb1', '#5fd3b4'];
   for (let j = 0; j < h; j += 16) { x.fillStyle = cols[(j / 16) % cols.length | 0]; x.globalAlpha = j % 64 < 32 ? 0.18 : 0.08; x.fillRect(0, j, w, 10); }
   x.globalAlpha = 1;
   for (let i = 0; i < w; i += 5) { x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(i, 0, 1, h); }
