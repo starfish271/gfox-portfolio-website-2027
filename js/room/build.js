@@ -571,13 +571,30 @@ export function buildWorld({ THREE, room, T, hot }) {
       box(p, 0.3, 0.018, 0.4, c, -0.28 + (i % 2) * 0.03, 0.155 + i * 0.019, 0.01 * i).rotation.y = (i - 1.5) * 0.12;
     });
   });
+  // the zine, lying face down so its back cover shows (the zine section hands over to it on scroll).
+  // The cover is unlit so it matches the page version exactly.
+  const zineCoverMat = new THREE.MeshBasicMaterial({ map: T.zineBackTex(), toneMapped: false });
+  let zineCoverMesh = null, zineCoverKey = '';
+  W.setZineCover = (canvas, key) => {
+    if (!canvas || key === zineCoverKey) return;
+    zineCoverKey = key;
+    const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    if (zineCoverMat.map) zineCoverMat.map.dispose();
+    zineCoverMat.map = t; zineCoverMat.needsUpdate = true;
+  };
+  // centre of the cover's top face + which way is "up" on it
+  W.zineCover = () => {
+    zineCoverMesh.updateWorldMatrix(true, false);
+    const pos = new THREE.Vector3(0, 0.003, 0).applyMatrix4(zineCoverMesh.matrixWorld);
+    const q = zineCoverMesh.getWorldQuaternion(new THREE.Quaternion());
+    return { pos, up: new THREE.Vector3(0, 0, -1).applyQuaternion(q).setY(0).normalize(), h: 0.42 };
+  };
   const zine = slot('zine', (p, g) => {
-    const cover = T.zineCoverTex();
     const page = std('#fffdf8');
     box(p, 0.3, 0.014, 0.42, page, 0, 0.007, 0);
-    box(p, 0.3, 0.012, 0.42, '#7aa7ff', 0.02, -0.006, 0.03).rotation.y = 0.08; // a second zine underneath
     const hinge = new THREE.Group(); hinge.position.set(-0.15, 0.016, 0); p.add(hinge);
-    box(hinge, 0.3, 0.006, 0.42, [page, page, texMat(cover), page, page, page], 0.15, 0, 0);
+    zineCoverMesh = box(hinge, 0.3, 0.006, 0.42, [page, page, zineCoverMat, page, page, page], 0.15, 0, 0);
+    zineCoverMesh.userData.noGlow = true;
     hot(g, {
       key: 'zine', tip: 'The zine · click to flip through it', cursor: 'read me',
       click: () => A.zine(),

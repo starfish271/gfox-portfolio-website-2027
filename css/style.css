@@ -113,8 +113,14 @@ body.ready .hero__photo img,body.ready .hero__canvas{opacity:1;transform:none}
 body.ready .strip__line{width:clamp(50px,6vw,120px)}
 
 /* ---------- ZINE ---------- */
-.zine{position:relative;background:var(--paper);transition:background .5s}
-.zine__sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:96px var(--pad) 28px;overflow:hidden}
+.zine{position:relative;z-index:2;--zf:0}
+/* the paper lives on the sticky panel so it can fade away and show the 3D room (sitting underneath) */
+.zine__sticky:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);transition:background .5s;opacity:clamp(0,calc(1 - var(--zf) * 1.8),1)}
+.zine__head,.zine__ctrl{opacity:clamp(0,calc(1 - var(--zf) * 3.2),1)}
+/* the book itself stays exactly where it is, then hands over to the identical 3D zine underneath */
+.zine .book-wrap{opacity:clamp(0,calc(3 - var(--zf) * 3.4),1)}
+.zine.is-gone .zine__sticky{pointer-events:none}
+.zine__sticky{position:sticky;z-index:0;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:96px var(--pad) 28px;overflow:hidden}
 .zine__head,.zine__ctrl{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .book-wrap{min-width:0;display:flex;align-items:center;justify-content:center;perspective:2600px;min-height:0}
 .book{position:relative;width:var(--bw,900px);height:var(--bh,630px);transform:translateX(var(--shift,0%));font-size:var(--bf,15px);transform-style:preserve-3d}
@@ -175,8 +181,10 @@ body.ready .strip__line{width:clamp(50px,6vw,120px)}
 
 /* ---------- WORLD (3D room) ---------- */
 /* the stage sticks while you scroll; the camera pulls back from the zine to the whole loft */
-.world{position:relative;background:var(--bg)}
-.world__track{position:relative;height:250svh}
+/* the room slides in underneath the end of the zine: it shows through as the zine page fades */
+.world{position:relative;z-index:1;background:var(--bg);margin-top:-200svh}
+.world__anchor{position:absolute;left:0;top:235svh;width:1px;height:1px}
+.world__track{position:relative;height:340svh}
 .world__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,var(--stage-a,#fff3e8),var(--stage-b,#f1d9c6))}
 #worldCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .world__loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 13px var(--sans);text-transform:uppercase;transition:opacity .6s;pointer-events:none}

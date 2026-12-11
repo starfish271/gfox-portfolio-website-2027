@@ -130,7 +130,7 @@ function findInRoom(key) {
   $('#world').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   pendingFocus = key;
 }
-initZine({ onOpen: (id) => openProject(id), onFind: findInRoom });
+const zineApi = initZine({ onOpen: (id) => openProject(id), onFind: findInRoom });
 
 /* ---------- list view (accessible fallback for the room) ---------- */
 const roomIds = ROOM_PROJECTS.filter((p) => p.status !== 'coming soon').map((p) => p.id);
@@ -158,7 +158,7 @@ const io = new IntersectionObserver(async (entries) => {
   io.disconnect();
   try {
     const m = await import('./room/index.js');
-    room = await m.initRoom({ openProject, track: $('#worldTrack') });
+    room = await m.initRoom({ openProject, track: $('#worldTrack'), zineInfo: zineApi && zineApi.backCoverInfo });
     // "find it in my room" from the zine waits until the camera has arrived
     setInterval(() => { if (pendingFocus && room.mode === 'explore' && room.focusThing(pendingFocus)) pendingFocus = null; }, 300);
   } catch (err) {
@@ -167,4 +167,4 @@ const io = new IntersectionObserver(async (entries) => {
     $('.world__list').open = true;
   }
 }, { rootMargin: '900px 0px' });
-io.observe($('#world'));
+io.observe($('#worldSection'));

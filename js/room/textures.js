@@ -438,6 +438,22 @@ export function stairLabelTex(label, w = 512, h = 128) {
 }
 
 /* ---------- zine cover ---------- */
+// the zine lies face down on the coffee table: this is its back cover (replaced at runtime by a
+// picture of the real back cover from the zine section, so the hand-off matches exactly)
+export function zineBackTex() {
+  return canvasTex(512, 720, (x, w, h) => {
+    x.fillStyle = '#111'; x.fillRect(0, 0, w, h);
+    const em = w / 31;
+    x.fillStyle = '#fff'; x.textBaseline = 'middle';
+    x.font = `600 ${em * 4}px ${FONT.sans}`;
+    tracked(x, 'thanks', em * 2.2, h / 2 - em * 4.6, -em * 0.28);
+    tracked(x, 'for reading', em * 2.2, h / 2 - em * 1.2, -em * 0.28);
+    x.font = `italic 400 ${em * 1.4}px ${FONT.serif}`; x.fillText('the real stuff lives in my room →', em * 2.2, h / 2 + em * 1.6);
+    x.strokeStyle = '#fff'; x.lineWidth = em * 0.1;
+    x.beginPath(); (x.roundRect ? x.roundRect(em * 2.2, h / 2 + em * 3.1, em * 6.2, em * 1.7, em * 0.85) : x.rect(em * 2.2, h / 2 + em * 3.1, em * 6.2, em * 1.7)); x.stroke();
+    x.font = `500 ${em}px ${FONT.sans}`; x.fillText('COME IN ↓', em * 2.9, h / 2 + em * 3.95);
+  });
+}
 export function zineCoverTex() {
   return canvasTex(512, 700, (x, w, h) => {
     x.fillStyle = ACCENT; x.fillRect(0, 0, w, h);

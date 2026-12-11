@@ -89,8 +89,10 @@ export function initZine({ onOpen, onFind }) {
   }
   window.dispatchEvent(new Event('roll:refresh'));
 
-  // scroll length: one screen per leaf + a little rest at the start and end
-  section.style.height = (n + 1.4) * 100 + 'svh';
+  // scroll length: one screen per leaf + a little rest at the start and end, plus one last screen where
+  // the page fades away to show the same zine lying on the coffee table in my 3D room (see the room intro)
+  section.style.height = (n + 2.4) * 100 + 'svh';
+  const flipLen = () => section.offsetHeight - innerHeight * 2;
 
   function size() {
     const r = wrap.getBoundingClientRect();
@@ -103,7 +105,11 @@ export function initZine({ onOpen, onFind }) {
   let p = 0;
   function progress() {
     const r = section.getBoundingClientRect();
-    const total = section.offsetHeight - innerHeight;
+    const total = flipLen();
+    // fade-out screen: 0 → 1 once the book is done
+    const f = clamp((-r.top - total) / innerHeight, 0, 1);
+    section.style.setProperty('--zf', f.toFixed(3));
+    section.classList.toggle('is-gone', f > 0.9);
     const raw = clamp(-r.top / total, 0, 1) * n;
     const k = Math.floor(raw), fr = raw - k;
     // hold each spread for a moment, then turn the page
@@ -134,7 +140,7 @@ export function initZine({ onOpen, onFind }) {
 
   function goTo(spread) {
     spread = clamp(spread, 0, n);
-    const total = section.offsetHeight - innerHeight;
+    const total = flipLen();
     // land in the middle of a spread's "rest" window
     const t = spread === 0 ? 0 : (spread - 1 + 0.9) / n;
     scrollTo({ top: section.offsetTop + total * Math.min(1, t), behavior: 'smooth' });
@@ -166,4 +172,55 @@ export function initZine({ onOpen, onFind }) {
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { render(); ticking = false; }); } }, { passive: true });
   addEventListener('resize', () => { size(); render(); });
   size(); render();
+
+  /* the hand-off to the 3D room: where the closed back cover sits on the (stuck) zine panel, and a
+     picture of it drawn from its live layout, so the 3D zine on the coffee table can match it exactly */
+  const sticky = section.querySelector('.zine__sticky');
+  const backFace = leaves[n - 1].back;
+  let snap = null, snapKey = '';
+  function drawBackCover(fr) {
+    const k = Math.min(2, devicePixelRatio || 1) * 1.5;
+    const c = document.createElement('canvas');
+    c.width = Math.round(fr.width * k); c.height = Math.round(fr.height * k);
+    const x = c.getContext('2d'); x.scale(k, k);
+    const page = backFace.querySelector('.backcover');
+    x.fillStyle = getComputedStyle(page).backgroundColor; x.fillRect(0, 0, fr.width, fr.height);
+    const textAt = (el, text, r) => {
+      const cs = getComputedStyle(el);
+      x.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      if ('letterSpacing' in x) x.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+      x.fillStyle = cs.color; x.textBaseline = 'middle';
+      x.fillText(text, r.left - fr.left, r.top - fr.top + r.height / 2);
+    };
+    // headline + line: each text node where the browser laid it out
+    page.querySelectorAll('h3, p').forEach((el) => {
+      el.childNodes.forEach((nd) => {
+        if (nd.nodeType !== 3 || !nd.textContent.trim()) return;
+        const rg = document.createRange(); rg.selectNodeContents(nd);
+        const r = rg.getClientRects()[0]; if (r) textAt(el, nd.textContent.trim(), r);
+      });
+    });
+    // the COME IN pill: outline + its (first) label
+    const pill = page.querySelector('.pill');
+    if (pill) {
+      const pr = pill.getBoundingClientRect(), cs = getComputedStyle(pill), bw = parseFloat(cs.borderTopWidth) || 1.5;
+      x.strokeStyle = cs.color; x.lineWidth = bw;
+      const rx = pr.left - fr.left + bw / 2, ry = pr.top - fr.top + bw / 2, w = pr.width - bw, h = pr.height - bw;
+      x.beginPath(); x.roundRect ? x.roundRect(rx, ry, w, h, h / 2) : x.rect(rx, ry, w, h); x.stroke();
+      const lab = pill.querySelector('.roll > span') || pill.querySelector('span') || pill;
+      const lr = lab.getBoundingClientRect();
+      textAt(pill, lab.textContent.trim(), { left: lr.left, top: pr.top, height: pr.height });
+    }
+    return c;
+  }
+  function backCoverInfo() {
+    const sr = sticky.getBoundingClientRect(), fr = backFace.getBoundingClientRect();
+    if (progress() < n - 0.001 || fr.width < 10) return snap && { ...snap.info };
+    const rect = { x: fr.left - sr.left, y: fr.top - sr.top, w: fr.width, h: fr.height };
+    const key = [Math.round(rect.w), Math.round(rect.h), document.body.className].join();
+    if (key !== snapKey) { snapKey = key; snap = { info: { rect, canvas: drawBackCover(fr), key } }; }
+    else snap.info.rect = rect;
+    return { ...snap.info };
+  }
+  return { backCoverInfo };
 }

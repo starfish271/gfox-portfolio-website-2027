@@ -30,7 +30,7 @@ const kfNum = (a, t) => { const i = Math.min(2, Math.floor(t)); return lerp(a[i]
 const kfCol = (a, t, out) => { const i = Math.min(2, Math.floor(t)); return out.set(a[i]).lerp(new THREE.Color(a[i + 1]), t - i); };
 const kfVec = (a, t, out) => { const i = Math.min(2, Math.floor(t)); return out.fromArray(a[i]).lerp(new THREE.Vector3().fromArray(a[i + 1]), t - i); };
 
-export async function initRoom({ openProject, track }) {
+export async function initRoom({ openProject, track, zineInfo }) {
   const stage = document.getElementById('worldStage');
   const canvas = document.getElementById('worldCanvas');
   const tip = document.getElementById('worldTip');
@@ -281,15 +281,30 @@ export async function initRoom({ openProject, track }) {
   let visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { rootMargin: '200px' }).observe(stage);
 
-  /* ---------- scroll: the zine on the table → the whole room ---------- */
+  /* ---------- scroll: the zine page fades to the zine on the table → the whole room ---------- */
+  // start: straight down over the zine on the coffee table, turned and zoomed so it sits exactly where
+  // (and as big as) the closed back cover was on the zine page
+  const Y_UP = new THREE.Vector3(0, 1, 0), FOV0 = 42;
   const zinePose = () => {
-    const z = W.zinePos();
-    return { pos: z.clone().add(new THREE.Vector3(0.32, 1.25, 0.06)), target: z.clone().add(new THREE.Vector3(-0.02, 0, 0)) };
+    const info = zineInfo && zineInfo();
+    const z = W.zineCover();
+    const h = stage.clientHeight, w = stage.clientWidth;
+    let rect = info && info.rect;
+    if (!rect) { const rh = h * 0.62; rect = { x: w / 2 - rh * 0.355, y: h / 2 - rh / 2, w: rh * 0.71, h: rh }; }
+    if (info && info.canvas) W.setZineCover(info.canvas, info.key);
+    const perPx = z.h / rect.h;                                       // metres per screen pixel at the zine
+    const d = (h * perPx) / (2 * Math.tan((FOV0 * Math.PI) / 360));    // distance that makes it that big
+    const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, -1, 0), z.up);
+    const dx = rect.x + rect.w / 2 - w / 2, dy = rect.y + rect.h / 2 - h / 2;
+    const target = z.pos.clone().addScaledVector(right, -dx * perPx).addScaledVector(z.up, dy * perPx);
+    return { pos: target.clone().add(new THREE.Vector3(0, d, 0)), target, up: z.up };
   };
   function scrollProgress() {
     if (!track) return 1;
     const r = track.getBoundingClientRect();
-    return clamp01((innerHeight * 0.15 - r.top) / (innerHeight * 1.05));
+    // first screen: the zine page fades away over the room (camera holds on the zine on the table);
+    // then the camera pulls back to the whole room
+    return clamp01((-r.top - innerHeight) / (innerHeight * 1.2));
   }
 
   /* ---------- edit mode: drag things into place, copy the numbers ---------- */
@@ -309,16 +324,17 @@ export async function initRoom({ openProject, track }) {
     const p = scrollProgress();
     if (mode === 'intro' || (mode === 'explore' && p < 0.995)) {
       if (mode === 'explore') { mode = 'intro'; controls.enabled = false; setHover(null); }
-      if (p !== introP) {
+      if (p !== introP || p === 0) {
         introP = p;
         const e = ease(p), z = zinePose();
         camera.position.lerpVectors(z.pos, HOME.pos, e);
         camTarget.lerpVectors(z.target, HOME.target, e);
-        camera.fov = lerp(42, 30, e); camera.updateProjectionMatrix();
+        camera.up.lerpVectors(z.up, Y_UP, e).normalize();
+        camera.fov = lerp(FOV0, 30, e); camera.updateProjectionMatrix();
       }
       camera.lookAt(camTarget);
       if (p >= 0.995) {
-        mode = 'explore'; camera.fov = 30; camera.updateProjectionMatrix();
+        mode = 'explore'; camera.fov = 30; camera.updateProjectionMatrix(); camera.up.copy(Y_UP);
         camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.enabled = true; introP = -1;
       }
     } else if (tween) {
