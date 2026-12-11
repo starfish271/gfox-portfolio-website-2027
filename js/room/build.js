@@ -116,10 +116,10 @@ export function buildWorld({ THREE, room, T, hot }) {
   const edge = std(INK);
   box(room, 0.3, H, 10.6, [wallM, wallM, edge, wallM, edge, wallM], -5.15, H / 2, 0);
   box(room, 10.6, H, 0.3, [edge, wallM, edge, wallM, wallM, wallM], 0, H / 2, -5.15);
-  box(room, 0.04, 0.16, 10, '#ffffff', -4.98, 0.08, 0.3);              // skirting
-  box(room, 10, 0.16, 0.04, '#ffffff', 0, 0.08, -4.98);
-  box(room, 0.04, 0.16, 4.55, '#ffffff', -4.98, LY + 0.08, -2.675);
-  box(room, 10, 0.16, 0.04, '#ffffff', 0, LY + 0.08, -4.98);
+  box(room, 0.04, 0.16, 10, '#2a292d', -4.98, 0.08, 0.3);              // skirting
+  box(room, 10, 0.16, 0.04, '#2a292d', 0, 0.08, -4.98);
+  box(room, 0.04, 0.16, 4.55, '#2a292d', -4.98, LY + 0.08, -2.675);
+  box(room, 10, 0.16, 0.04, '#2a292d', 0, LY + 0.08, -4.98);
 
   // loft slab
   const loftTop = std('#e8578a');   // covered by the woven carpet (see the loft section)

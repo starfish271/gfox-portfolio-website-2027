@@ -9,6 +9,7 @@ export const FONT = {
   hand: '"Permanent Marker", cursive',
 };
 export const INK = '#0e0e0e', ACCENT = '#F85D8E', PAPER = '#f4efe6';
+export const WALL = '#141316', WALL_INK = '#f7f4ee';   // black walls, white lettering
 
 export async function loadFonts() {
   await Promise.all([
@@ -51,18 +52,18 @@ function measureTracked(x, text, track) { let w = 0; for (const ch of text) w +=
 /* ---------- wall words ---------- */
 export function welcomeTex(lines, sub) {
   return canvasTex(2048, 1024, (x, w, h) => {
-    x.fillStyle = INK; x.textBaseline = 'alphabetic';
+    x.fillStyle = WALL_INK; x.textBaseline = 'alphabetic';
     x.font = `700 250px ${FONT.sans}`;
     tracked(x, lines[0], 40, 270, -16);
-    // line 2: solid black, with two stars
+    // line 2: solid, with two stars
     x.font = `700 330px ${FONT.sans}`;
-    star(x, 120, 470, 62, INK, true); star(x, 270, 500, 46, ACCENT, true);
-    x.fillStyle = INK; tracked(x, lines[1], 360, 620, -20);
+    star(x, 120, 470, 62, WALL_INK, true); star(x, 270, 500, 46, ACCENT, true);
+    x.fillStyle = WALL_INK; tracked(x, lines[1], 360, 620, -20);
     x.font = `italic 400 120px ${FONT.serif}`;
     x.fillText(sub, 46, 800);
   });
 }
-export function wordTex(text, { outline = false, size = 300, color = INK, w = 2048, h = 512, font = FONT.sans, weight = 700, track = -18 } = {}) {
+export function wordTex(text, { outline = false, size = 300, color = WALL_INK, w = 2048, h = 512, font = FONT.sans, weight = 700, track = -18 } = {}) {
   return canvasTex(w, h, (x) => {
     x.font = `${weight} ${size}px ${font}`;
     x.textBaseline = 'middle';
@@ -78,14 +79,14 @@ export function wordTex(text, { outline = false, size = 300, color = INK, w = 20
 // a two-line wall sign with a hand-drawn arrow underneath, pointing right (at the TV)
 export function signTex(lines, { w = 1024, h = 768 } = {}) {
   return canvasTex(w, h, (x) => {
-    x.fillStyle = INK; x.textBaseline = 'alphabetic';
+    x.fillStyle = WALL_INK; x.textBaseline = 'alphabetic';
     const size = 190;
     x.font = `700 ${size}px ${FONT.sans}`;
     const k = Math.min(1, ...lines.map((l) => (w - 40) / measureTracked(x, l, -12)));
     x.font = `700 ${size * k}px ${FONT.sans}`;
     lines.forEach((l, i) => tracked(x, l, 20, 190 + i * size * k * 0.92, -12 * k));
     // arrow: a loose curve swooping right, with an open head
-    x.strokeStyle = INK; x.lineWidth = 22; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.strokeStyle = WALL_INK; x.lineWidth = 22; x.lineCap = 'round'; x.lineJoin = 'round';
     const y0 = 190 + lines.length * size * k * 0.92 + 40;
     x.beginPath(); x.moveTo(120, y0); x.bezierCurveTo(260, y0 + 150, 620, y0 + 170, w - 90, y0 + 70); x.stroke();
     x.beginPath(); x.moveTo(w - 230, y0 + 20); x.lineTo(w - 90, y0 + 70); x.lineTo(w - 200, y0 + 175); x.stroke();
@@ -124,11 +125,11 @@ export function floorTex() {
     }
   }, { repeat: [2, 2] });
 }
-export function wallTex(base = '#fbf6ef') {
+export function wallTex(base = WALL) {
   return canvasTex(512, 512, (x, w, h) => {
     x.fillStyle = base; x.fillRect(0, 0, w, h);
     const r = rng(11);
-    for (let i = 0; i < 2500; i++) { x.fillStyle = `rgba(0,0,0,${r() * 0.025})`; x.fillRect(r() * w, r() * h, 2, 2); }
+    for (let i = 0; i < 2500; i++) { x.fillStyle = `rgba(255,255,255,${r() * 0.02})`; x.fillRect(r() * w, r() * h, 2, 2); }
   }, { repeat: [3, 2] });
 }
 export function woodTex(c1 = '#b9824f', c2 = '#a8723f') {
