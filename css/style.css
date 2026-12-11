@@ -79,6 +79,8 @@ a:hover .roll>span+span,button:hover .roll>span+span{transform:none}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+/* the hero always stays in daylight, lights off (white page, black ink), even though the rest of the site is night */
+.hero{--bg:#ffffff;--ink:#0e0e0e;--paper:#f4efe6;--soft:#8a857c;background:var(--bg);color:var(--ink)}
 .hero__title{position:absolute;left:calc(var(--pad) - .04em);top:13vh;margin:0;z-index:3;font:600 min(15vw,31vh)/.8 var(--sans);letter-spacing:-.075em;display:flex;flex-direction:column;align-items:flex-start}
 .line{display:block;overflow:hidden;padding:0 .06em .06em 0;margin-bottom:-.04em}
 .line__in{display:block;transform:translateY(108%);transition:transform 1.2s var(--ease)}

@@ -64,7 +64,7 @@ export async function initHero({ root, link, meLink, reduced = false }) {
   const glowC = document.createElement('canvas'), gx = glowC.getContext('2d');
 
   function readColours() {
-    const cs = getComputedStyle(document.body);
+    const cs = getComputedStyle(canvas.closest('.hero') || document.body);   // the hero keeps its own (daylight) colours
     bg = rgb(cs.getPropertyValue('--bg') || '#ffffff');
     ink = rgb(cs.getPropertyValue('--ink') || '#0e0e0e');
     night = (bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11) < 110;

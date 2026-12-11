@@ -107,15 +107,17 @@ export async function initRoom({ openProject, track, zineInfo }) {
   let tod = window.__tod ?? 1, todDrawn = -1;
   addEventListener('tod', (e) => { tod = e.detail; });
   const tmpC = new THREE.Color(), tmpV = new THREE.Vector3();
+  // multipliers a local tuning page can change (the site itself just uses these defaults)
+  const TUNE = { ambient: 1, sun: 1, lamps: 1, env: 1, exposure: 1, zoom: 1 };
   function applyTod() {
     hemi.color.copy(kfCol(KF.hemiSky, tod, tmpC));
     hemi.groundColor.copy(kfCol(KF.hemiGround, tod, tmpC));
-    hemi.intensity = kfNum(KF.hemiI, tod);
+    hemi.intensity = kfNum(KF.hemiI, tod) * TUNE.ambient;
     sun.color.copy(kfCol(KF.sunColor, tod, tmpC));
-    sun.intensity = kfNum(KF.sunI, tod);
+    sun.intensity = kfNum(KF.sunI, tod) * TUNE.sun;
     sun.position.copy(kfVec(KF.sunPos, tod, tmpV));
-    scene.environmentIntensity = kfNum(KF.env, tod);
-    W.setPractical(kfNum(KF.practical, tod));
+    scene.environmentIntensity = kfNum(KF.env, tod) * TUNE.env;
+    W.setPractical(kfNum(KF.practical, tod) * TUNE.lamps);
     if (Math.abs(todDrawn - tod) > 0.01) { W.drawSky(tod); todDrawn = tod; }
   }
 
@@ -267,7 +269,7 @@ export async function initRoom({ openProject, track, zineInfo }) {
   function computeHome() {
     const a = camera.aspect;
     const k = a < 1.25 ? Math.pow(1.25 / a, 0.9) : 1;
-    HOME.pos.copy(HOME.target).add(HOME_DIR.clone().multiplyScalar(HOME.dist * k));
+    HOME.pos.copy(HOME.target).add(HOME_DIR.clone().multiplyScalar(HOME.dist * k * TUNE.zoom));
   }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -363,7 +365,14 @@ export async function initRoom({ openProject, track, zineInfo }) {
   }
   tick();
   // handy in the browser console: __room.mode, __room.hots
-  window.__room = { get mode() { return mode; }, state: () => ({ inside, pointerDirty, press: !!press, drag: !!drag }), hots, camera, controls, pickAt, ndc, get hovered() { return hovered; },
+  window.__room = {
+    tune(key, v) {
+      if (!(key in TUNE) || TUNE[key] === v) return;
+      TUNE[key] = v;
+      if (key === 'exposure') renderer.toneMappingExposure = v;
+      if (key === 'zoom') { computeHome(); if (mode === 'explore') { camera.position.copy(HOME.pos); controls.target.copy(HOME.target); } }
+    },
+    get mode() { return mode; }, state: () => ({ inside, pointerDirty, press: !!press, drag: !!drag }), hots, camera, controls, pickAt, ndc, get hovered() { return hovered; },
     snapshot() { renderer.render(scene, camera); return canvas.toDataURL('image/png'); },
     raw() { ray.setFromCamera(ndc, camera); return ray.intersectObject(room, true).slice(0, 4).map((h) => [h.object.geometry.type, +h.distance.toFixed(2), h.object.parent && h.object.parent.name, !!h.object.material.transparent]); } };
 

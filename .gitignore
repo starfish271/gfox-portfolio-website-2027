@@ -2,3 +2,6 @@
 .claude/
 *.blend1
 hero-photo-animation/
+
+# local-only tuning page (sliders), never pushed
+dev/

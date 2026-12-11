@@ -110,19 +110,20 @@ function setTod(t, from) {
   document.body.classList.toggle('lights-off', night);
   ranges.forEach((r) => { if (r !== from) r.value = t; });
   $$('[data-tod-label]').forEach((l) => (l.textContent = NAMES[Math.round(t)]));
-  mode.setAttribute('aria-pressed', night);
-  $('.mode__txt', mode).textContent = night ? 'LIGHTS ON' : 'LIGHTS OFF';
+  if (mode) { mode.setAttribute('aria-pressed', night); $('.mode__txt', mode).textContent = night ? 'LIGHTS ON' : 'LIGHTS OFF'; }
   dispatchEvent(new CustomEvent('tod', { detail: t }));
 }
 ranges.forEach((r) => r.addEventListener('input', () => setTod(+r.value, r)));
-// the switch jumps between day and night, easing through the slider
+// the switch jumps between day and night, easing through the slider (not on the page for now)
 let todAnim = 0;
-mode.addEventListener('click', () => {
+if (mode) mode.addEventListener('click', () => {
   const from = window.__tod, to = from > 2.5 ? 1 : 3, t0 = performance.now(), id = ++todAnim;
   const step = (now) => { if (id !== todAnim) return; const k = Math.min(1, (now - t0) / 900); setTod(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 });
-setTod(1);
+window.__setTod = setTod;   // for local tuning only
+// for now the site is always night, with the room's lights on
+setTod(3);
 
 /* ---------- zine ---------- */
 let room = null, pendingFocus = null;
