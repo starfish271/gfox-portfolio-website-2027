@@ -80,8 +80,9 @@ export function buildWorld({ THREE, room, T, hot }) {
   const INK = '#151515';
 
   /* ---------- shell ---------- */
-  const floorTex = T.floorTex();
-  const side = std('#6b4a35');
+  const TILE = 0.45 * 8;               // one floor texture = 8 tiles of 45 cm
+  const floorTex = T.floorTex(); floorTex.repeat.set(10.6 / TILE, 10.6 / TILE);
+  const side = std('#2a292e');
   box(room, 10.6, 0.36, 10.6, [side, side, texMat(floorTex), side, side, side], 0, -0.18, 0);
   const wallTex = T.wallTex();
   const wallM = texMat(wallTex, { color: '#ffffff' });
@@ -95,12 +96,12 @@ export function buildWorld({ THREE, room, T, hot }) {
 
   // loft slab
   const loftTop = texMat(T.floorTex());
-  loftTop.map.repeat.set(2, 0.7);
+  loftTop.map.repeat.set(10 / TILE, 3.4 / TILE);
   const loftSide = std('#f3ece1');
   box(room, 10, 0.25, 3.4, [loftSide, loftSide, loftTop, std('#efe7da'), loftSide, loftSide], 0, LY - 0.125, -3.3);
   // stair top + its supporting wall run all the way to the left wall (no railing, no columns)
   const TOPX = SX0 - STEPS * RUN;   // where the last step ends
-  const landTop = texMat(T.floorTex()); landTop.map.repeat.set(0.65, 0.25);
+  const landTop = texMat(T.floorTex()); landTop.map.repeat.set((TOPX + 5) / TILE, SD / TILE);
   box(room, TOPX + 5, LY, SD, [loftSide, loftSide, landTop, loftSide, loftSide, loftSide], (TOPX - 5) / 2, LY / 2, SZ);
   deco(box(room, 10 - (TOPX + 5), 0.04, 0.04, INK, (TOPX + 5) / 2, LY, LZ));
   deco(box(room, TOPX + 5, 0.04, 0.04, INK, (TOPX - 5) / 2, LY, SZ + SD / 2));
@@ -152,7 +153,7 @@ export function buildWorld({ THREE, room, T, hot }) {
   const woodDark = texMat(T.woodTex('#8a5a35', '#6e4527'), { color: '#ffffff' });
 
   // bed
-  let mattressBox;
+  let mattressBox, frameBox;
   const bed = slot('bed', (p) => {
     box(p, 1.78, 0.26, 2.28, wood, 0, 0.19, 0);
     [[-0.82, -1.06], [0.82, -1.06], [-0.82, 1.06], [0.82, 1.06]].forEach(([x, z]) => box(p, 0.1, 0.08, 0.1, woodDark, x, 0.04, z));
@@ -164,6 +165,7 @@ export function buildWorld({ THREE, room, T, hot }) {
   {
     const b = bed.position;
     mattressBox = { min: new THREE.Vector3(b.x - 0.81, b.y + 0.32, b.z - 1.05), max: new THREE.Vector3(b.x + 0.81, b.y + 0.62, b.z + 1.09) };
+    frameBox = { min: new THREE.Vector3(b.x - 0.89, b.y + 0.06, b.z - 1.14), max: new THREE.Vector3(b.x + 0.89, b.y + 0.32, b.z + 1.14) };
   }
 
   // thermochromic sheet (drag it; hover warms it up and reveals the hidden design)
@@ -174,14 +176,31 @@ export function buildWorld({ THREE, room, T, hot }) {
   const heatC = T.makeCanvas(96, 80), heatX = heatC.getContext('2d');
   const tmpC = T.makeCanvas(SW, SH), tmpX = tmpC.getContext('2d');
   const sheetTex = new THREE.CanvasTexture(sheetC); sheetTex.colorSpace = THREE.SRGBColorSpace; sheetTex.anisotropy = 8;
+  // the sheet starts under the pillows, covers the mattress and hangs over the open side and the foot
+  // (the bed's left side is against the wall, so that edge is tucked in between the mattress and the wall)
+  const SHEET_HEAD = -0.9;                          // z of the edge tucked under the pillows (bed space)
+  const sheetLen = 1.09 - SHEET_HEAD + 0.3;
   const sheet = new Cloth({
-    width: 1.9, height: 1.85, segX: 22, segY: 22, layout: 'floor', bend: 0.05, friction: 0.9, pinTop: true,
-    origin: new THREE.Vector3(bed.position.x + 0.02, mattressBox.max.y + 0.03, bed.position.z + 0.27),
+    width: 1.94, height: sheetLen, segX: 22, segY: 26, layout: 'floor', bend: 0.05, friction: 0.9, pinTop: true,
+    origin: new THREE.Vector3(bed.position.x - 0.79 + 0.97, mattressBox.max.y + 0.03, bed.position.z + SHEET_HEAD + sheetLen / 2),
     material: new THREE.MeshStandardMaterial({ map: sheetTex, side: THREE.DoubleSide, roughness: 0.92 }),
     planes: [{ n: new THREE.Vector3(0, 1, 0), d: LY }, { n: new THREE.Vector3(1, 0, 0), d: -4.97 }, { n: new THREE.Vector3(0, 0, 1), d: -4.97 }],
-    boxes: [mattressBox],
+    boxes: [mattressBox, frameBox],
   });
-  sheet.settle(260);
+  sheet.settle(420);
+  {
+    // tuck it in: the wall edge, the foot, the corners and the head stay put; only the open side can be lifted
+    const bx = bed.position.x, bz = bed.position.z, top = mattressBox.max.y;
+    sheet.grabbable = new Uint8Array(sheet.n);
+    for (let i = 0; i < sheet.n; i++) {
+      const x = sheet.pos[i * 3] - bx, y = sheet.pos[i * 3 + 1], z = sheet.pos[i * 3 + 2] - bz;
+      const side = x > 0.72, wall = i % sheet.nx < 2, foot = z > 0.98, head = z < SHEET_HEAD + 0.25;
+      if (wall || (foot && (side || y < top - 0.02)) || (head && side)) sheet.pinned[i] = 1;   // wall edge, foot drape + corners tucked
+      else if (side) sheet.grabbable[i] = 1;                                              // the side drapes lift
+    }
+    sheet.keepShape();
+    sheet.writeGeometry();
+  }
   room.add(sheet.mesh);
   let warm = 0;
   const heatAt = (uv) => {

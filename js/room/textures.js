@@ -88,18 +88,24 @@ export function star(x, cx, cy, r, color, fill) {
 
 /* ---------- surfaces ---------- */
 export function floorTex() {
+  // black and white checkerboard tiles with thin grout lines and a little wear
   return canvasTex(1024, 1024, (x, w, h) => {
-    const r = rng(3);
-    const rows = 12;
-    for (let i = 0; i < rows; i++) {
-      x.fillStyle = ['#d9a578', '#d29c6d', '#dcab80', '#cf9768'][i % 4];
-      x.fillRect(0, (i * h) / rows, w, h / rows);
-      x.strokeStyle = 'rgba(100,55,25,.28)'; x.lineWidth = 3;
-      x.beginPath(); x.moveTo(0, (i * h) / rows); x.lineTo(w, (i * h) / rows); x.stroke();
-      const off = r() * w;
-      x.beginPath(); x.moveTo(off, (i * h) / rows); x.lineTo(off, ((i + 1) * h) / rows); x.stroke();
-      x.strokeStyle = 'rgba(120,70,30,.08)'; x.lineWidth = 2;
-      for (let g = 0; g < 6; g++) { const y = (i + r()) * (h / rows); x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(w * .3, y + 4, w * .6, y - 4, w, y + 2); x.stroke(); }
+    const r = rng(3), n = 8, t = w / n;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const dark = (i + j) % 2 === 1;
+      x.fillStyle = dark ? '#1d1c20' : '#f4f1ea';
+      x.fillRect(i * t, j * t, t, t);
+      // soft sheen + speckle so the tiles don't look flat
+      const g = x.createLinearGradient(i * t, j * t, (i + 1) * t, (j + 1) * t);
+      g.addColorStop(0, dark ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.35)');
+      g.addColorStop(1, 'rgba(0,0,0,.04)');
+      x.fillStyle = g; x.fillRect(i * t, j * t, t, t);
+      for (let k = 0; k < 60; k++) { x.fillStyle = dark ? `rgba(255,255,255,${r() * 0.05})` : `rgba(0,0,0,${r() * 0.04})`; x.fillRect(i * t + r() * t, j * t + r() * t, 2, 2); }
+    }
+    x.strokeStyle = 'rgba(120,115,110,.55)'; x.lineWidth = 3;
+    for (let k = 0; k <= n; k++) {
+      x.beginPath(); x.moveTo(k * t, 0); x.lineTo(k * t, h); x.stroke();
+      x.beginPath(); x.moveTo(0, k * t); x.lineTo(w, k * t); x.stroke();
     }
   }, { repeat: [2, 2] });
 }

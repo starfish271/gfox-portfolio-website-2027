@@ -378,11 +378,6 @@ export async function initHero({ root, link, meLink, reduced = false }) {
     // light from the hole (behind me)
     if (glow > 0.003) {
       const hx = HOLE.x * W, hy = HOLE.y * H, rx = HOLE.rx * W, ry = HOLE.ry * H, t = now / 1000;
-      // the opening fills evenly with white (its exact shape, soft edge)
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, glow * 1.05);
-      drawPadded(holeFill);
-      ctx.restore();
       // rays + halo, small and soft, fading out well before the photo's edge
       const gw = glowC.width, gh = glowC.height;
       gx.setTransform(1, 0, 0, 1, 0, 0);
@@ -398,11 +393,20 @@ export async function initHero({ root, link, meLink, reduced = false }) {
       fade.addColorStop(0.55, 'rgba(0,0,0,0.55)');
       fade.addColorStop(1, 'rgba(0,0,0,0)');
       gx.fillStyle = fade; gx.fillRect(0, 0, gw, gh);
+      // no rays inside the opening: it only ever shows the even white fill
+      gx.globalCompositeOperation = 'destination-out';
+      gx.drawImage(holeFill, -W * PAD / LS, -H * PAD / LS, W * (1 + PAD * 2) / LS, H * (1 + PAD * 2) / LS);
+      gx.drawImage(holeFill, -W * PAD / LS, -H * PAD / LS, W * (1 + PAD * 2) / LS, H * (1 + PAD * 2) / LS);
       gx.globalCompositeOperation = 'source-over';
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(glowC, 0, 0, W, H);
+      ctx.restore();
+      // the opening fills evenly with white (its exact shape, soft edge), on top of the rays
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, glow * 1.6);
+      drawPadded(holeFill);
       ctx.restore();
     }
 

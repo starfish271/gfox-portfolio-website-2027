@@ -87,7 +87,24 @@ export class Cloth {
   }
   particle(i, v = new THREE.Vector3()) { return v.fromArray(this.pos, i * 3); }
 
-  startGrab(i) { this.grab = i; this.particle(i, this.grabTarget); this.wake(); }
+  startGrab(i) {
+    // some cloths (the tucked-in bed sheet) only let you lift certain parts: grab the nearest one of those
+    if (this.grabbable && !this.grabbable[i]) {
+      let best = -1, bd = Infinity;
+      const x = this.pos[i * 3], y = this.pos[i * 3 + 1], z = this.pos[i * 3 + 2];
+      for (let j = 0; j < this.n; j++) {
+        if (!this.grabbable[j]) continue;
+        const d = (this.pos[j * 3] - x) ** 2 + (this.pos[j * 3 + 1] - y) ** 2 + (this.pos[j * 3 + 2] - z) ** 2;
+        if (d < bd) { bd = d; best = j; }
+      }
+      if (best < 0) return;
+      i = best;
+    }
+    if (this.pinned[i]) return;
+    this.grab = i; this.particle(i, this.grabTarget); this.wake();
+  }
+  /** freeze the cloth where it is now: it becomes the rest shape for reset() */
+  keepShape() { this.home.set(this.pos); this.prev.set(this.pos); }
   moveGrab(p) { this.grabTarget.copy(p); this.wake(); }
   endGrab() { this.grab = -1; this.wake(); }
 
