@@ -1,7 +1,7 @@
 /* Hero photo: the dome + me, drawn on a canvas.
    · the photo is a round cluster of tiles around the hole that dissolves into the page colour
    · hovering the dome leaves a trail of ASCII letters in the page colour, then fades back
-   · getting close to me makes me glow silver (brighter the closer you get); hovering me makes me jump
+   · getting close to me makes me glow like the hole (brighter the closer you get); hovering me makes me jump
    · the hole is see-through; it glows brighter as you get close, and clicking it opens About
 
    Swap the photo: replace assets/img/hero/hero-plate.webp (background, hole cut out)
@@ -14,7 +14,7 @@ const HOLE = { x: 0.4884, y: 0.3189, rx: 0.09, ry: 0.051 }; // hole centre + rad
 const RAMP = '·:-=+*#%@';                               // light → dense
 const TILES_ACROSS = 30;                                // size of the dissolving tiles
 const BLOB = 0.64;                                      // how far the tiles reach from the hole (fraction of photo width)
-const SILVER = ['#ffffff', '#c7ccd4', '#f3f5f8', '#959daa', '#e8ebf0', '#b4bbc6', '#ffffff']; // metallic bands
+const LIGHT = [255, 244, 222];                          // colour of the glow (warm white)
 
 const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -54,11 +54,10 @@ export async function initHero({ root, link, reduced = false }) {
   const baked = document.createElement('canvas'), bx = baked.getContext('2d');
   const tmp = document.createElement('canvas'), tx = tmp.getContext('2d', { willReadFrequently: true });
   let bg = [255, 255, 255], ink = [14, 14, 14], night = false;
-  // silver glow layers: a soft aura (drawn behind me) and a metallic sheen (on top of me)
+  // glow layers around me: tight rim, medium and wide soft auras
   const aura = document.createElement('canvas'), ax = aura.getContext('2d');
   const aura2 = document.createElement('canvas'), ax2 = aura2.getContext('2d');
-  const sheen = document.createElement('canvas'), sx = sheen.getContext('2d');
-  const chrome = document.createElement('canvas'), cx2 = chrome.getContext('2d', { willReadFrequently: true });
+  const rim = document.createElement('canvas'), rx3 = rim.getContext('2d');
 
   function readColours() {
     const cs = getComputedStyle(document.body);
@@ -140,50 +139,44 @@ export async function initHero({ root, link, reduced = false }) {
     }
     return D;
   }
-  // silver silhouette at low resolution; scaling it back up gives a soft glow (works in every browser)
+  // my silhouette in the glow colour at low resolution; scaling it back up makes it soft (works in every browser)
   function silhouette(c, x, scale) {
     c.width = Math.max(8, Math.round(W * scale)); c.height = Math.max(8, Math.round(H * scale));
     x.clearRect(0, 0, c.width, c.height);
     x.drawImage(me, 0, 0, c.width, c.height);
     x.globalCompositeOperation = 'source-in';
-    x.fillStyle = '#e9edf2'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = `rgb(${LIGHT})`; x.fillRect(0, 0, c.width, c.height);
     x.globalCompositeOperation = 'source-over';
   }
   function buildGlow() {
-    silhouette(aura, ax, 1 / 14);
+    silhouette(rim, rx3, 1 / 6);
+    silhouette(aura, ax, 1 / 16);
     silhouette(aura2, ax2, 1 / 40);
-    sheen.width = W; sheen.height = H;
-    // chrome me: brightness → light/dark metal bands, cool silver tint, detail kept
-    const cw = Math.round(W / 2), ch = Math.round(H / 2);
-    chrome.width = cw; chrome.height = ch;
-    cx2.clearRect(0, 0, cw, ch); cx2.drawImage(me, 0, 0, cw, ch);
-    const img = cx2.getImageData(0, 0, cw, ch), d = img.data;
-    const lums = [];
-    for (let o = 0; o < d.length; o += 16) if (d[o + 3] > 128) lums.push(d[o] * 0.3 + d[o + 1] * 0.59 + d[o + 2] * 0.11);
-    lums.sort((a, b) => a - b);
-    const lo = lums[(lums.length * 0.03) | 0] || 0, hi = lums[(lums.length * 0.97) | 0] || 255;
-    for (let o = 0; o < d.length; o += 4) {
-      if (!d[o + 3]) continue;
-      const v = clamp((d[o] * 0.3 + d[o + 1] * 0.59 + d[o + 2] * 0.11 - lo) / (hi - lo + 1));
-      const c = 0.5 * v + 0.5 * (0.5 + 0.5 * Math.sin(v * Math.PI * 3.2 - 0.9));
-      const out = 28 + 227 * c;
-      d[o] = out * 0.93; d[o + 1] = out * 0.96; d[o + 2] = Math.min(255, out * 1.02 + 6);
-    }
-    cx2.putImageData(img, 0, 0);
   }
-  // me, coloured with moving metallic bands
-  function drawSheen(t) {
-    sx.globalCompositeOperation = 'source-over';
-    sx.clearRect(0, 0, W, H);
-    sx.drawImage(me, 0, 0, W, H);
-    sx.globalCompositeOperation = 'source-in';
-    // metallic bands, repeated twice and slid down slowly so the sheen loops seamlessly
-    const off = ((t * 0.12) % 1) * H;
-    const g = sx.createLinearGradient(0, off - H, W * 0.45, off + H);
-    const bands = [...SILVER, ...SILVER.slice(1)];
-    bands.forEach((c, i) => g.addColorStop(i / (bands.length - 1), c));
-    sx.fillStyle = g; sx.fillRect(0, 0, W, H);
-    sx.globalCompositeOperation = 'source-over';
+
+  // the light: soft rays + a bright halo, used by the hole and by me
+  function light(x, y, r, k, t, rays, seed) {
+    const L = LIGHT.join(',');
+    for (let i = 0; i < rays; i++) {
+      const a0 = (i / rays) * Math.PI * 2 + t * 0.12 + Math.sin(t * 0.7 + i + seed) * 0.05 + seed;
+      const len = r * (2.6 + 5.2 * k) * (0.7 + 0.3 * Math.sin(t * 1.3 + i * 1.7 + seed));
+      const wdt = 0.08 + 0.045 * Math.sin(i * 2.3 + seed);
+      const gr = ctx.createRadialGradient(x, y, r * 0.5, x, y, len);
+      gr.addColorStop(0, `rgba(${L},${0.8 * k})`);
+      gr.addColorStop(1, `rgba(${L},0)`);
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(a0 - wdt) * len, y + Math.sin(a0 - wdt) * len * 0.8);
+      ctx.lineTo(x + Math.cos(a0 + wdt) * len, y + Math.sin(a0 + wdt) * len * 0.8);
+      ctx.closePath(); ctx.fill();
+    }
+    const R = r * (2 + 4.5 * k);
+    const halo = ctx.createRadialGradient(x, y, r * 0.3, x, y, R);
+    halo.addColorStop(0, `rgba(255,255,250,${Math.min(1, 1.1 * k)})`);
+    halo.addColorStop(0.35, `rgba(${L},${0.55 * k})`);
+    halo.addColorStop(0.7, `rgba(255,205,228,${0.18 * k})`);
+    halo.addColorStop(1, 'rgba(255,205,228,0)');
+    ctx.fillStyle = halo; ctx.fillRect(x - R, y - R, R * 2, R * 2);
   }
 
   // draw the photo with its tiles dissolved (k = intro progress 0..1)
@@ -237,7 +230,7 @@ export async function initHero({ root, link, reduced = false }) {
     const me2 = !overHole && isMe(u, v);
     if (me2 && !overMe) jump();
     overMe = me2;
-    // I glow silver as you come closer, fully when you're on me
+    // I glow as you come closer, fully when you're on me
     meGlowTarget = overMe ? 1 : overHole ? 0 : Math.pow(clamp(1 - meNear(u, v) / 0.2), 2) * 0.75;
     // light gets brighter as you approach, full when you touch the hole
     glowTarget = overHole ? 1 : Math.pow(clamp(1 - (d - 1) / 4.5), 2);
@@ -314,32 +307,34 @@ export async function initHero({ root, link, reduced = false }) {
       glyph(charFor(r, g, b, plateRange), x + cell / 2, y + cell / 2 + cell * 0.04, k);
     }
 
-    // me, with the jump and the silver glow
+    // me, with the jump and the glow
     const p = jumpPose(jumpT);
     ctx.save();
     ctx.translate(W / 2, H);
     ctx.scale(p.sx, p.sy);
     ctx.translate(-W / 2, -H + p.y * H);
     if (meGlow > 0.003) {
-      const pulse = 0.9 + 0.1 * Math.sin(now / 1000 * 2.4);
+      const pulse = 0.92 + 0.08 * Math.sin(now / 1000 * 2.4);
       ctx.save();
-      ctx.globalCompositeOperation = night ? 'lighter' : 'screen';
+      ctx.globalCompositeOperation = 'lighter';
       ctx.imageSmoothingQuality = 'high';
-      ctx.globalAlpha = Math.min(1, meGlow * 0.95 * pulse); ctx.drawImage(aura2, -W * 0.04, -H * 0.02, W * 1.08, H * 1.04);
-      ctx.globalAlpha = Math.min(1, meGlow * 1.1 * pulse); ctx.drawImage(aura, -W * 0.012, -H * 0.006, W * 1.024, H * 1.012);
+      // light behind me, like the hole's
+      light(W * 0.56, H * 0.6, W * 0.13, meGlow * 0.7 * pulse, now / 1000, 10, 0.4);
+      // soft aura hugging my outline
+      ctx.globalAlpha = Math.min(1, meGlow * pulse); ctx.drawImage(aura2, -W * 0.05, -H * 0.025, W * 1.1, H * 1.05);
+      ctx.drawImage(aura, -W * 0.015, -H * 0.008, W * 1.03, H * 1.016);
+      ctx.drawImage(aura, -W * 0.015, -H * 0.008, W * 1.03, H * 1.016);
+      ctx.globalAlpha = 1;
       ctx.restore();
     }
     ctx.drawImage(me, 0, 0, W, H);
     if (meGlow > 0.003) {
-      // silver: the chrome version of me, with a slow highlight sliding over it
-      ctx.globalAlpha = meGlow;
-      ctx.drawImage(chrome, 0, 0, W, H);
-      drawSheen(now / 1000);
-      ctx.globalCompositeOperation = 'soft-light';
-      ctx.globalAlpha = meGlow * 0.7;
-      ctx.drawImage(sheen, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
+      // the light falls on me too
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = meGlow * 0.32;
+      ctx.drawImage(rim, 0, 0, W, H);
+      ctx.restore();
     }
     ctx.restore();
 
@@ -350,34 +345,13 @@ export async function initHero({ root, link, reduced = false }) {
       ctx.save();
       ctx.beginPath(); ctx.ellipse(hx, hy, rx * 1.02, ry * 1.08, 0, 0, Math.PI * 2);
       const core = ctx.createRadialGradient(hx, hy, 0, hx, hy, rx);
-      core.addColorStop(0, `rgba(255,255,246,${glow})`);
-      core.addColorStop(1, `rgba(255,214,236,${glow * 0.85})`);
+      core.addColorStop(0, `rgba(255,255,252,${glow})`);
+      core.addColorStop(1, `rgba(${LIGHT.join(',')},${glow})`);
       ctx.fillStyle = core; ctx.fill();
       ctx.restore();
       ctx.save();
-      ctx.globalCompositeOperation = night ? 'lighter' : 'screen';
-      // rays
-      const rays = 14;
-      for (let r = 0; r < rays; r++) {
-        const a0 = (r / rays) * Math.PI * 2 + t * 0.12 + Math.sin(t * 0.7 + r) * 0.05;
-        const len = rx * (2.2 + 3.8 * glow) * (0.7 + 0.3 * Math.sin(t * 1.3 + r * 1.7));
-        const wdt = 0.07 + 0.04 * Math.sin(r * 2.3);
-        const gr = ctx.createRadialGradient(hx, hy, rx * 0.6, hx, hy, len);
-        gr.addColorStop(0, `rgba(255,246,226,${0.42 * glow})`);
-        gr.addColorStop(1, 'rgba(255,246,226,0)');
-        ctx.fillStyle = gr;
-        ctx.beginPath(); ctx.moveTo(hx, hy);
-        ctx.lineTo(hx + Math.cos(a0 - wdt) * len, hy + Math.sin(a0 - wdt) * len * 0.8);
-        ctx.lineTo(hx + Math.cos(a0 + wdt) * len, hy + Math.sin(a0 + wdt) * len * 0.8);
-        ctx.closePath(); ctx.fill();
-      }
-      // halo
-      const R = rx * (1.6 + 3.2 * glow);
-      const halo = ctx.createRadialGradient(hx, hy, rx * 0.5, hx, hy, R);
-      halo.addColorStop(0, `rgba(255,250,235,${0.75 * glow})`);
-      halo.addColorStop(0.45, `rgba(255,200,225,${0.28 * glow})`);
-      halo.addColorStop(1, 'rgba(255,200,225,0)');
-      ctx.fillStyle = halo; ctx.fillRect(hx - R, hy - R, R * 2, R * 2);
+      ctx.globalCompositeOperation = 'lighter';
+      light(hx, hy, rx, glow, t, 16, 0);
       ctx.restore();
     }
     return warm;
@@ -391,7 +365,7 @@ export async function initHero({ root, link, reduced = false }) {
     const ga = glowTarget > glow ? 6 : 2.5;
     if (Math.abs(glowTarget - glow) > 0.002) { glow += (glowTarget - glow) * Math.min(1, dt * ga); dirty = true; }
     if (Math.abs(meGlowTarget - meGlow) > 0.002) { meGlow += (meGlowTarget - meGlow) * Math.min(1, dt * (meGlowTarget > meGlow ? 6 : 2.5)); dirty = true; } else meGlow = meGlowTarget;
-    if (meGlow > 0.003) dirty = true; // the sheen moves
+    if (meGlow > 0.003) dirty = true; // the light moves
     if (jumpT >= 0) { jumpT += dt; if (jumpT > 0.9) jumpT = -1; dirty = true; }
     if (glow > 0.003) dirty = true; // rays drift
     if (dirty && W) {

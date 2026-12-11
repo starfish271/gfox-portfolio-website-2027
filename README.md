@@ -2,7 +2,7 @@
 
 A one-page portfolio in three sections:
 
-1. **Hero**: big name, a short intro, a time-of-day slider (sunrise → day → sunset → night) next to the lights switch, and an interactive photo: a round cluster of tiles around the hole that dissolves into the page colour, hovering the dome leaves a trail of ASCII letters in the page colour, getting close to you makes you glow chrome-silver (hover right on you and you jump), and the hole glows as you get closer (click it for About)
+1. **Hero**: big name, a short intro, a time-of-day slider (sunrise → day → sunset → night) next to the lights switch, and an interactive photo: a round cluster of tiles around the hole that dissolves into the page colour, hovering the dome leaves a trail of ASCII letters in the page colour, getting close to you makes you glow like the hole (hover right on you and you jump), and the hole glows as you get closer (click it for About)
 2. **Zine**: projects as spreads in a flip book; scrolling turns the pages
 3. **My World**: keep scrolling past the zine and the camera pulls back from the zine on my table out to a two-story loft. Everything in it is clickable.
 
