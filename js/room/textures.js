@@ -54,11 +54,10 @@ export function welcomeTex(lines, sub) {
     x.fillStyle = INK; x.textBaseline = 'alphabetic';
     x.font = `700 250px ${FONT.sans}`;
     tracked(x, lines[0], 40, 270, -16);
-    // line 2: outlined, with two stars
+    // line 2: solid black, with two stars
     x.font = `700 330px ${FONT.sans}`;
-    x.lineWidth = 12; x.strokeStyle = INK; x.lineJoin = 'round';
     star(x, 120, 470, 62, INK, true); star(x, 270, 500, 46, ACCENT, true);
-    trackedStroke(x, lines[1], 360, 620, -20);
+    x.fillStyle = INK; tracked(x, lines[1], 360, 620, -20);
     x.font = `italic 400 120px ${FONT.serif}`;
     x.fillText(sub, 46, 800);
   });
@@ -74,6 +73,22 @@ export function wordTex(text, { outline = false, size = 300, color = INK, w = 20
     x.fillStyle = color; x.strokeStyle = color; x.lineWidth = 12 * k; x.lineJoin = 'round';
     if (outline) trackedStroke(x, text, (w - tw2) / 2, h / 2, track * k);
     else tracked(x, text, (w - tw2) / 2, h / 2, track * k);
+  });
+}
+// a two-line wall sign with a hand-drawn arrow underneath, pointing right (at the TV)
+export function signTex(lines, { w = 1024, h = 768 } = {}) {
+  return canvasTex(w, h, (x) => {
+    x.fillStyle = INK; x.textBaseline = 'alphabetic';
+    const size = 190;
+    x.font = `700 ${size}px ${FONT.sans}`;
+    const k = Math.min(1, ...lines.map((l) => (w - 40) / measureTracked(x, l, -12)));
+    x.font = `700 ${size * k}px ${FONT.sans}`;
+    lines.forEach((l, i) => tracked(x, l, 20, 190 + i * size * k * 0.92, -12 * k));
+    // arrow: a loose curve swooping right, with an open head
+    x.strokeStyle = INK; x.lineWidth = 22; x.lineCap = 'round'; x.lineJoin = 'round';
+    const y0 = 190 + lines.length * size * k * 0.92 + 40;
+    x.beginPath(); x.moveTo(120, y0); x.bezierCurveTo(260, y0 + 150, 620, y0 + 170, w - 90, y0 + 70); x.stroke();
+    x.beginPath(); x.moveTo(w - 230, y0 + 20); x.lineTo(w - 90, y0 + 70); x.lineTo(w - 200, y0 + 175); x.stroke();
   });
 }
 export function star(x, cx, cy, r, color, fill) {
@@ -185,21 +200,127 @@ export function fringeTex() {
 export function sheetLayers(w = 768, h = 640) {
   const base = makeCanvas(w, h), b = base.getContext('2d');
   const reveal = makeCanvas(w, h), v = reveal.getContext('2d');
-  const weave = (x, c1, c2) => {
+  const yarn = (x, c1, c2) => {
     x.fillStyle = c1; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < w; i += 6) { x.fillStyle = i % 12 ? c2 : 'rgba(255,255,255,.08)'; x.globalAlpha = 0.35; x.fillRect(i, 0, 2, h); }
-    for (let j = 0; j < h; j += 6) { x.fillStyle = c2; x.globalAlpha = 0.18; x.fillRect(0, j, w, 2); }
-    x.globalAlpha = 1;
+    x.fillStyle = c2; for (let i = 0; i < w; i += 24) x.fillRect(i, 0, 12, h);   // two-tone yarn
   };
-  weave(b, '#9aa0a8', '#7d838c');               // cool: grey
-  weave(v, '#ff8fb1', '#ff6f9c');               // warm: pink
-  // hidden design woven in: a colour block + the word "Hi"
-  v.fillStyle = '#ffd34d'; v.fillRect(0, h * 0.72, w, h * 0.1);
-  v.fillStyle = '#F85D8E'; v.fillRect(0, h * 0.82, w, h * 0.05);
+  yarn(b, '#a3a7ae', 'rgba(70,75,85,.14)');      // resting: grey
+  yarn(v, '#e8578a', 'rgba(150,20,70,.14)');      // warmed: pink, same as the carpet
+  // hidden word woven in, shown as it warms up
   v.fillStyle = '#fff3c4'; v.font = `700 ${h * 0.42}px ${FONT.sans}`; v.textBaseline = 'middle';
-  const t = 'Hi'; v.fillText(t, (w - v.measureText(t).width) / 2, h * 0.42);
-  // folded top band
-  [b, v].forEach((x) => { x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(0, 0, w, h * 0.1); });
+  const t = 'Hi'; v.fillText(t, (w - v.measureText(t).width) / 2, h * 0.5);
+  // same tabby + twill weave as the loft carpet, at the same thread size
+  const o = weaveOverlay(w, h, 8, 104);
+  b.drawImage(o, 0, 0); v.drawImage(o, 0, 0);
+  return { base, reveal };
+}
+
+/* ---------- woven carpet (tabby + twill bands, thermochromic) ---------- */
+// thread shading only (light and shadow, mostly transparent), so it can sit over any colour or picture
+export function weaveOverlay(w, h, s = 5, band = 64, allTwill = false) {
+  const c = makeCanvas(w, h), x = c.getContext('2d'), r = rng(31);
+  for (let j = 0; j * s < h; j++) {
+    const twill = allTwill || Math.floor((j * s) / band) % 2 === 1;   // bands alternate: tabby, then 2/2 twill
+    for (let i = 0; i * s < w; i++) {
+      const over = twill ? ((i + j) % 4) < 2 : (i + j) % 2 === 0;
+      const px = i * s, py = j * s;
+      // the thread on top: weft runs across, warp runs down
+      x.fillStyle = over ? `rgba(255,255,255,${0.12 + r() * 0.05})` : `rgba(0,0,0,${0.1 + r() * 0.05})`;
+      if (over) x.fillRect(px, py + 1, s, s - 2); else x.fillRect(px + 1, py, s - 2, s);
+      x.fillStyle = 'rgba(0,0,0,.16)';
+      if (over) x.fillRect(px, py + s - 1, s, 1); else x.fillRect(px + s - 1, py, 1, s);
+    }
+    // a thin line between bands
+    if (!allTwill && (j * s) % band === 0) { x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(0, j * s, w, 1); }
+  }
+  return c;
+}
+// base (resting colour) + reveal (colour when warmed by hovering); with a picture, reveal is its inverse
+export function carpetLayers(w, h, img, overlay) {
+  const base = makeCanvas(w, h), b = base.getContext('2d');
+  const reveal = makeCanvas(w, h), v = reveal.getContext('2d');
+  if (img) {
+    const k = Math.max(w / img.width, h / img.height), dw = img.width * k, dh = img.height * k;
+    b.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    v.drawImage(base, 0, 0);
+    v.globalCompositeOperation = 'difference'; v.fillStyle = '#ffffff'; v.fillRect(0, 0, w, h);
+    v.globalCompositeOperation = 'source-over';
+  } else {
+    const plain = (x, c1, c2) => {
+      x.fillStyle = c1; x.fillRect(0, 0, w, h);
+      x.fillStyle = c2; for (let i = 0; i < w; i += 10) x.fillRect(i, 0, 5, h);   // two-tone yarn
+    };
+    plain(b, '#e8578a', 'rgba(150,20,70,.14)');      // darker pink
+    plain(v, '#a3a7ae', 'rgba(70,75,85,.14)');     // grey
+  }
+  b.drawImage(overlay, 0, 0); v.drawImage(overlay, 0, 0);
+  return { base, reveal };
+}
+
+// downstairs floor: black + white checker tiles with the carpet weave; only the black tiles change colour (→ grey)
+export function floorLayers(w, h, tilesAcross, overlay) {
+  const base = makeCanvas(w, h), b = base.getContext('2d');
+  const reveal = makeCanvas(w, h), v = reveal.getContext('2d');
+  const t = w / tilesAcross;
+  const paint = (x, dark) => {
+    for (let j = 0; j * t < h; j++) for (let i = 0; i * t < w; i++) {
+      x.fillStyle = (i + j) % 2 ? dark : '#f4f1ea';
+      x.fillRect(Math.floor(i * t), Math.floor(j * t), Math.ceil(t) + 1, Math.ceil(t) + 1);
+    }
+    x.drawImage(overlay, 0, 0);
+    x.strokeStyle = 'rgba(120,115,110,.45)'; x.lineWidth = 2;
+    for (let k = 0; k * t <= w + 1; k++) {
+      x.beginPath(); x.moveTo(k * t, 0); x.lineTo(k * t, h); x.stroke();
+      x.beginPath(); x.moveTo(0, k * t); x.lineTo(w, k * t); x.stroke();
+    }
+  };
+  paint(b, '#1d1c20');   // black
+  paint(v, '#a3a7ae');   // grey
+  return { base, reveal };
+}
+
+// downstairs floor: a zebra print woven in 2/2 twill. Each thread crossing is one cell; the stripes are
+// drawn cell by cell, and along their edges only the twill's black floats show, so the edges step diagonally
+// like a real jacquard. Only the black yarn changes colour (→ grey).
+export function zebraLayers(w, h, s, pxPerM) {
+  const base = makeCanvas(w, h), b = base.getContext('2d');
+  const reveal = makeCanvas(w, h), v = reveal.getContext('2d');
+  const W0 = '#f4f1ea', B0 = '#1d1c20', G0 = '#a3a7ae';
+  b.fillStyle = W0; b.fillRect(0, 0, w, h); v.fillStyle = W0; v.fillRect(0, 0, w, h);
+  // smooth value noise, for organic wobble in the stripes
+  const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
+  const vnoise = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const sx = xf * xf * (3 - 2 * xf), sy = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi), b2 = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return (a + (b2 - a) * sx + (c - a) * sy + (a - b2 - c + d) * sx * sy) * 2 - 1;
+  };
+  const fbm = (x, y) => vnoise(x, y) * 0.6 + vnoise(x * 2.1 + 5.2, y * 2.1 - 1.3) * 0.3 + vnoise(x * 4.3 - 2.7, y * 4.3 + 8.1) * 0.1;
+  const sm = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const span = w / pxPerM;
+  // a hide laid out along the room: a dark spine down the middle, stripes running out to both sides,
+  // sweeping back more and more toward the tail end, with organic wobble, pinches and the odd fork
+  const field = (mx, my) => {
+    const u = (mx / span) * 2 - 1, vv = my / span, ax = Math.abs(u);
+    const n1 = fbm(ax * 2.6 + 3, vv * 2.6), n2 = fbm(ax * 6 + 11, vv * 6 + 4);
+    const N = 13;                                                      // stripes along the spine
+    const bend = Math.pow(ax, 1.5) * (0.08 + 0.4 * sm(0.35, 1.05, vv)) - 0.06 * ax * (1 - sm(0, 0.3, vv));
+    const phase = (vv - bend) * N + 0.6 * n1 + 0.12 * Math.sin(ax * 9 + vv * 4);
+    let f = Math.sin(phase * 2 * Math.PI) + 0.55 * n2 + 0.35 * fbm(ax * 1.3 + 7, vv * 1.3 + 2) + 0.08;
+    f += 0.9 * sm(0.13, 0.03, ax);                                     // light stripes taper and stop short of the spine
+    if (ax < 0.02 + 0.01 * n1) f = 1;                                  // dark spine stripe
+    return f;
+  };
+  for (let j = 0; j * s < h; j++) for (let i = 0; i * s < w; i++) {
+    const f = field((i + 0.5) * s / pxPerM, (j + 0.5) * s / pxPerM);
+    const float = ((i + j) % 4) < 2;                              // black warp floats on top here
+    const dark = f > 0.22 || (f > -0.22 && float);
+    if (!dark) continue;
+    b.fillStyle = B0; b.fillRect(i * s, j * s, s, s);
+    v.fillStyle = G0; v.fillRect(i * s, j * s, s, s);
+  }
+  const o = weaveOverlay(w, h, s, 64, true);
+  b.drawImage(o, 0, 0); v.drawImage(o, 0, 0);
   return { base, reveal };
 }
 

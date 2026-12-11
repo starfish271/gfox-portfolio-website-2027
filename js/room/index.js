@@ -143,7 +143,7 @@ export async function initRoom({ openProject, track }) {
     hovered = h;
     if (h) h.target = 1;
     canvas.style.cursor = h ? (h.cloth ? 'grab' : 'pointer') : (mode === 'explore' && !touch ? 'grab' : 'default');
-    dispatchEvent(new CustomEvent('cursor:label', { detail: h ? h.cursor || 'open' : '' }));
+    dispatchEvent(new CustomEvent('cursor:label', { detail: h ? h.cursor ?? 'open' : '' }));
     if (h) { tip.textContent = h.tip; tip.classList.add('on'); } else tip.classList.remove('on');
   }
   canvas.addEventListener('pointermove', (e) => {
@@ -249,7 +249,7 @@ export async function initRoom({ openProject, track }) {
     rugTools(obj, cloth, setImage) {
       const c = center(obj);
       focus(c.clone().add(HOME_DIR.clone().multiplyScalar(5.5)), c, 'focus', () =>
-        P.openRugTools({ onImage: setImage, onReset: () => { cloth.reset(); setImage(null); }, onClose: goHome }));
+        P.openRugTools({ onImage: setImage, onReset: () => { if (cloth) cloth.reset(); setImage(null); }, onClose: goHome }));
     },
     // the rug that says "want to connect?": drag it, or click to go to the fridge
     connect() { W.actions.fridge(); },
@@ -336,7 +336,7 @@ export async function initRoom({ openProject, track }) {
     if (inside && pointerDirty && !drag && (mode === 'explore' || mode === 'gallery') && !press) { pointerDirty = false; const pk = pickAt(); setHover(pk ? pk.hot : null); }
 
     applyTod();
-    W.update(dt, t, hots, hovered, ray, ndc, camera);
+    W.update(dt, t, hots, hovered, ray, ndc, camera, inside);
     for (const h of hots) {
       h.h += (h.target - h.h) * Math.min(1, dt * 8);
       if (h.anim) h.anim(h.h, t, dt);

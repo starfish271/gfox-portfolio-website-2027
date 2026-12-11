@@ -219,11 +219,11 @@ export function openEmail({ onClose }) {
 /* ---------- rug tools (import a picture onto the e-rug) ---------- */
 export function openRugTools({ onImage, onReset, onClose }) {
   const p = panel('rp-rug', `
-    <div class="rugtools" role="dialog" aria-label="Rug tools">
-      <span class="label">( E-RUG )</span>
-      <p>Drag the rug to bunch it up and sweep things under it. Or put your own picture on it. Nothing is saved or uploaded.</p>
+    <div class="rugtools" role="dialog" aria-label="Carpet tools">
+      <span class="label">( WOVEN CARPET )</span>
+      <p>A tabby + twill weave with a thermochromic finish: hover to warm it up and change its colour. Weave your own picture into it and hovering shows the picture's inverse colours. Nothing is saved or uploaded.</p>
       <label class="pill rug__file"><input type="file" accept="image/*" hidden><span data-roll>IMPORT A PICTURE</span></label>
-      <button class="pill" data-reset><span data-roll>RESET RUG</span></button>
+      <button class="pill" data-reset><span data-roll>RESET CARPET</span></button>
       <button class="pill" data-close><span data-roll>DONE ✓</span></button>
     </div>`, onClose);
   p.el.querySelector('input').addEventListener('change', (e) => {

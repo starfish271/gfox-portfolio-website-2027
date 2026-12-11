@@ -407,6 +407,15 @@ export async function initHero({ root, link, meLink, reduced = false }) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, glow * 1.6);
       drawPadded(holeFill);
+      // white out the hole's scalloped rim too: an even white ellipse a little bigger than the opening,
+      // solid over the rim and feathering into the rays
+      ctx.translate(hx, hy); ctx.scale(1, ry / rx);
+      const wr = ctx.createRadialGradient(0, 0, 0, 0, 0, rx * 1.38);
+      wr.addColorStop(0, 'rgba(255,255,252,1)');
+      wr.addColorStop(0.8, 'rgba(255,255,252,1)');
+      wr.addColorStop(0.9, 'rgba(255,255,252,0.6)');
+      wr.addColorStop(1, 'rgba(255,255,252,0)');
+      ctx.fillStyle = wr; ctx.beginPath(); ctx.arc(0, 0, rx * 1.38, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 

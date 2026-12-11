@@ -80,10 +80,37 @@ export function buildWorld({ THREE, room, T, hot }) {
   const INK = '#151515';
 
   /* ---------- shell ---------- */
-  const TILE = 0.45 * 8;               // one floor texture = 8 tiles of 45 cm
-  const floorTex = T.floorTex(); floorTex.repeat.set(10.6 / TILE, 10.6 / TILE);
+  // downstairs floor: twill-woven zebra print; hovering warms the black stripes to grey
+  const FW = 1536, FHW = 256;
+  const floorL = T.zebraLayers(FW, FW, 4, FW / 10.6);
+  const floorC = T.makeCanvas(FW, FW), floorX = floorC.getContext('2d'); floorX.drawImage(floorL.base, 0, 0);
+  const fHeatC = T.makeCanvas(FHW, FHW), fHeatX = fHeatC.getContext('2d');
+  const fTmpC = T.makeCanvas(FW, FW), fTmpX = fTmpC.getContext('2d');
+  const floorTex = new THREE.CanvasTexture(floorC); floorTex.colorSpace = THREE.SRGBColorSpace; floorTex.anisotropy = 8;
   const side = std('#2a292e');
-  box(room, 10.6, 0.36, 10.6, [side, side, texMat(floorTex), side, side, side], 0, -0.18, 0);
+  box(room, 10.6, 0.36, 10.6, [side, side, std('#c9c9cc'), side, side, side], 0, -0.18, 0);
+  const floorTop = mesh(new THREE.PlaneGeometry(10.6, 10.6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 1 }), 0, 0.002, 0, room);
+  floorTop.rotation.x = -Math.PI / 2; floorTop.castShadow = false; floorTop.receiveShadow = true;
+  let fWarm = 0, fFrame = 0;
+  const floorHeatAt = (uv) => {
+    fHeatX.globalCompositeOperation = 'source-over';
+    const x = uv.x * FHW, y = (1 - uv.y) * FHW, rr = FHW * 0.033;
+    const g = fHeatX.createRadialGradient(x, y, 0, x, y, rr);
+    g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    fHeatX.fillStyle = g; fHeatX.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+    fWarm = 7;
+  };
+  function updateFloorHeat(dt) {
+    if (fWarm <= 0) return;
+    fWarm -= dt;
+    if (++fFrame % 5 === 0) { fHeatX.globalCompositeOperation = 'destination-out'; fHeatX.fillStyle = 'rgba(0,0,0,.06)'; fHeatX.fillRect(0, 0, FHW, FHW); }
+    if (fWarm <= 0) fHeatX.clearRect(0, 0, FHW, FHW);
+    floorX.drawImage(floorL.base, 0, 0);
+    fTmpX.globalCompositeOperation = 'source-over'; fTmpX.clearRect(0, 0, FW, FW); fTmpX.drawImage(floorL.reveal, 0, 0);
+    fTmpX.globalCompositeOperation = 'destination-in'; fTmpX.drawImage(fHeatC, 0, 0, FW, FW);
+    floorX.drawImage(fTmpC, 0, 0);
+    floorTex.needsUpdate = true;
+  }
   const wallTex = T.wallTex();
   const wallM = texMat(wallTex, { color: '#ffffff' });
   const edge = std(INK);
@@ -95,13 +122,12 @@ export function buildWorld({ THREE, room, T, hot }) {
   box(room, 10, 0.16, 0.04, '#ffffff', 0, LY + 0.08, -4.98);
 
   // loft slab
-  const loftTop = texMat(T.floorTex());
-  loftTop.map.repeat.set(10 / TILE, 3.4 / TILE);
+  const loftTop = std('#e8578a');   // covered by the woven carpet (see the loft section)
   const loftSide = std('#f3ece1');
   box(room, 10, 0.25, 3.4, [loftSide, loftSide, loftTop, std('#efe7da'), loftSide, loftSide], 0, LY - 0.125, -3.3);
   // stair top + its supporting wall run all the way to the left wall (no railing, no columns)
   const TOPX = SX0 - STEPS * RUN;   // where the last step ends
-  const landTop = texMat(T.floorTex()); landTop.map.repeat.set((TOPX + 5) / TILE, SD / TILE);
+  const landTop = loftTop;
   box(room, TOPX + 5, LY, SD, [loftSide, loftSide, landTop, loftSide, loftSide, loftSide], (TOPX - 5) / 2, LY / 2, SZ);
   deco(box(room, 10 - (TOPX + 5), 0.04, 0.04, INK, (TOPX + 5) / 2, LY, LZ));
   deco(box(room, TOPX + 5, 0.04, 0.04, INK, (TOPX - 5) / 2, LY, SZ + SD / 2));
@@ -131,8 +157,9 @@ export function buildWorld({ THREE, room, T, hot }) {
     room.add(m); return m;
   };
   decal(T.welcomeTex(C.WALL_TEXT.welcome, C.WALL_TEXT.welcomeSub), 5.4, 2.7, -4.985, 4.95, 1.45, Math.PI / 2);
-  decal(T.wordTex(C.WALL_TEXT.more, { outline: true }), 2.5, 0.62, -4.985, 3.2, 1.7, Math.PI / 2);
-  decal(T.wordTex(C.WALL_TEXT.projects, { outline: true, size: 340 }), 3.8, 0.95, 2.9, 5.35, -4.985, 0);
+  // "MORE PROJECTS" sits to the left of the TV, with an arrow pointing at it
+  decal(T.signTex(C.WALL_TEXT.more.split(' ')), 1.6, 1.2, -4.985, 2.05, 4.05, Math.PI / 2);
+  decal(T.wordTex(C.WALL_TEXT.projects, { size: 340 }), 3.8, 0.95, 2.9, 5.35, -4.985, 0);
 
   /* ---------- window (sky follows the time of day) ---------- */
   const skyC = T.makeCanvas(512, 420), skyX = skyC.getContext('2d');
@@ -322,34 +349,65 @@ export function buildWorld({ THREE, room, T, hot }) {
     });
   });
 
-  // the loft e-rug: drag it around, click to put your own picture on it
-  const rugC = T.makeCanvas(1024, 720), rugX = rugC.getContext('2d');
-  const persian = T.persianRug(1024, 720);
-  rugX.drawImage(persian, 0, 0);
-  const rugTex = new THREE.CanvasTexture(rugC); rugTex.colorSpace = THREE.SRGBColorSpace; rugTex.anisotropy = 8;
-  const lr = C.OBJECTS.loftRug.pos;
-  const loftRug = new Cloth({
-    width: 2.3, height: 1.6, segX: 23, segY: 16, layout: 'floor', bend: 0.5, friction: 0.6,
-    origin: new THREE.Vector3(lr[0], lr[1] + 0.01, lr[2]),
-    material: new THREE.MeshStandardMaterial({ map: rugTex, side: THREE.DoubleSide, roughness: 1 }),
-    planes: [
-      { n: new THREE.Vector3(0, 1, 0), d: LY }, { n: new THREE.Vector3(0, 0, 1), d: -4.96 }, { n: new THREE.Vector3(0, 0, -1), d: -LZ + 0.06 },
-      { n: new THREE.Vector3(1, 0, 0), d: -4.96 }, { n: new THREE.Vector3(-1, 0, 0), d: -4.96 },
-    ],
-  });
-  room.add(loftRug.mesh);
-  const setRugImage = (img) => {
-    rugX.drawImage(persian, 0, 0);
-    if (img) { // cover-fit the picture inside the rug border
-      const bx = 74, by = 74, bw = 1024 - 148, bh = 720 - 148, k = Math.max(bw / img.width, bh / img.height);
-      rugX.save(); rugX.beginPath(); rugX.rect(bx, by, bw, bh); rugX.clip();
-      rugX.drawImage(img, bx + (bw - img.width * k) / 2, by + (bh - img.height * k) / 2, img.width * k, img.height * k); rugX.restore();
+  // the loft carpet: wall-to-wall tabby + twill weave, thermochromic (hover warms it: pink → grey,
+  // or a picture → its inverse colours); click to weave your own picture into it
+  const CX0 = -5, CX1 = 5, CZ0 = -5, CZ1 = SZ + SD / 2;           // loft + stair landing
+  const CW = 1600, CH = Math.round(CW * (CZ1 - CZ0) / (CX1 - CX0)), HW = 200, HH = Math.round(HW * CH / CW);
+  const weaveO = T.weaveOverlay(CW, CH);
+  let carpet = T.carpetLayers(CW, CH, null, weaveO);
+  const carpetC = T.makeCanvas(CW, CH), carpetX = carpetC.getContext('2d');
+  carpetX.drawImage(carpet.base, 0, 0);
+  const cHeatC = T.makeCanvas(HW, HH), cHeatX = cHeatC.getContext('2d');
+  const cTmpC = T.makeCanvas(CW, CH), cTmpX = cTmpC.getContext('2d');
+  const carpetTex = new THREE.CanvasTexture(carpetC); carpetTex.colorSpace = THREE.SRGBColorSpace; carpetTex.anisotropy = 8;
+  const carpetMat = new THREE.MeshStandardMaterial({ map: carpetTex, roughness: 1 });
+  // flat pieces whose UVs follow world position, so the one texture runs across the loft and the landing
+  const carpetPiece = (x0, x1, z0, z1, y = LY) => {
+    const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
+    const pos = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i) + (x0 + x1) / 2, z = pos.getZ(i) + (z0 + z1) / 2;
+      uv.setXY(i, (x - CX0) / (CX1 - CX0), 1 - (z - CZ0) / (CZ1 - CZ0));
     }
-    rugTex.needsUpdate = true;
+    const m = new THREE.Mesh(g, carpetMat);
+    m.position.set((x0 + x1) / 2, y + 0.004, (z0 + z1) / 2);
+    m.receiveShadow = true;
+    return m;
   };
-  hot(loftRug.mesh, {
-    key: 'loftRug', tip: 'My e-rug · drag it around, click to put your own picture on it', cursor: 'drag me',
-    cloth: loftRug, lift: 0.4, click: () => A.rugTools(loftRug.mesh, loftRug, setRugImage),
+  const carpetMesh = new THREE.Group(); carpetMesh.name = 'carpet';
+  carpetMesh.add(carpetPiece(CX0 + 0.01, CX1, CZ0 + 0.01, LZ), carpetPiece(CX0 + 0.01, TOPX, LZ, CZ1));
+  room.add(carpetMesh);
+  let cWarm = 0, cFrame = 0;
+  const carpetHeatAt = (uv) => {
+    cHeatX.globalCompositeOperation = 'source-over';
+    const x = uv.x * HW, y = (1 - uv.y) * HH, rr = HW * 0.035;
+    const g = cHeatX.createRadialGradient(x, y, 0, x, y, rr);
+    g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    cHeatX.fillStyle = g; cHeatX.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+    cWarm = 7;
+  };
+  function drawCarpet() {
+    carpetX.drawImage(carpet.base, 0, 0);
+    cTmpX.globalCompositeOperation = 'source-over'; cTmpX.clearRect(0, 0, CW, CH); cTmpX.drawImage(carpet.reveal, 0, 0);
+    cTmpX.globalCompositeOperation = 'destination-in'; cTmpX.drawImage(cHeatC, 0, 0, CW, CH);
+    carpetX.drawImage(cTmpC, 0, 0);
+    carpetTex.needsUpdate = true;
+  }
+  function updateCarpetHeat(dt) {
+    if (cWarm <= 0) return;
+    cWarm -= dt;
+    if (++cFrame % 5 === 0) { cHeatX.globalCompositeOperation = 'destination-out'; cHeatX.fillStyle = 'rgba(0,0,0,.06)'; cHeatX.fillRect(0, 0, HW, HH); }
+    if (cWarm <= 0) cHeatX.clearRect(0, 0, HW, HH);
+    drawCarpet();
+  }
+  const setRugImage = (img) => {
+    carpet = T.carpetLayers(CW, CH, img || null, weaveO);
+    cHeatX.clearRect(0, 0, HW, HH); cWarm = 0;
+    drawCarpet();
+  };
+  const carpetHot = hot(carpetMesh, {
+    key: 'carpet', tip: 'Woven carpet · tabby + twill, colour-changing · hover to warm it up, click to weave in your own picture', cursor: '',
+    click: () => A.rugTools(carpetMesh, null, setRugImage),
   });
 
   // clothing rack
@@ -424,27 +482,32 @@ export function buildWorld({ THREE, room, T, hot }) {
   /* =====================================================
      STAIRS (each labelled step is a link) + GALLERY WALL on their side
      ===================================================== */
-  const riser = std('#f7f1e6'), tread = texMat(T.woodTex('#c58e5c', '#ad7746'), { color: '#ffffff' });
+  // stair treads are carpeted too (same woven texture + colour change); the unlabelled steps belong to the carpet
+  const riser = std('#f7f1e6'), tread = loftTop;
+  const treadOf = new Map();
   for (let i = 0; i < STEPS; i++) {
     const g = new THREE.Group(); room.add(g);
     const h = (i + 1) * RISE;
     box(g, RUN, h, SD, [riser, riser, tread, riser, riser, riser], SX0 - (i + 0.5) * RUN, h / 2, SZ);
     deco(box(g, 0.03, 0.03, SD, INK, SX0 - i * RUN - 0.005, h, SZ));
+    const top = carpetPiece(SX0 - (i + 1) * RUN, SX0 - i * RUN, SZ - SD / 2, SZ + SD / 2, h);
     const s = C.STAIRS[i];
-    if (!s) continue;
+    if (!s) { carpetMesh.add(top); continue; }
+    g.add(top);
     const lm = new THREE.MeshStandardMaterial({ map: T.stairLabelTex(s.label), emissive: '#F85D8E', emissiveIntensity: 0, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 });
     const label = mesh(new THREE.PlaneGeometry(SD - 0.06, RISE - 0.04), lm, SX0 - i * RUN + 0.003, i * RISE + RISE / 2, SZ, g);
     label.rotation.y = Math.PI / 2; label.castShadow = false;
-    hot(g, {
+    treadOf.set(hot(g, {
       key: 'stair-' + s.label.toLowerCase(),
       tip: s.action === 'email' ? 'EMAIL · write me a message' : `${s.label} ↗`,
       cursor: s.label.toLowerCase(),
       click: () => (s.action === 'email' ? A.email() : A.link(s.url)),
       anim(hh) { lm.emissiveIntensity = hh * 0.55; label.position.x = SX0 - i * RUN + 0.003 + hh * 0.02; },
-    });
+    }), top);
   }
   // gallery wall: a panel following the staircase silhouette
   const gallery = new THREE.Group(); room.add(gallery);
+  const frameList = [];   // { fg, inner, glow } for the hover glow
   {
     const s = new THREE.Shape();
     s.moveTo(SX0, 0);
@@ -457,6 +520,7 @@ export function buildWorld({ THREE, room, T, hot }) {
       const p = byId(f.project);
       const fg = new THREE.Group(); fg.position.set(f.x, f.y, SZ + SD / 2 + 0.02); frames.add(fg);
       const inner = new THREE.Group(); fg.add(inner);
+      frameList.push({ fg, inner, glow: 0 });
       box(inner, f.w + 0.06, f.h + 0.06, 0.03, INK, 0, 0, 0);
       let tex;
       if (f.image) { tex = new THREE.TextureLoader().load(f.image); tex.colorSpace = THREE.SRGBColorSpace; }
@@ -479,13 +543,13 @@ export function buildWorld({ THREE, room, T, hot }) {
      LIVING ROOM (downstairs)
      ===================================================== */
   slot('couch', (p) => {
-    const fabric = std('#e8b4a0'), cushion = std('#efc3b0');
+    const fabric = std('#e8578a'), cushion = std('#ee6d98');   // same darker pink as the carpet
     box(p, 1.8, 0.34, 0.85, fabric, 0, 0.25, 0);
     [-0.43, 0.43].forEach((x) => box(p, 0.85, 0.16, 0.7, cushion, x, 0.5, 0.06));
     box(p, 1.8, 0.56, 0.22, fabric, 0, 0.62, -0.32);
     [-0.92, 0.92].forEach((x) => box(p, 0.18, 0.56, 0.85, fabric, x, 0.36, 0));
     [[-0.8, -0.35], [0.8, -0.35], [-0.8, 0.35], [0.8, 0.35]].forEach(([x, z]) => cyl(p, 0.03, 0.02, 0.08, woodDark, x, 0.04, z, 8));
-    ball(p, 0.17, '#F85D8E', -0.62, 0.68, -0.12, [1, 1, 0.45]).rotation.z = 0.3; // throw pillow
+    ball(p, 0.17, '#fbc4d5', -0.62, 0.68, -0.12, [1, 1, 0.45]).rotation.z = 0.3; // throw pillow (light, so it shows on the couch)
   });
   slot('mochi', (p, g) => {
     const white = std('#fffaf3', { roughness: 0.95 });
@@ -500,9 +564,12 @@ export function buildWorld({ THREE, room, T, hot }) {
   });
   slot('sideTableL', (p) => tableShape(p, { w: 0.5, d: 0.5, h: 0.55, shelf: false, round: true }));
   slot('sideTableR', (p) => tableShape(p, { w: 0.46, d: 0.46, h: 0.52 }));
+  // coffee table in front of the couch: low and wide, magazines stacked on the shelf, the zine on top
   slot('zineTable', (p) => {
-    tableShape(p, { w: 1.5, d: 0.5, h: 0.74 });
-    ['#F85D8E', '#7aa7ff', '#f2c94c', '#151515'].forEach((c, i) => box(p, 0.06, 0.26, 0.34, c, -0.55 + i * 0.07, 0.38, 0));
+    tableShape(p, { w: 1.15, d: 0.6, h: 0.42 });
+    ['#F85D8E', '#7aa7ff', '#f2c94c', '#151515'].forEach((c, i) => {
+      box(p, 0.3, 0.018, 0.4, c, -0.28 + (i % 2) * 0.03, 0.155 + i * 0.019, 0.01 * i).rotation.y = (i - 1.5) * 0.12;
+    });
   });
   const zine = slot('zine', (p, g) => {
     const cover = T.zineCoverTex();
@@ -532,8 +599,8 @@ export function buildWorld({ THREE, room, T, hot }) {
   });
   let tvCh = 0, tvClock = 0, tvLight;
   slot('tv', (p, g) => {
-    box(p, 1.56, 0.94, 0.07, INK, 0, 0, 0.035);
-    const scr = mesh(new THREE.PlaneGeometry(1.44, 0.81), screenMat, 0, 0, 0.072, p);
+    box(p, 2.3, 1.36, 0.07, INK, 0, 0, 0.035);
+    const scr = mesh(new THREE.PlaneGeometry(2.16, 1.215), screenMat, 0, 0, 0.072, p);
     scr.castShadow = false; scr.userData.noGlow = true;
     box(p, 0.3, 0.3, 0.04, '#333', 0, 0, -0.01);
     tvLight = new THREE.PointLight('#9fc6ff', 0, 5, 1.6); tvLight.position.set(0, 0, 0.9); p.add(tvLight);
@@ -578,7 +645,7 @@ export function buildWorld({ THREE, room, T, hot }) {
     const white = std('#f7f3ec');
     box(p, 2.2, 0.88, 0.6, white, 0, 0.44, 0);
     for (let i = -1; i <= 1; i++) deco(box(p, 0.008, 0.8, 0.01, INK, i * 0.55, 0.44, 0.305));
-    box(p, 2.26, 0.05, 0.66, INK, 0, 0.905, 0.01);
+    box(p, 2.26, 0.05, 0.66, '#e8578a', 0, 0.905, 0.01);   // countertop: carpet pink
     box(p, 0.5, 0.02, 0.36, '#9aa3ab', 0.45, 0.93, 0.03);
     cyl(p, 0.015, 0.015, 0.28, '#c9c9c9', 0.45, 1.07, -0.18, 8);
     box(p, 1.5, 0.04, 0.26, wood, -0.2, 1.6, -0.17);
@@ -643,9 +710,9 @@ export function buildWorld({ THREE, room, T, hot }) {
   });
   slot('island', (p) => {
     box(p, 2.2, 0.9, 0.62, '#f7f3ec', 0, 0.45, 0);
-    box(p, 2.34, 0.05, 0.74, INK, 0, 0.925, 0);
+    box(p, 2.34, 0.05, 0.74, '#e8578a', 0, 0.925, 0);
     [-0.5, 0.5].forEach((x) => {
-      cyl(p, 0.2, 0.2, 0.06, '#F85D8E', x, 0.7, 0.72, 20);
+      cyl(p, 0.2, 0.2, 0.06, '#e8578a', x, 0.7, 0.72, 20);
       [0, 2.1, 4.2].forEach((a) => { const l = cyl(p, 0.015, 0.015, 0.7, INK, x + Math.cos(a) * 0.13, 0.35, 0.72 + Math.sin(a) * 0.13, 6); l.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); });
     });
   });
@@ -669,11 +736,12 @@ export function buildWorld({ THREE, room, T, hot }) {
   });
 
   /* ---------- per-frame ---------- */
-  const cloths = [sheet, tapestry, loftRug, floorRug];
+  const cloths = [sheet, tapestry, floorRug];
   const hitList = [];
   let tvAcc = 0;
   W.setPractical = (k) => { W.practical = k; };
-  W.update = (dt, t, hots, hovered, ray, ndc, camera) => {
+  let lastFx = NaN, lastFy = NaN;
+  W.update = (dt, t, hots, hovered, ray, ndc, camera, inside) => {
     for (const c of cloths) c.step(Math.min(dt, 1 / 30));
     if (hovered === sheetHot) {
       ray.setFromCamera(ndc, camera);
@@ -682,6 +750,36 @@ export function buildWorld({ THREE, room, T, hot }) {
       if (hitList[0] && hitList[0].uv) heatAt(hitList[0].uv);
     }
     updateHeat(dt);
+    const stepTop = hovered && treadOf.get(hovered);
+    if (hovered === carpetHot || stepTop) {
+      ray.setFromCamera(ndc, camera);
+      hitList.length = 0;
+      (stepTop ? [stepTop] : carpetMesh.children).forEach((m) => m.raycast(ray, hitList));
+      hitList.sort((p, q) => p.distance - q.distance);
+      if (hitList[0] && hitList[0].uv) carpetHeatAt(hitList[0].uv);
+    }
+    updateCarpetHeat(dt);
+    // the floor isn't clickable, so warm it when the pointer is over it and nothing else
+    if (inside && !hovered && (ndc.x !== lastFx || ndc.y !== lastFy)) {
+      lastFx = ndc.x; lastFy = ndc.y;
+      ray.setFromCamera(ndc, camera);
+      const h = ray.intersectObject(room, true).find((i) => i.object.visible && !i.object.userData.noPick);
+      if (h && h.object === floorTop && h.uv) floorHeatAt(h.uv);
+    }
+    updateFloorHeat(dt);
+    // the picture frame under the pointer glows (from the room view or the zoomed-in gallery)
+    let lit = null;
+    if (hovered && (hovered === galleryHot || hovered.sub === 'gallery')) {
+      ray.setFromCamera(ndc, camera);
+      const hh = ray.intersectObject(W.galleryFrames, true)[0];
+      if (hh) lit = frameList.find((f) => { let o = hh.object; while (o) { if (o === f.fg) return true; o = o.parent; } return false; });
+    }
+    for (const f of frameList) {
+      const tgt = f === lit ? 1 : 0;
+      if (f.glow === tgt) continue;
+      f.glow += Math.sign(tgt - f.glow) * Math.min(Math.abs(tgt - f.glow), dt * 5);
+      glow(f.inner, f.glow, '#fff1dc', 0.6);
+    }
     const k = W.practical;
     bulbs.forEach((m, i) => (m.emissiveIntensity = 0.15 + k * (1.8 + Math.sin(t * 2 + i) * 0.5)));
     practicals.forEach((f) => f(k));

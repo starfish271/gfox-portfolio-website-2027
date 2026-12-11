@@ -23,11 +23,11 @@ Then open http://localhost:5173. (Opening `index.html` directly from Finder won'
 | Thing | Hover | Click |
 |---|---|---|
 | Clothing rack: tote, Safety Wings jacket, blank "next design" | garment swings | project card |
-| Bed sheet (thermochromic e-textiles) | warms up and reveals the hidden pink "Hi" | drag to rumple it · click for the card |
+| Bed sheet (thermochromic e-textiles) | woven grey; warms up to pink and reveals a hidden "Hi" | lift the open side · click for the card |
 | Tapestry above the bed | LEDs light up, it sways | zooms in to a woven carousel: Pixel Clip, Mini Digital Typewriter |
 | Scoby star lamp | lights up | Scoby Purse card |
 | Bedside table · aspen tree on it | wiggle / leaves rustle | Wooden Table card · Cut from the Same Cloth card |
-| Loft e-rug | | drag it around · click to put your own picture on it (never saved or uploaded) |
+| Loft carpet | | wall-to-wall tabby + twill weave · hover warms it (pink → grey) · click to weave in your own picture, then hover shows its inverse colours (never saved or uploaded) |
 | Stairs (bottom → top): EMAIL, LINKEDIN, GITHUB, INSTA, BLOG, ABOUT | label glows | email window · links · secret blog · about page |
 | Gallery wall on the stairs | frames shimmy | zooms in; each frame opens its card |
 | Mochi on the couch | squish | Mochi card (supports embedded demos) |
@@ -124,7 +124,7 @@ js/content.js         ← everything in the room
 js/backend.js         where messages are sent (Supabase settings)
 js/room/index.js      camera, scroll-in, clicking, zooming
 js/room/build.js      the loft: furniture, placeholders, hover animations
-js/room/cloth.js      rug / sheet / tapestry cloth physics (the e-rug)
+js/room/cloth.js      rug / sheet / tapestry cloth physics
 js/room/textures.js   wall words, rugs, sky, posters (drawn in the site fonts)
 js/room/panels.js     TV guide, tapestry carousel, fridge keyboard, email, rug tools
 tools/dom2svg.js      screen → editable SVG (for Figma)
