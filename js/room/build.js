@@ -349,8 +349,8 @@ export function buildWorld({ THREE, room, T, hot }) {
     });
   });
 
-  // the loft carpet: wall-to-wall tabby + twill weave, thermochromic (hover warms it: pink → grey,
-  // or a picture → its inverse colours); click to weave your own picture into it
+  // the loft carpet: wall-to-wall tabby + twill weave with a picture woven in (screen pixels by default),
+  // thermochromic (hover shows the picture's inverse colours); click to weave your own picture into it
   const CX0 = -5, CX1 = 5, CZ0 = -5, CZ1 = SZ + SD / 2;           // loft + stair landing
   const CW = 1600, CH = Math.round(CW * (CZ1 - CZ0) / (CX1 - CX0)), HW = 200, HH = Math.round(HW * CH / CW);
   const weaveO = T.weaveOverlay(CW, CH);
@@ -400,11 +400,14 @@ export function buildWorld({ THREE, room, T, hot }) {
     if (cWarm <= 0) cHeatX.clearRect(0, 0, HW, HH);
     drawCarpet();
   }
+  // the default carpet picture (a close-up of screen pixels); "reset" in the carpet tools goes back to it
+  let carpetDefault = null;
   const setRugImage = (img) => {
-    carpet = T.carpetLayers(CW, CH, img || null, weaveO);
+    carpet = T.carpetLayers(CW, CH, img || carpetDefault, weaveO);
     cHeatX.clearRect(0, 0, HW, HH); cWarm = 0;
     drawCarpet();
   };
+  { const im = new Image(); im.onload = () => { carpetDefault = im; setRugImage(null); }; im.src = 'assets/img/room/carpet-pixels.jpg'; }
   const carpetHot = hot(carpetMesh, {
     key: 'carpet', tip: 'Woven carpet · tabby + twill, colour-changing · hover to warm it up, click to weave in your own picture', cursor: '',
     click: () => A.rugTools(carpetMesh, null, setRugImage),

@@ -27,7 +27,7 @@ Then open http://localhost:5173. (Opening `index.html` directly from Finder won'
 | Tapestry above the bed | LEDs light up, it sways | zooms in to a woven carousel: Pixel Clip, Mini Digital Typewriter |
 | Scoby star lamp | lights up | Scoby Purse card |
 | Bedside table · aspen tree on it | wiggle / leaves rustle | Wooden Table card · Cut from the Same Cloth card |
-| Loft carpet | | wall-to-wall tabby + twill weave · hover warms it (pink → grey) · click to weave in your own picture, then hover shows its inverse colours (never saved or uploaded) |
+| Loft carpet | | wall-to-wall tabby + twill weave of a screen-pixel picture (`assets/img/room/carpet-pixels.jpg`), also on the stair treads · hover shows its inverse colours · click to weave in your own picture (never saved or uploaded) |
 | Stairs (bottom → top): EMAIL, LINKEDIN, GITHUB, INSTA, BLOG, ABOUT | label glows | email window · links · secret blog · about page |
 | Gallery wall on the stairs | frames shimmy | zooms in; each frame opens its card |
 | Mochi on the couch | squish | Mochi card (supports embedded demos) |
