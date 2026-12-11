@@ -1,7 +1,7 @@
 /* Hero photo: the dome + me, drawn on a canvas.
-   · the photo's edge tiles dissolve into the page colour (follows day / night)
-   · hovering the dome leaves a trail that turns into an ASCII dot grid, then fades back
-   · hovering me turns all of me into ASCII and I do a little jump
+   · the photo is a round cluster of tiles around the hole that dissolves into the page colour
+   · hovering the dome leaves a trail of ASCII letters in the page colour, then fades back
+   · getting close to me makes me glow silver (brighter the closer you get); hovering me makes me jump
    · the hole is see-through; it glows brighter as you get close, and clicking it opens About
 
    Swap the photo: replace assets/img/hero/hero-plate.webp (background, hole cut out)
@@ -12,7 +12,9 @@ const ME = 'assets/img/hero/hero-me.webp';
 const ASPECT = 3 / 4;                                   // photo width / height
 const HOLE = { x: 0.4884, y: 0.3189, rx: 0.09, ry: 0.051 }; // hole centre + radii, as fractions of the photo
 const RAMP = '·:-=+*#%@';                               // light → dense
-const TILES_ACROSS = 30;                                // size of the dissolving edge tiles
+const TILES_ACROSS = 30;                                // size of the dissolving tiles
+const BLOB = 0.64;                                      // how far the tiles reach from the hole (fraction of photo width)
+const SILVER = ['#ffffff', '#c7ccd4', '#f3f5f8', '#959daa', '#e8ebf0', '#b4bbc6', '#ffffff']; // metallic bands
 
 const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -38,8 +40,8 @@ export async function initHero({ root, link, reduced = false }) {
   /* ---------- sizing + baked layers ---------- */
   let W = 0, H = 0, dpr = 1, tile = 0, cell = 0, cols = 0, rows = 0, tCols = 0, tRows = 0;
   let tileRnd = null, tileEdge = null, tileCentre = null;
-  let plateCells = null, meCells = null, meHit = null, heat = null;
-  let plateRange = [0, 1], meRange = [0, 1];
+  let plateCells = null, meHit = null, meDist = null, heat = null, tileA = null;
+  let plateRange = [0, 1];
   // 5th–95th percentile brightness of a layer, so each layer uses the whole character ramp
   function lumRange(d, minA) {
     const v = [];
@@ -51,11 +53,17 @@ export async function initHero({ root, link, reduced = false }) {
   }
   const baked = document.createElement('canvas'), bx = baked.getContext('2d');
   const tmp = document.createElement('canvas'), tx = tmp.getContext('2d', { willReadFrequently: true });
-  let bg = [255, 255, 255], night = false;
+  let bg = [255, 255, 255], ink = [14, 14, 14], night = false;
+  // silver glow layers: a soft aura (drawn behind me) and a metallic sheen (on top of me)
+  const aura = document.createElement('canvas'), ax = aura.getContext('2d');
+  const aura2 = document.createElement('canvas'), ax2 = aura2.getContext('2d');
+  const sheen = document.createElement('canvas'), sx = sheen.getContext('2d');
+  const chrome = document.createElement('canvas'), cx2 = chrome.getContext('2d', { willReadFrequently: true });
 
   function readColours() {
     const cs = getComputedStyle(document.body);
     bg = rgb(cs.getPropertyValue('--bg') || '#ffffff');
+    ink = rgb(cs.getPropertyValue('--ink') || '#0e0e0e');
     night = (bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11) < 110;
     dirty = true;
   }
@@ -87,23 +95,98 @@ export async function initHero({ root, link, reduced = false }) {
       const k = j * tCols + i;
       tileRnd[k] = rnd();
       const side = Math.min(i, tCols - 1 - i), top = j, bottom = tRows - 1 - j;
-      // wider dissolve on the sides + top, a short one at the bottom
-      tileEdge[k] = Math.min(side / 4.5, top / 4.5, bottom / 2);
+      tileEdge[k] = Math.min(side / 2, top / 2, bottom / 2);   // never a hard edge at the photo border
       const dx = (i + 0.5) / tCols - HOLE.x, dy = ((j + 0.5) * tile / H - HOLE.y) * (H / W);
       tileCentre[k] = Math.hypot(dx, dy);
     }
+    // how much of each tile shows once the intro is done: a round, ragged cluster around the hole
+    tileA = new Float32Array(tCols * tRows);
+    for (let n = 0; n < tileA.length; n++) tileA[n] = tileShown(n, 1);
     // colour per ASCII cell
-    const pd = sample(plate, cols, rows), md = sample(me, cols, rows);
-    plateCells = pd; meCells = md;
-    plateRange = lumRange(pd, 0.5); meRange = lumRange(md, 0.35);
-    // finer mask of me for hover tests
+    const pd = sample(plate, cols, rows);
+    plateCells = pd; plateRange = lumRange(pd, 0.5);
+    // finer mask of me for hover tests, plus how far every point is from me
     meHit = { w: 150, h: 200, d: sample(me, 150, 200) };
+    meDist = distanceField(meHit);
+    // glow layers
+    buildGlow();
     heat = new Float32Array(cols * rows);
     bake(intro);
     dirty = true;
   }
 
-  // draw the photo with its edge tiles dissolved (k = intro progress 0..1)
+  function tileShown(n, k) {
+    if (reduced) k = 1;
+    const edge = smooth(clamp(tileEdge[n] + (tileRnd[n] - 0.5) * 0.6));
+    const grow = smooth(clamp((k * BLOB - tileCentre[n] - tileRnd[n] * 0.25) / 0.2));
+    return edge * grow;
+  }
+  // chamfer distance from every mask cell to the nearest pixel of me (in mask cells)
+  function distanceField({ w, h, d }) {
+    const D = new Float32Array(w * h), BIG = 1e6;
+    for (let n = 0; n < w * h; n++) D[n] = d[n * 4 + 3] > 120 ? 0 : BIG;
+    const a = 1, b = Math.SQRT2;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const n = y * w + x; let v = D[n];
+      if (x > 0) v = Math.min(v, D[n - 1] + a);
+      if (y > 0) { v = Math.min(v, D[n - w] + a); if (x > 0) v = Math.min(v, D[n - w - 1] + b); if (x < w - 1) v = Math.min(v, D[n - w + 1] + b); }
+      D[n] = v;
+    }
+    for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+      const n = y * w + x; let v = D[n];
+      if (x < w - 1) v = Math.min(v, D[n + 1] + a);
+      if (y < h - 1) { v = Math.min(v, D[n + w] + a); if (x < w - 1) v = Math.min(v, D[n + w + 1] + b); if (x > 0) v = Math.min(v, D[n + w - 1] + b); }
+      D[n] = v;
+    }
+    return D;
+  }
+  // silver silhouette at low resolution; scaling it back up gives a soft glow (works in every browser)
+  function silhouette(c, x, scale) {
+    c.width = Math.max(8, Math.round(W * scale)); c.height = Math.max(8, Math.round(H * scale));
+    x.clearRect(0, 0, c.width, c.height);
+    x.drawImage(me, 0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = '#e9edf2'; x.fillRect(0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'source-over';
+  }
+  function buildGlow() {
+    silhouette(aura, ax, 1 / 14);
+    silhouette(aura2, ax2, 1 / 40);
+    sheen.width = W; sheen.height = H;
+    // chrome me: brightness → light/dark metal bands, cool silver tint, detail kept
+    const cw = Math.round(W / 2), ch = Math.round(H / 2);
+    chrome.width = cw; chrome.height = ch;
+    cx2.clearRect(0, 0, cw, ch); cx2.drawImage(me, 0, 0, cw, ch);
+    const img = cx2.getImageData(0, 0, cw, ch), d = img.data;
+    const lums = [];
+    for (let o = 0; o < d.length; o += 16) if (d[o + 3] > 128) lums.push(d[o] * 0.3 + d[o + 1] * 0.59 + d[o + 2] * 0.11);
+    lums.sort((a, b) => a - b);
+    const lo = lums[(lums.length * 0.03) | 0] || 0, hi = lums[(lums.length * 0.97) | 0] || 255;
+    for (let o = 0; o < d.length; o += 4) {
+      if (!d[o + 3]) continue;
+      const v = clamp((d[o] * 0.3 + d[o + 1] * 0.59 + d[o + 2] * 0.11 - lo) / (hi - lo + 1));
+      const c = 0.5 * v + 0.5 * (0.5 + 0.5 * Math.sin(v * Math.PI * 3.2 - 0.9));
+      const out = 28 + 227 * c;
+      d[o] = out * 0.93; d[o + 1] = out * 0.96; d[o + 2] = Math.min(255, out * 1.02 + 6);
+    }
+    cx2.putImageData(img, 0, 0);
+  }
+  // me, coloured with moving metallic bands
+  function drawSheen(t) {
+    sx.globalCompositeOperation = 'source-over';
+    sx.clearRect(0, 0, W, H);
+    sx.drawImage(me, 0, 0, W, H);
+    sx.globalCompositeOperation = 'source-in';
+    // metallic bands, repeated twice and slid down slowly so the sheen loops seamlessly
+    const off = ((t * 0.12) % 1) * H;
+    const g = sx.createLinearGradient(0, off - H, W * 0.45, off + H);
+    const bands = [...SILVER, ...SILVER.slice(1)];
+    bands.forEach((c, i) => g.addColorStop(i / (bands.length - 1), c));
+    sx.fillStyle = g; sx.fillRect(0, 0, W, H);
+    sx.globalCompositeOperation = 'source-over';
+  }
+
+  // draw the photo with its tiles dissolved (k = intro progress 0..1)
   function bake(k) {
     bx.globalCompositeOperation = 'source-over';
     bx.clearRect(0, 0, W, H);
@@ -111,9 +194,7 @@ export async function initHero({ root, link, reduced = false }) {
     bx.globalCompositeOperation = 'destination-out';
     for (let j = 0; j < tRows; j++) for (let i = 0; i < tCols; i++) {
       const n = j * tCols + i;
-      const edge = clamp(tileEdge[n] * 1.15 + (tileRnd[n] - 0.5) * 0.9);
-      const grow = reduced ? 1 : clamp((k * 1.75 - tileCentre[n] - tileRnd[n] * 0.25) / 0.2);
-      const a = smooth(edge) * smooth(grow);
+      const a = tileShown(n, k);
       if (a >= 0.999) continue;
       bx.fillStyle = `rgba(0,0,0,${1 - a})`;
       bx.fillRect(Math.floor(i * tile), Math.floor(j * tile), Math.ceil(tile) + 1, Math.ceil(tile) + 1);
@@ -123,13 +204,13 @@ export async function initHero({ root, link, reduced = false }) {
   const tileAlpha = (ci, cj) => {   // visible amount of the tile under an ASCII cell
     const i = ci >> 1, j = cj >> 1, n = j * tCols + i;
     if (n < 0 || n >= tileEdge.length) return 0;
-    return smooth(clamp(tileEdge[n] * 1.15 + (tileRnd[n] - 0.5) * 0.9));
+    return tileA[n];
   };
 
   /* ---------- interaction state ---------- */
   let px = -1, py = -1, inside = false, overMe = false, overHole = false;
   let glow = 0, glowTarget = 0;
-  let ascii = 0, asciiTarget = 0, touchAsciiUntil = 0;
+  let meGlow = 0, meGlowTarget = 0, touchGlowUntil = 0;
   let jumpT = -1;
   let intro = reduced ? 1 : 0;
   let dirty = true, label = '';
@@ -138,6 +219,10 @@ export async function initHero({ root, link, reduced = false }) {
     if (u < 0 || u > 1 || v < 0 || v > 1) return false;
     const x = Math.min(meHit.w - 1, (u * meHit.w) | 0), y = Math.min(meHit.h - 1, (v * meHit.h) | 0);
     return meHit.d[(y * meHit.w + x) * 4 + 3] > 120;
+  };
+  const meNear = (u, v) => {   // distance to me, as a fraction of the photo width
+    const x = clamp((u * meHit.w) | 0, 0, meHit.w - 1), y = clamp((v * meHit.h) | 0, 0, meHit.h - 1);
+    return meDist[y * meHit.w + x] / meHit.w;
   };
   const holeDist = (u, v) => Math.hypot((u - HOLE.x) / HOLE.rx, (v - HOLE.y) / HOLE.ry);
   const jump = () => { if (!reduced && (jumpT < 0 || jumpT > 0.6)) jumpT = 0; };
@@ -152,7 +237,8 @@ export async function initHero({ root, link, reduced = false }) {
     const me2 = !overHole && isMe(u, v);
     if (me2 && !overMe) jump();
     overMe = me2;
-    asciiTarget = overMe ? 1 : 0;
+    // I glow silver as you come closer, fully when you're on me
+    meGlowTarget = overMe ? 1 : overHole ? 0 : Math.pow(clamp(1 - meNear(u, v) / 0.2), 2) * 0.75;
     // light gets brighter as you approach, full when you touch the hole
     glowTarget = overHole ? 1 : Math.pow(clamp(1 - (d - 1) / 4.5), 2);
     if (e.pointerType === 'mouse') setLabel(overHole ? 'about me ↗' : overMe ? 'hi!' : '');
@@ -168,13 +254,13 @@ export async function initHero({ root, link, reduced = false }) {
     px = u; py = v; dirty = true;
   }
   function onLeave() {
-    inside = overMe = overHole = false; asciiTarget = 0; glowTarget = 0; setLabel(''); dirty = true;
+    inside = overMe = overHole = false; meGlowTarget = 0; glowTarget = 0; setLabel(''); dirty = true;
   }
   root.addEventListener('pointermove', onMove);
   root.addEventListener('pointerleave', onLeave);
   root.addEventListener('pointerdown', (e) => {
     onMove(e);
-    if (overMe) { jump(); if (e.pointerType !== 'mouse') { asciiTarget = 1; touchAsciiUntil = performance.now() + 1800; } }
+    if (overMe) { jump(); if (e.pointerType !== 'mouse') { meGlowTarget = 1; touchGlowUntil = performance.now() + 1800; } }
   });
   link.addEventListener('focus', () => { glowTarget = 1; dirty = true; });
   link.addEventListener('blur', () => { glowTarget = 0; dirty = true; });
@@ -188,12 +274,12 @@ export async function initHero({ root, link, reduced = false }) {
     let l = clamp(((r * 0.3 + g * 0.59 + b * 0.11) / 255 - range[0]) / (range[1] - range[0]));
     return RAMP[Math.min(RAMP.length - 1, (l * RAMP.length) | 0)];
   }
-  // white letter with a faint shadow so it still reads on the pale tiles
+  // letter in the page colour, with a faint shadow in the text colour so it reads on the tiles
   const sh = () => Math.max(1, dpr * 0.8);
   function glyph(ch, x, y, k) {
-    ctx.fillStyle = `rgba(0,0,0,${0.3 * k})`;
+    ctx.fillStyle = `rgba(${ink[0]},${ink[1]},${ink[2]},${0.28 * k})`;
     ctx.fillText(ch, x + sh(), y + sh());
-    ctx.fillStyle = `rgba(255,255,255,${k})`;
+    ctx.fillStyle = `rgba(${bg[0]},${bg[1]},${bg[2]},${k})`;
     ctx.fillText(ch, x, y);
   }
 
@@ -208,7 +294,6 @@ export async function initHero({ root, link, reduced = false }) {
   }
 
   function draw(now, dt) {
-    const bgS = `rgb(${bg[0]},${bg[1]},${bg[2]})`;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(baked, 0, 0);
@@ -229,21 +314,32 @@ export async function initHero({ root, link, reduced = false }) {
       glyph(charFor(r, g, b, plateRange), x + cell / 2, y + cell / 2 + cell * 0.04, k);
     }
 
-    // me (photo ↔ ASCII), with the jump
+    // me, with the jump and the silver glow
     const p = jumpPose(jumpT);
     ctx.save();
     ctx.translate(W / 2, H);
     ctx.scale(p.sx, p.sy);
     ctx.translate(-W / 2, -H + p.y * H);
-    if (ascii < 0.999) { ctx.globalAlpha = 1 - ascii; ctx.drawImage(me, 0, 0, W, H); ctx.globalAlpha = 1; }
-    if (ascii > 0.001) {
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        const o = (j * cols + i) * 4, a = meCells[o + 3] / 255;
-        if (a < 0.35) continue;
-        const x = i * cell, y = j * cell, k = ascii * Math.min(1, a * 1.3);
-        const r = meCells[o], g = meCells[o + 1], b = meCells[o + 2];
-        glyph(charFor(r, g, b, meRange), x + cell / 2, y + cell / 2 + cell * 0.04, k);
-      }
+    if (meGlow > 0.003) {
+      const pulse = 0.9 + 0.1 * Math.sin(now / 1000 * 2.4);
+      ctx.save();
+      ctx.globalCompositeOperation = night ? 'lighter' : 'screen';
+      ctx.imageSmoothingQuality = 'high';
+      ctx.globalAlpha = Math.min(1, meGlow * 0.95 * pulse); ctx.drawImage(aura2, -W * 0.04, -H * 0.02, W * 1.08, H * 1.04);
+      ctx.globalAlpha = Math.min(1, meGlow * 1.1 * pulse); ctx.drawImage(aura, -W * 0.012, -H * 0.006, W * 1.024, H * 1.012);
+      ctx.restore();
+    }
+    ctx.drawImage(me, 0, 0, W, H);
+    if (meGlow > 0.003) {
+      // silver: the chrome version of me, with a slow highlight sliding over it
+      ctx.globalAlpha = meGlow;
+      ctx.drawImage(chrome, 0, 0, W, H);
+      drawSheen(now / 1000);
+      ctx.globalCompositeOperation = 'soft-light';
+      ctx.globalAlpha = meGlow * 0.7;
+      ctx.drawImage(sheen, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
     }
     ctx.restore();
 
@@ -291,10 +387,11 @@ export async function initHero({ root, link, reduced = false }) {
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (intro < 1 && document.body.classList.contains('ready')) { intro = Math.min(1, intro + dt / 1.6); bake(intro); dirty = true; }
-    if (touchAsciiUntil && now > touchAsciiUntil) { touchAsciiUntil = 0; overMe = false; asciiTarget = 0; }
+    if (touchGlowUntil && now > touchGlowUntil) { touchGlowUntil = 0; overMe = false; meGlowTarget = 0; }
     const ga = glowTarget > glow ? 6 : 2.5;
     if (Math.abs(glowTarget - glow) > 0.002) { glow += (glowTarget - glow) * Math.min(1, dt * ga); dirty = true; }
-    if (Math.abs(asciiTarget - ascii) > 0.002) { ascii += (asciiTarget - ascii) * Math.min(1, dt * 9); dirty = true; } else ascii = asciiTarget;
+    if (Math.abs(meGlowTarget - meGlow) > 0.002) { meGlow += (meGlowTarget - meGlow) * Math.min(1, dt * (meGlowTarget > meGlow ? 6 : 2.5)); dirty = true; } else meGlow = meGlowTarget;
+    if (meGlow > 0.003) dirty = true; // the sheen moves
     if (jumpT >= 0) { jumpT += dt; if (jumpT > 0.9) jumpT = -1; dirty = true; }
     if (glow > 0.003) dirty = true; // rays drift
     if (dirty && W) {
