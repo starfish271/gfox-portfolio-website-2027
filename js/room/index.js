@@ -1,0 +1,421 @@
+/* =========================================================
+   MY WORLD: a two-story loft built with Three.js.
+   Everything you'll want to change (projects, links, videos, scans,
+   positions) is in js/content.js, not here.
+   ========================================================= */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Cloth } from './cloth.js';
+import * as T from './textures.js';
+import * as P from './panels.js';
+import { buildWorld } from './build.js';
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* lighting keyframes: 0 sunrise · 1 day · 2 sunset · 3 night */
+const KF = {
+  hemiSky: ['#ffd9bd', '#ffffff', '#ffc2a1', '#3a4378'],
+  hemiGround: ['#8a6b5a', '#b9a593', '#7a5a6a', '#1a1626'],
+  hemiI: [1.05, 1.3, 0.95, 0.32],
+  sunColor: ['#ffb27a', '#fff3df', '#ff8a5a', '#93a8ff'],
+  sunI: [2.1, 2.7, 2.0, 0.4],
+  sunPos: [[14, 5, 3], [6, 14, 9], [2, 5, 14], [8, 12, 6]],
+  practical: [0.4, 0.0, 0.5, 1.0],
+  env: [0.4, 0.5, 0.36, 0.12],
+};
+const kfNum = (a, t) => { const i = Math.min(2, Math.floor(t)); return lerp(a[i], a[i + 1], t - i); };
+const kfCol = (a, t, out) => { const i = Math.min(2, Math.floor(t)); return out.set(a[i]).lerp(new THREE.Color(a[i + 1]), t - i); };
+const kfVec = (a, t, out) => { const i = Math.min(2, Math.floor(t)); return out.fromArray(a[i]).lerp(new THREE.Vector3().fromArray(a[i + 1]), t - i); };
+
+export async function initRoom({ openProject, track }) {
+  const stage = document.getElementById('worldStage');
+  const canvas = document.getElementById('worldCanvas');
+  const tip = document.getElementById('worldTip');
+  const loading = document.getElementById('worldLoading');
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const EDIT = new URLSearchParams(location.search).has('edit');
+
+  await T.loadFonts();
+
+  /* ---------- renderer / scene / camera ---------- */
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.45;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  const HOME = { pos: new THREE.Vector3(), target: new THREE.Vector3(-0.2, 2.3, -0.6), dist: 23 };
+  const HOME_DIR = new THREE.Vector3(1, 0.7, 1).normalize();
+
+  /* ---------- pointer state (registered BEFORE OrbitControls so we can claim drags on cloth) ---------- */
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2(9, 9);
+  let controls;
+  let hovered = null, inside = false, pointerDirty = false;
+  let press = null;          // { hot, hit, x, y, id }
+  let drag = null;           // { cloth, plane }
+  let mode = 'intro';        // intro (scroll dolly) · explore · busy (camera moving) · focus · gallery
+  const setNdc = (e) => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    setNdc(e);
+    if (mode !== 'explore' && mode !== 'gallery') return;
+    const hit = pickAt();
+    press = { hot: hit && hit.hot, hit: hit && hit.hit, x: e.clientX, y: e.clientY, id: e.pointerId, type: e.pointerType };
+    if (hit && hit.hot.cloth && e.pointerType === 'mouse' && !EDIT) controls.enabled = false;
+  }, { capture: true });
+
+  controls = new OrbitControls(camera, canvas);
+  controls.enableZoom = false;
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.rotateSpeed = 0.45;
+  controls.minAzimuthAngle = 0.08;
+  controls.maxAzimuthAngle = Math.PI / 2 - 0.08;
+  controls.minPolarAngle = 0.62;
+  controls.maxPolarAngle = Math.PI / 2 - 0.04;
+  controls.enabled = false;
+  if (touch) { controls.enableRotate = false; canvas.style.touchAction = 'pan-y'; }
+
+  /* ---------- build the loft ---------- */
+  const room = new THREE.Group(); scene.add(room);
+  const hots = [];
+  const W = buildWorld({ THREE, room, T, hot: (root, o) => { const h = { root, h: 0, target: 0, mats: null, ...o }; root.userData.hot = h; hots.push(h); return h; }, renderer });
+
+  /* ---------- lights ---------- */
+  const hemi = new THREE.HemisphereLight('#ffffff', '#b9a593', 1.2); scene.add(hemi);
+  const sun = new THREE.DirectionalLight('#fff3df', 2.5);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 50 });
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  sun.target.position.set(0, 1.5, -1); scene.add(sun, sun.target);
+
+  /* ---------- time of day ---------- */
+  let tod = window.__tod ?? 1, todDrawn = -1;
+  addEventListener('tod', (e) => { tod = e.detail; });
+  const tmpC = new THREE.Color(), tmpV = new THREE.Vector3();
+  function applyTod() {
+    hemi.color.copy(kfCol(KF.hemiSky, tod, tmpC));
+    hemi.groundColor.copy(kfCol(KF.hemiGround, tod, tmpC));
+    hemi.intensity = kfNum(KF.hemiI, tod);
+    sun.color.copy(kfCol(KF.sunColor, tod, tmpC));
+    sun.intensity = kfNum(KF.sunI, tod);
+    sun.position.copy(kfVec(KF.sunPos, tod, tmpV));
+    scene.environmentIntensity = kfNum(KF.env, tod);
+    W.setPractical(kfNum(KF.practical, tod));
+    if (Math.abs(todDrawn - tod) > 0.01) { W.drawSky(tod); todDrawn = tod; }
+  }
+
+  /* ---------- picking ---------- */
+  function allowed(h) {
+    if (mode === 'gallery') return h.sub === 'gallery';
+    return !h.sub && (mode === 'explore');
+  }
+  function pickAt() {
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObject(room, true);
+    for (const hit of hits) {
+      if (!hit.object.visible) continue;
+      for (let o = hit.object; o; o = o.parent) {
+        const h = o.userData.hot;
+        if (h && allowed(h)) return { hot: h, hit };
+      }
+      return null; // something solid is in the way
+    }
+    return null;
+  }
+  function setHover(h) {
+    if (h === hovered) return;
+    if (hovered) hovered.target = 0;
+    hovered = h;
+    if (h) h.target = 1;
+    canvas.style.cursor = h ? (h.cloth ? 'grab' : 'pointer') : (mode === 'explore' && !touch ? 'grab' : 'default');
+    dispatchEvent(new CustomEvent('cursor:label', { detail: h ? h.cursor || 'open' : '' }));
+    if (h) { tip.textContent = h.tip; tip.classList.add('on'); } else tip.classList.remove('on');
+  }
+  canvas.addEventListener('pointermove', (e) => {
+    inside = true; setNdc(e); pointerDirty = true;
+    if (press && !drag && press.hot && press.hot.cloth && press.type === 'mouse' && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) startClothDrag(e);
+    if (drag) moveClothDrag();
+  });
+  canvas.addEventListener('pointerleave', () => { inside = false; if (!drag) { ndc.set(9, 9); setHover(null); } });
+  const up = (e) => {
+    if (drag) { drag.cloth.endGrab(); drag = null; controls.enabled = mode === 'explore'; canvas.style.cursor = 'grab'; press = null; return; }
+    if (!press) return;
+    const p = press; press = null;
+    if (mode === 'explore') controls.enabled = true;
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 6) return;
+    setNdc(e);
+    const hit = pickAt();
+    if (EDIT) { editPick(); return; }
+    if (hit && hit.hot === p.hot) { setHover(null); hit.hot.click(hit.hit); }
+  };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', () => { if (drag) { drag.cloth.endGrab(); drag = null; } press = null; if (mode === 'explore') controls.enabled = true; });
+
+  /* ---------- dragging cloth (the e-rug interaction) ---------- */
+  const plane = new THREE.Plane(), planeHit = new THREE.Vector3();
+  function startClothDrag(e) {
+    const { hot, hit } = press;
+    const cloth = hot.cloth;
+    const i = cloth.indexFromUv(hit.uv);
+    if (cloth.layout === 'hang') plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0, 0, 1), hit.point.clone().add(new THREE.Vector3(0, 0, 0.35)));
+    else plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0, 1, 0), hit.point.clone().add(new THREE.Vector3(0, hot.lift ?? 0.35, 0)));
+    cloth.startGrab(i);
+    drag = { cloth };
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = 'grabbing';
+    tip.classList.remove('on');
+  }
+  function moveClothDrag() {
+    ray.setFromCamera(ndc, camera);
+    if (ray.ray.intersectPlane(plane, planeHit)) drag.cloth.moveGrab(planeHit);
+  }
+
+  /* ---------- camera moves + focus views ---------- */
+  let tween = null;
+  const camTarget = new THREE.Vector3().copy(HOME.target);
+  function flyTo(pos, target, dur = 1.1, done) {
+    tween = { fp: camera.position.clone(), ft: camTarget.clone(), tp: pos.clone(), tt: target.clone(), t: 0, dur, done };
+  }
+  // while zoomed in, the page must not scroll (it would drive the intro camera).
+  // Blocking input instead of overflow:hidden keeps the sticky stage in place.
+  const stopScroll = (e) => { if (!e.target.closest || !e.target.closest('.rpanel, .pwin')) e.preventDefault(); };
+  const stopKeys = (e) => {
+    if (e.target.closest && e.target.closest('input, textarea, .pwin__body')) return;
+    if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+  };
+  let locked = false;
+  function lockScroll(on) {
+    if (on === locked) return; locked = on;
+    const f = on ? addEventListener : removeEventListener;
+    f('wheel', stopScroll, { passive: false });
+    f('touchmove', stopScroll, { passive: false });
+    f('keydown', stopKeys);
+  }
+  function focus(pos, target, nextMode, after) {
+    mode = 'busy'; controls.enabled = false; lockScroll(true); setHover(null);
+    flyTo(pos, target, 1.15, () => { mode = nextMode; after && after(); });
+  }
+  function goHome() {
+    mode = 'busy'; setHover(null);
+    flyTo(HOME.pos, HOME.target, 1.2, () => { mode = 'explore'; controls.target.copy(HOME.target); controls.enabled = true; lockScroll(false); });
+  }
+  const center = (o) => new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+  /** fly to an object along the home view direction and open its card */
+  function openCard(obj, id, list, dist = 4.2) {
+    const c = center(obj);
+    focus(c.clone().add(HOME_DIR.clone().multiplyScalar(dist)), c, 'focus', () =>
+      openProject(id, { list, onClosed: goHome }));
+  }
+  function frontOf(obj, normal, dist, lift = 0.15) {
+    const c = center(obj);
+    return [c.clone().add(normal.clone().multiplyScalar(dist)).add(new THREE.Vector3(0, lift, 0)), c];
+  }
+
+  /* actions the world's hotspots call (see build.js) */
+  W.bind({
+    card: openCard,
+    tapestry(obj) {
+      const [p, c] = frontOf(obj, new THREE.Vector3(0.12, 0, 1).normalize(), 4.2);
+      focus(p, c, 'focus', () => P.openTapestry({ openProject, onClose: goHome }));
+    },
+    tv(obj) {
+      const [p, c] = frontOf(obj, new THREE.Vector3(1, 0, 0.1).normalize(), 2.6, 0);
+      focus(p, c, 'focus', () => P.openTv({ onClose: goHome, onChannel: (i) => W.tvChannel(i) }));
+    },
+    fridge() {
+      const [p, c] = frontOf(W.freezer, new THREE.Vector3(0.05, 0, 1).normalize(), 2.2, 0.05);
+      focus(p, c, 'focus', () => P.openFridge({ onType: W.writeFridge, onSent: W.fridgeSent, onClose: goHome }));
+    },
+    gallery(obj) {
+      const [p, c] = frontOf(W.galleryFrames || obj, new THREE.Vector3(0.08, 0.05, 1).normalize(), 3.3, 0);
+      focus(p, c, 'gallery', () => { galleryBack = P.backButton('BACK TO ROOM', () => { galleryBack = null; goHome(); }); });
+    },
+    galleryFrame(id, list) { openProject(id, { list }); },
+    rugTools(obj, cloth, setImage) {
+      const c = center(obj);
+      focus(c.clone().add(HOME_DIR.clone().multiplyScalar(5.5)), c, 'focus', () =>
+        P.openRugTools({ onImage: setImage, onReset: () => { cloth.reset(); setImage(null); }, onClose: goHome }));
+    },
+    // the rug that says "want to connect?": drag it, or click to go to the fridge
+    connect() { W.actions.fridge(); },
+    email() { P.openEmail({}); },
+    link(url) {
+      const local = !/^https?:/i.test(url);
+      if (url === '#' || !url) { tip.textContent = 'link coming soon'; tip.classList.add('on'); setTimeout(() => tip.classList.remove('on'), 1400); return; }
+      if (local) location.href = url; else window.open(url, '_blank', 'noopener');
+    },
+    zine() { document.getElementById('zine').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
+  });
+  let galleryBack = null;
+
+  /* ---------- sizing ---------- */
+  function computeHome() {
+    const a = camera.aspect;
+    const k = a < 1.25 ? Math.pow(1.25 / a, 0.9) : 1;
+    HOME.pos.copy(HOME.target).add(HOME_DIR.clone().multiplyScalar(HOME.dist * k));
+  }
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    computeHome();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  let visible = true;
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { rootMargin: '200px' }).observe(stage);
+
+  /* ---------- scroll: the zine on the table → the whole room ---------- */
+  const zinePose = () => {
+    const z = W.zinePos();
+    return { pos: z.clone().add(new THREE.Vector3(0.32, 1.25, 0.06)), target: z.clone().add(new THREE.Vector3(-0.02, 0, 0)) };
+  };
+  function scrollProgress() {
+    if (!track) return 1;
+    const r = track.getBoundingClientRect();
+    return clamp01((innerHeight * 0.15 - r.top) / (innerHeight * 1.05));
+  }
+
+  /* ---------- edit mode: drag things into place, copy the numbers ---------- */
+  let editPick = () => {};
+  if (EDIT) editPick = await setupEdit({ THREE, scene, camera, canvas, controls, ray, ndc, W, room });
+
+  /* ---------- the loop ---------- */
+  const clock = new THREE.Clock();
+  let first = true, introP = -1;
+  function tick() {
+    requestAnimationFrame(tick);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!visible) return;
+    const t = clock.elapsedTime;
+
+    // intro dolly: driven by scroll until you're fully in the room
+    const p = scrollProgress();
+    if (mode === 'intro' || (mode === 'explore' && p < 0.995)) {
+      if (mode === 'explore') { mode = 'intro'; controls.enabled = false; setHover(null); }
+      if (p !== introP) {
+        introP = p;
+        const e = ease(p), z = zinePose();
+        camera.position.lerpVectors(z.pos, HOME.pos, e);
+        camTarget.lerpVectors(z.target, HOME.target, e);
+        camera.fov = lerp(42, 30, e); camera.updateProjectionMatrix();
+      }
+      camera.lookAt(camTarget);
+      if (p >= 0.995) {
+        mode = 'explore'; camera.fov = 30; camera.updateProjectionMatrix();
+        camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.enabled = true; introP = -1;
+      }
+    } else if (tween) {
+      tween.t += dt / tween.dur;
+      const e = ease(Math.min(1, tween.t));
+      camera.position.lerpVectors(tween.fp, tween.tp, e);
+      camTarget.lerpVectors(tween.ft, tween.tt, e);
+      camera.lookAt(camTarget);
+      if (tween.t >= 1) { const d = tween.done; tween = null; d && d(); }
+    } else if (mode === 'explore') {
+      controls.update();
+      camTarget.copy(controls.target);
+    } else camera.lookAt(camTarget);
+
+    if (inside && pointerDirty && !drag && (mode === 'explore' || mode === 'gallery') && !press) { pointerDirty = false; const pk = pickAt(); setHover(pk ? pk.hot : null); }
+
+    applyTod();
+    W.update(dt, t, hots, hovered, ray, ndc, camera);
+    for (const h of hots) {
+      h.h += (h.target - h.h) * Math.min(1, dt * 8);
+      if (h.anim) h.anim(h.h, t, dt);
+    }
+
+    renderer.render(scene, camera);
+    if (first) { first = false; loading.style.opacity = 0; }
+  }
+  tick();
+  // handy in the browser console: __room.mode, __room.hots
+  window.__room = { get mode() { return mode; }, state: () => ({ inside, pointerDirty, press: !!press, drag: !!drag }), hots, camera, controls, pickAt, ndc, get hovered() { return hovered; },
+    snapshot() { renderer.render(scene, camera); return canvas.toDataURL('image/png'); },
+    raw() { ray.setFromCamera(ndc, camera); return ray.intersectObject(room, true).slice(0, 4).map((h) => [h.object.geometry.type, +h.distance.toFixed(2), h.object.parent && h.object.parent.name, !!h.object.material.transparent]); } };
+
+  return {
+    /** jump straight to something (used by the zine "find it" buttons + list view) */
+    focusThing(key) {
+      const h = hots.find((x) => x.key === key);
+      if (!h || mode !== 'explore') return false;
+      h.click();
+      return true;
+    },
+    get mode() { return mode; },
+  };
+}
+
+/* ---------- ?edit mode ---------- */
+async function setupEdit({ THREE, scene, camera, canvas, controls, ray, ndc, W, room }) {
+  const { TransformControls } = await import('three/addons/controls/TransformControls.js');
+  const tc = new TransformControls(camera, canvas);
+  tc.addEventListener('dragging-changed', (e) => { controls.enabled = !e.value; });
+  scene.add(tc.getHelper());
+  const box = document.createElement('div');
+  box.className = 'editbox';
+  box.innerHTML = `<b>EDIT MODE</b><p>Click an object, then drag the arrows. Keys: <kbd>W</kbd> move · <kbd>E</kbd> rotate · <kbd>R</kbd> scale. Copy the line into js/content.js → OBJECTS.</p><pre id="editOut">click something…</pre><button class="pill" id="editCopy"><span>COPY</span></button> <button class="pill" id="editExport"><span>EXPORT FOR BLENDER</span></button>`;
+  document.body.appendChild(box);
+  const out = box.querySelector('#editOut');
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const deg = (v) => Math.round(THREE.MathUtils.radToDeg(v));
+  function write() {
+    const o = tc.object; if (!o) return;
+    out.textContent = `${o.name}: { pos: [${o.position.toArray().map(r2).join(', ')}], rot: [${deg(o.rotation.x)}, ${deg(o.rotation.y)}, ${deg(o.rotation.z)}], scale: ${r2(o.scale.x)} },`;
+  }
+  tc.addEventListener('objectChange', () => { tc.object.scale.setScalar(tc.object.scale.x); write(); });
+  box.querySelector('#editCopy').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(out.textContent));
+  addEventListener('keydown', (e) => { const m = { w: 'translate', e: 'rotate', r: 'scale' }[e.key]; if (m) tc.setMode(m); });
+  const download = (name, blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name.split('/').pop(); a.click(); };
+  box.querySelector('#editExport').addEventListener('click', async () => {
+    tc.detach();
+    out.textContent = 'exporting…';
+    const n = await exportForBlender({ THREE, room, W, save: download });
+    out.textContent = `saved room.glb + ${n} objects. Open them in Blender: File → Import → glTF.`;
+  });
+  window.__exportForBlender = (save) => { tc.detach(); return exportForBlender({ THREE, room, W, save }); };
+  return () => {
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(Object.values(W.slots), true)[0];
+    if (!hit) return;
+    let o = hit.object; while (o && !o.userData.slot) o = o.parent;
+    if (o) { tc.attach(o); write(); }
+  };
+}
+
+/* ---------- export the room (and each object on its own) as .glb for Blender ---------- */
+async function exportForBlender({ THREE, room, W, save }) {
+  const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+  const ex = new GLTFExporter();
+  const glb = async (obj) => new Blob([await ex.parseAsync(obj, { binary: true, onlyVisible: true, maxTextureSize: 2048 })], { type: 'model/gltf-binary' });
+  room.name = 'room';
+  await save('blender/room.glb', await glb(room));
+  let n = 0;
+  for (const [key, g] of Object.entries(W.slots)) {
+    // each object on its own, sitting at the origin, so it's easy to remodel
+    const p = g.position.clone(), r = g.rotation.clone(), sc = g.scale.clone(), parent = g.parent;
+    const holder = new THREE.Group(); holder.name = key;
+    g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1);
+    holder.add(g);
+    try { await save(`blender/objects/${key}.glb`, await glb(holder)); n++; }
+    finally { parent.add(g); g.position.copy(p); g.rotation.copy(r); g.scale.copy(sc); }
+  }
+  return n;
+}

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>design files · Gwyn's World</title><link rel="stylesheet" href="../css/style.css">
+<style>body{background:#e9e6e0;cursor:auto;padding:40px;font:500 14px var(--sans)}h1{font:600 64px/.9 var(--sans);letter-spacing:-.06em;margin:0 0 8px}
+.grid{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}figure{margin:0}figcaption{font:700 11px var(--mono);margin:8px 0}
+.f{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12);overflow:hidden}.f svg{display:block;width:100%;height:auto}</style></head><body>
+<h1>Design files</h1><p>Each one is an SVG in <b>design/screens/</b> you can drag into Figma. These previews use the site fonts.</p>
+<div class="grid" id="grid"></div>
+<script src="files.js"></script>
+<script>
+const grid = document.getElementById('grid');
+for (const f of window.FILES) {
+  const fig = document.createElement('figure'); const mob = f.startsWith('mobile');
+  fig.innerHTML = '<figcaption>' + f + '</figcaption><div class="f" style="width:' + (mob ? 195 : f.startsWith('design') ? 720 : 576) + 'px"></div>';
+  grid.appendChild(fig);
+  fetch(f.startsWith('design') ? f : 'screens/' + f).then((r) => r.text()).then((t) => {
+    const k = 'p' + Math.random().toString(36).slice(2, 6) + '-'; // keep ids unique across previews
+    t = t.replace(/^<\?xml[^>]*>/, '').replace(/id="([^"]+)"/g, 'id="' + k + '$1"').replace(/url\(#/g, 'url(#' + k);
+    fig.querySelector('.f').innerHTML = t;
+  });
+}
+</script></body></html>

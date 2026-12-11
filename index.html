@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gwyn's World · designer & maker</title>
+  <meta name="description" content="Gwyn is a designer and maker building small worlds for big ideas. Flip through the zine, then wander around the room.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
+</head>
+<body>
+
+  <!-- ============ LOADER (shows once per visit) ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="loader__meta">( EST. 2026 )</span>
+    <img class="loader__mascot" src="assets/img/mascot.svg" alt="">
+    <span class="loader__meta">( LOADING MY WORLD )</span>
+    <div class="loader__bar"><i></i></div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg class="cursor__arrow" viewBox="0 0 28 28"><path d="M3 2 L24 13 L14 15.5 L10 25 Z" /></svg>
+    <span class="cursor__label"></span>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Back to top">GWYN<img src="assets/img/mascot.svg" alt=""></a>
+    <nav class="nav__mid">
+      <a class="pill" href="#zine" data-cursor="flip"><span data-roll>WORK</span></a>
+      <a class="pill" href="#world" data-cursor="explore"><span data-roll>MY WORLD</span></a>
+      <a class="pill" href="#contact" data-cursor="say hi"><span data-roll>CONTACT</span></a>
+    </nav>
+    <nav class="nav__right">
+      <a class="pill" href="#" data-site-link="Résumé"><span data-roll>RÉSUMÉ</span></a>
+      <a class="pill" href="#contact"><span data-roll>SAY HI ✿</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <h1 class="hero__title" aria-label="Gwyn's World">
+        <span class="line"><span class="line__in" data-site="line1">Gwyn's</span></span>
+        <span class="line"><span class="line__in" data-site="line2">World</span></span>
+        <span class="hero__year">( <span data-site="year">2026</span> )</span>
+        <span class="hero__loc">( BASED IN <span data-site="location">YOUR CITY</span> )</span>
+      </h1>
+
+      <div class="hero__copy">
+        <p class="hero__headline" data-site="headline">GWYN IS A DESIGNER &amp; MAKER BUILDING<br>SMALL WORLDS FOR BIG IDEAS</p>
+        <p class="hero__sub" data-site="subline">BRANDING, ZINES, INTERFACES, 3D TOYS &amp; WHATEVER ELSE<br>CATCHES MY EYE THIS WEEK.</p>
+      </div>
+
+      <a class="pill pill--big hero__cta" href="#zine" data-cursor="let's go"><span data-roll>ENTER ↓</span></a>
+
+      <!-- Replace with a transparent PNG cutout of you: assets/img/hero.png -->
+      <div class="hero__photo" id="heroPhoto">
+        <img src="assets/img/hero-placeholder.svg" alt="Gwyn" draggable="false">
+      </div>
+
+      <div class="hero__strip">
+        <span>[</span><span data-site="taglineA">I make small worlds</span><i class="strip__line"></i><span data-site="taglineB">You're welcome to visit</span><span>]</span>
+      </div>
+
+      <div class="hero__time">
+        <div class="tod" data-tod>
+          <span class="tod__label" data-tod-label>DAY</span>
+          <input class="tod__range" type="range" min="0" max="3" step="0.01" value="1" aria-label="Time of day: sunrise, day, sunset, night" data-cursor="drag">
+        </div>
+        <button class="mode" id="modeToggle" aria-pressed="false" data-cursor="click">
+          <span class="mode__switch"><i></i></span> <span class="mode__txt">LIGHTS OFF</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ ZINE ============ -->
+    <section class="zine" id="zine" aria-label="Selected work zine">
+      <div class="zine__sticky">
+        <div class="zine__head">
+          <span class="label">( SELECTED WORK )</span>
+          <span class="label zine__count" id="zineCount">COVER</span>
+        </div>
+        <div class="book-wrap">
+          <div class="book" id="book"></div>
+        </div>
+        <div class="zine__ctrl">
+          <button class="pill" id="zinePrev" data-cursor="back"><span data-roll>← PREV</span></button>
+          <span class="label">SCROLL OR CLICK TO FLIP</span>
+          <button class="pill" id="zineNext" data-cursor="flip"><span data-roll>NEXT →</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3D WORLD ============ -->
+    <!-- Scrolling down from the zine pulls the camera back from the zine on my table out to the whole loft. -->
+    <section class="world" id="world" aria-label="Gwyn's room">
+      <div class="world__track" id="worldTrack">
+        <div class="world__stage" id="worldStage">
+          <canvas id="worldCanvas" aria-hidden="true"></canvas>
+          <div class="world__loading" id="worldLoading">( TIDYING MY ROOM… )</div>
+          <div class="world__hud">
+            <span class="label">( MY WORLD )</span>
+            <span class="label world__hint">DRAG TO LOOK AROUND · HOVER THINGS · CLICK TO OPEN · DRAG THE RUGS</span>
+          </div>
+          <div class="world__time">
+            <div class="tod" data-tod>
+          <span class="tod__label" data-tod-label>DAY</span>
+          <input class="tod__range" type="range" min="0" max="3" step="0.01" value="1" aria-label="Time of day: sunrise, day, sunset, night" data-cursor="drag">
+        </div>
+          </div>
+          <div class="world__tip" id="worldTip"></div>
+        </div>
+      </div>
+      <!-- Accessible list version of the room (also great for recruiters / SEO) -->
+      <details class="world__list">
+        <summary class="label">CAN'T SEE THE 3D? → LIST VIEW</summary>
+        <ul id="projectList"></ul>
+      </details>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="marquee" aria-hidden="true"><div class="marquee__in" id="marquee"></div></div>
+      <span class="label">( SAY HI )</span>
+      <a class="contact__mail" id="contactMail" href="mailto:hello@yourdomain.com" data-cursor="email me">hello@yourdomain.com</a>
+      <div class="contact__links" id="contactLinks"></div>
+      <footer class="foot">
+        <span>© <span data-site="year">2026</span> GWYN'S WORLD</span>
+        <span>MADE BY HAND (AND A LITTLE THREE.JS)</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ PROJECT WINDOW (opened from zine + room) ============ -->
+  <div class="pwin-backdrop" id="pwinBackdrop"></div>
+  <article class="pwin" id="pwin" role="dialog" aria-modal="true" aria-labelledby="pwinTitle" hidden>
+    <div class="pwin__bar" id="pwinBar">
+      <span class="pwin__dots"><i></i><i></i><i></i></span>
+      <span class="pwin__file" id="pwinFile">project.zine</span>
+      <button class="pwin__close" id="pwinClose" aria-label="Close" data-cursor="close">✕</button>
+    </div>
+    <div class="pwin__body" id="pwinBody"></div>
+  </article>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

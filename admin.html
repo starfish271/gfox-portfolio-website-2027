@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>inbox · Gwyn's World</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="page-nav">
+    <a class="logo" href="index.html" style="color:var(--ink)">GWYN<img src="assets/img/mascot.svg" alt="" style="filter:none"></a>
+    <button class="pill" id="signOut" hidden><span>SIGN OUT</span></button>
+  </header>
+  <main class="page-wrap">
+    <span class="tag">( ADMIN )</span>
+    <h1 class="page-title">the fridge <em>+ inbox</em></h1>
+    <p class="note" id="status"></p>
+    <form class="admin-form" id="login" hidden>
+      <input type="email" id="email" required placeholder="your email" autocomplete="email">
+      <button class="pill" type="submit"><span>EMAIL ME A SIGN-IN LINK</span></button>
+    </form>
+    <div class="admin-form" id="filters" hidden>
+      <button class="pill" data-f="all"><span>ALL</span></button>
+      <button class="pill" data-f="fridge"><span>FRIDGE NOTES</span></button>
+      <button class="pill" data-f="email"><span>EMAILS</span></button>
+      <button class="pill" id="refresh"><span>REFRESH ↻</span></button>
+    </div>
+    <div class="inbox" id="inbox"></div>
+  </main>
+
+  <script type="module">
+    /* Only you can read messages: the database rules (README → "Fridge messages + email")
+       let anyone ADD a message but only your signed-in email READ or DELETE them. */
+    import { BACKEND, isLive } from './js/backend.js';
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const status = (t) => ($('#status').textContent = t);
+    let rows = [], filter = 'all';
+
+    function draw() {
+      const list = rows.filter((r) => filter === 'all' || r.kind === filter);
+      $('#inbox').innerHTML = list.length ? list.map((r) => `
+        <article class="msg">
+          <header><span class="tag">${r.kind === 'fridge' ? 'FRIDGE ✿' : 'EMAIL ✉'}</span>
+            <span>${new Date(r.created_at).toLocaleString()}</span>
+            ${r.sender ? `<span>FROM ${esc(r.sender)}</span>` : ''}
+            ${isLive() ? `<button class="pill del" data-del="${r.id}"><span>DELETE</span></button>` : ''}</header>
+          ${r.subject ? `<b>${esc(r.subject)}</b>` : ''}
+          <div class="body">${esc(r.body)}</div>
+          ${r.kind === 'email' && /@/.test(r.sender) ? `<a class="pill" style="justify-self:start" href="mailto:${esc(r.sender)}?subject=${encodeURIComponent('Re: ' + (r.subject || 'hi'))}"><span>REPLY ↗</span></a>` : ''}
+        </article>`).join('') : '<p class="note">nothing here yet.</p>';
+    }
+    document.addEventListener('click', (e) => {
+      const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; draw(); }
+      const d = e.target.closest('[data-del]'); if (d && confirm('Delete this message for good?')) del(d.dataset.del);
+    });
+
+    if (!isLive()) {
+      status('DEMO MODE: the backend is not set up yet (see README). Showing notes saved in THIS browser only.');
+      rows = JSON.parse(localStorage.getItem('gwyn-demo-outbox') || '[]');
+      $('#filters').hidden = false; $('#refresh').hidden = true; draw();
+    } else {
+      // coming back from the email link: the token is in the URL hash
+      const h = new URLSearchParams(location.hash.slice(1));
+      if (h.get('access_token')) { sessionStorage.setItem('gwyn-admin', JSON.stringify({ t: h.get('access_token'), exp: Date.now() + (+h.get('expires_in') || 3600) * 1000 })); history.replaceState(null, '', location.pathname); }
+      const sess = JSON.parse(sessionStorage.getItem('gwyn-admin') || 'null');
+      if (sess && sess.exp > Date.now()) load(sess.t); else showLogin();
+    }
+
+    function showLogin() {
+      $('#login').hidden = false; $('#email').value = BACKEND.adminEmail || '';
+      status('Sign in to read your messages.');
+    }
+    $('#login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const redirect = location.origin + location.pathname;
+      const r = await fetch(`${BACKEND.supabaseUrl}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`, {
+        method: 'POST', headers: { apikey: BACKEND.supabaseAnonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: $('#email').value, create_user: false }),
+      });
+      status(r.ok ? 'Check your email for the sign-in link.' : 'Could not send the link. Is this email added as a user in Supabase?');
+    });
+    async function load(token) {
+      status('Loading…');
+      const r = await fetch(`${BACKEND.supabaseUrl}/rest/v1/${BACKEND.table}?select=*&order=created_at.desc`, { headers: { apikey: BACKEND.supabaseAnonKey, Authorization: `Bearer ${token}` } });
+      if (r.status === 401) { sessionStorage.removeItem('gwyn-admin'); return showLogin(); }
+      rows = await r.json();
+      status(`${rows.length} message${rows.length === 1 ? '' : 's'}`);
+      $('#filters').hidden = false; $('#signOut').hidden = false; draw();
+      $('#refresh').onclick = () => load(token);
+      $('#signOut').onclick = () => { sessionStorage.removeItem('gwyn-admin'); location.reload(); };
+      window.__token = token;
+    }
+    async function del(id) {
+      const r = await fetch(`${BACKEND.supabaseUrl}/rest/v1/${BACKEND.table}?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers: { apikey: BACKEND.supabaseAnonKey, Authorization: `Bearer ${window.__token}` } });
+      if (r.ok) { rows = rows.filter((x) => String(x.id) !== String(id)); draw(); }
+    }
+  </script>
+</body>
+</html>

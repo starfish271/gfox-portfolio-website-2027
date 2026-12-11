@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><clipPath id="line-clip"><rect x="20.16" y="117" width="656.62" height="185.75"/></clipPath>
+<clipPath id="line-clip_2"><rect x="20.16" y="294.12" width="506.68" height="185.75"/></clipPath>
+<clipPath id="roll-clip"><rect x="581.09" y="654.66" width="121.09" height="34.84"/></clipPath>
+<clipPath id="pill-clip"><rect x="561.59" y="645.16" width="160.09" height="51.84" rx="25.92"/></clipPath>
+<linearGradient id="grad" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#ffb59c"/><stop offset="0.33" stop-color="#79c2ff"/><stop offset="0.66" stop-color="#ff8a5b"/><stop offset="1" stop-color="#1b1640"/></linearGradient>
+<clipPath id="hero-clip"><rect x="0" y="0" width="1440" height="900"/></clipPath>
+<clipPath id="roll-clip_2"><rect x="545.13" y="30.15" width="45.63" height="18.7"/></clipPath>
+<clipPath id="pill-clip_2"><rect x="532.63" y="23.65" width="70.63" height="30.7" rx="15.35"/></clipPath>
+<clipPath id="roll-clip_3"><rect x="641.75" y="30.15" width="81.37" height="18.7"/></clipPath>
+<clipPath id="pill-clip_3"><rect x="629.25" y="23.65" width="106.37" height="30.7" rx="15.35"/></clipPath>
+<clipPath id="roll-clip_4"><rect x="774.12" y="30.15" width="71.77" height="18.7"/></clipPath>
+<clipPath id="pill-clip_4"><rect x="761.62" y="23.65" width="96.77" height="30.7" rx="15.35"/></clipPath>
+<clipPath id="roll-clip_5"><rect x="1241.32" y="30.15" width="60.84" height="18.7"/></clipPath>
+<clipPath id="pill-clip_5"><rect x="1228.82" y="23.65" width="85.84" height="30.7" rx="15.35"/></clipPath>
+<clipPath id="roll-clip_6"><rect x="1337.16" y="30.15" width="61.54" height="18.7"/></clipPath>
+<clipPath id="pill-clip_6"><rect x="1324.66" y="23.65" width="86.54" height="30.7" rx="15.35"/></clipPath>
+<clipPath id="custom-cursor-clip"><rect x="0" y="0" width="1440" height="11491"/></clipPath></defs>
+<g id="screen">
+<rect id="page-background" x="0" y="0" width="1440" height="900" fill="rgb(255, 243, 234)"/>
+<g id="custom-cursor">
+<rect x="0" y="0" width="1440" height="11491" fill="#fff3ea" id="fill"/>
+<g clip-path="url(#custom-cursor-clip)"><g id="top">
+<g id="hero">
+<g clip-path="url(#hero-clip)"><g id="herophoto">
+<g id="img">
+<image id="gwyn" x="740.13" y="27" width="714.27" height="873" preserveAspectRatio="none" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgMTEwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNocm9tZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGY0ZjYiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2I5YmNjNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2ZkZmRmZCIvPjxzdG9wIG9mZnNldD0iLjgiIHN0b3AtY29sb3I9IiM4ZTkyOWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkZmUxZTYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSIuNSIgY3k9Ii40NSIgcj0iLjYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjA4YSIgc3RvcC1vcGFjaXR5PSIuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmIwOGEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSI0NzAiIGN5PSI1MjAiIHJ4PSI0MzAiIHJ5PSI1MjAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8IS0tIGJpZyBjaHJvbWUgbWFzY290ICJyaWRlIiAoc3RhbmQtaW4gZm9yIHRoZSB1bmljb3JuKSAtLT4KICA8cGF0aCBkPSJNMTcwIDUyMCBMMzMwIDcwMCBRNDcwIDY2MCA2MTAgNzAwIEw3NzAgNTIwIEw3OTAgODIwIFE3NzAgMTA4MCA0NzAgMTExMCBRMTcwIDEwODAgMTUwIDgyMCBaIiBmaWxsPSJ1cmwoI2Nocm9tZSkiIHN0cm9rZT0iIzExMSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGNpcmNsZSBjeD0iMzYwIiBjeT0iODgwIiByPSIyNiIgZmlsbD0iIzExMSIvPgogIDxwYXRoIGQ9Ik01NjAgODgwIFE2MDAgODQ1IDY0MCA4ODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBwZXJzb24gc2lsaG91ZXR0ZSAtLT4KICA8ZyBmaWxsPSIjMWIxYTE3Ij4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjI1MCIgcj0iMTA1Ii8+CiAgICA8cGF0aCBkPSJNMzAwIDY4MCBRMzAwIDQyMCA0NzAgNDAwIFE2NDAgNDIwIDY0MCA2ODAgUTU2MCA3MjAgNDcwIDcyMCBRMzgwIDcyMCAzMDAgNjgwIFoiLz4KICAgIDxwYXRoIGQ9Ik0zMzAgMzAwIFEzMDAgMjAwIDM4MCAxNTAgUTQ3MCAxMTAgNTYwIDE1MCBRNjQwIDIwMCA2MTAgMzMwIFE2MDAgMjIwIDQ3MCAyMDAgUTM1MCAyMTAgMzMwIDMwMCBaIiBmaWxsPSIjM2EyYTIyIi8+CiAgPC9nPgogIDxnIGZvbnQtZmFtaWx5PSJTcGFjZSBNb25vLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgogICAgPHJlY3QgeD0iMjQ1IiB5PSI0NTUiIHdpZHRoPSI0NTAiIGhlaWdodD0iMTE4IiByeD0iNTkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzExMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICA8dGV4dCB4PSI0NzAiIHk9IjUwNSIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzExMSI+WU9VUiBQSE9UTyBIRVJFPC90ZXh0PgogICAgPHRleHQgeD0iNDcwIiB5PSI1NDUiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiM1NTUiPnRyYW5zcGFyZW50IFBORyDihpIgYXNzZXRzL2ltZy9oZXJvLnBuZzwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo="/>
+</g>
+</g>
+<g id="hero__title">
+<g id="line">
+<g clip-path="url(#line-clip)"><g id="line__in">
+<text id="text-gwyn-s" x="20.16" y="281.9" font-family="Inter Tight" font-size="216" font-weight="600" letter-spacing="-16.2" fill="#0e0e0e" xml:space="preserve">Gwyn's</text>
+</g></g>
+</g>
+<g id="line_2">
+<g clip-path="url(#line-clip_2)"><g id="line__in_2">
+<text id="text-world" x="20.16" y="459.02" font-family="Inter Tight" font-size="216" font-weight="600" letter-spacing="-16.2" fill="#0e0e0e" xml:space="preserve">World</text>
+</g></g>
+</g>
+<g id="hero__year">
+<text id="text" x="678.37" y="137.8" font-family="Inter Tight" font-size="16" font-weight="500" letter-spacing="-0.48" fill="#0e0e0e" xml:space="preserve">(</text>
+<g id="span">
+<text id="text-2026" x="686.15" y="137.8" font-family="Inter Tight" font-size="16" font-weight="500" letter-spacing="-0.48" fill="#0e0e0e" xml:space="preserve">2026</text>
+</g>
+<text id="text_2" x="724.68" y="137.8" font-family="Inter Tight" font-size="16" font-weight="500" letter-spacing="-0.48" fill="#0e0e0e" xml:space="preserve">)</text>
+</g>
+<g id="hero__loc">
+<text id="text--based-in" x="21.43" y="487.23" font-family="Inter Tight" font-size="16" font-weight="500" letter-spacing="-0.48" fill="#0e0e0e" xml:space="preserve">( BASED IN</text>
+<g id="span_2">
+<text id="text-your-city" x="96.61" y="487.23" font-family="Inter Tight" font-size="16" font-weight="500" letter-spacing="-0.48" fill="#0e0e0e" xml:space="preserve">YOUR CITY</text>
+</g>
+<text id="text_3" x="176.02" y="487.23" font-family="Inter Tight" font-size="16" font-weight="500" letter-spacing="-0.48" fill="#0e0e0e" xml:space="preserve">)</text>
+</g>
+</g>
+<g id="hero__copy">
+<g id="hero__headline">
+<text id="text-gwyn-is-a-designer-mak" x="28.8" y="665.28" font-family="Inter Tight" font-size="25.2" font-weight="600" letter-spacing="-1.64" fill="#0e0e0e" xml:space="preserve">GWYN IS A DESIGNER &amp; MAKER BUILDING</text>
+<text id="text-small-worlds-for-big-ide" x="28.8" y="689.97" font-family="Inter Tight" font-size="25.2" font-weight="600" letter-spacing="-1.64" fill="#0e0e0e" xml:space="preserve">SMALL WORLDS FOR BIG IDEAS</text>
+</g>
+<g id="hero__sub">
+<text id="text-branding-zines-interfa" x="28.8" y="727.98" font-family="Inter Tight" font-size="15.12" font-weight="500" letter-spacing="-0.6" fill="#0e0e0e" xml:space="preserve">BRANDING, ZINES, INTERFACES, 3D TOYS &amp; WHATEVER ELSE</text>
+<text id="text-catches-my-eye-this-week" x="28.8" y="743.84" font-family="Inter Tight" font-size="15.12" font-weight="500" letter-spacing="-0.6" fill="#0e0e0e" xml:space="preserve">CATCHES MY EYE THIS WEEK.</text>
+</g>
+</g>
+<g id="pill">
+<rect x="562.34" y="645.91" width="158.59" height="50.34" rx="25.17" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border"/>
+<g clip-path="url(#pill-clip)"><g id="roll">
+<g clip-path="url(#roll-clip)"><g id="span_3">
+<text id="text-enter" x="581.09" y="682.86" font-family="Inter Tight" font-size="31.68" font-weight="500" letter-spacing="-1.58" fill="#0e0e0e" xml:space="preserve">ENTER ↓</text>
+</g>
+<g id="span_4" transform="translate(641.64 672.08) matrix(1 0 0 1 0 36.5859) translate(-641.64 -672.08)">
+<text id="text-enter_2" x="581.09" y="682.86" font-family="Inter Tight" font-size="31.68" font-weight="500" letter-spacing="-1.58" fill="#0e0e0e" xml:space="preserve">ENTER ↓</text>
+</g></g>
+</g></g>
+</g>
+<g id="hero__strip">
+<g id="span_5">
+<text id="text_4" x="28.8" y="868.64" font-family="Inter Tight" font-size="16.56" font-weight="400" letter-spacing="-0.83" fill="#0e0e0e" xml:space="preserve">[</text>
+</g>
+<g id="span_6">
+<text id="text-i-make-small-worlds" x="45.16" y="868.64" font-family="Inter Tight" font-size="16.56" font-weight="400" letter-spacing="-0.83" fill="#0e0e0e" xml:space="preserve">I make small worlds</text>
+</g>
+<g id="strip__line">
+<rect x="179.15" y="862.17" width="86.4" height="1.5" fill="#0e0e0e" id="fill_2"/>
+</g>
+<g id="span_7">
+<text id="text-you-re-welcome-to-visit" x="277.55" y="868.64" font-family="Inter Tight" font-size="16.56" font-weight="400" letter-spacing="-0.83" fill="#0e0e0e" xml:space="preserve">You're welcome to visit</text>
+</g>
+<g id="span_8">
+<text id="text_5" x="433.7" y="868.64" font-family="Inter Tight" font-size="16.56" font-weight="400" letter-spacing="-0.83" fill="#0e0e0e" xml:space="preserve">]</text>
+</g>
+</g>
+<g id="hero__time">
+<g id="tod">
+<g id="tod__label">
+<text id="text-sunrise" x="1043.63" y="867.97" font-family="Space Mono" font-size="12" font-weight="700" letter-spacing="0.48" fill="#0e0e0e" xml:space="preserve">SUNRISE</text>
+</g>
+<g id="tod__range">
+<rect x="1108.4" y="856.2" width="172.8" height="14" rx="7" fill="url(#grad)" id="gradient"/>
+<rect x="1109.15" y="856.95" width="171.3" height="12.5" rx="6.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_2"/>
+<circle id="thumb" cx="1115.4" cy="863.2" r="6" fill="#ffffff" stroke="#101010" stroke-width="2"/>
+</g>
+</g>
+<g id="modetoggle">
+<g id="mode__switch">
+<rect x="1299.2" y="855.2" width="30" height="16" rx="8" fill="#0e0e0e" id="fill_3"/>
+<rect x="1299.95" y="855.95" width="28.5" height="14.5" rx="7.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_3"/>
+<g id="i">
+<rect x="1302.7" y="858.7" width="9" height="9" rx="4.5" fill="#fff3ea" id="fill_4"/>
+</g>
+</g>
+<g id="mode__txt">
+<text id="text-lights-off" x="1337.2" y="868.41" font-family="Inter Tight" font-size="15" font-weight="700" letter-spacing="-0.9" fill="#0e0e0e" xml:space="preserve">LIGHTS OFF</text>
+</g>
+</g>
+</g></g>
+</g>
+</g>
+<g id="nav">
+<g id="logo">
+<text id="text-gwyn" x="28.8" y="51.5" font-family="Inter Tight" font-size="34" font-weight="700" letter-spacing="-2.72" fill="#000000" xml:space="preserve">GWYN</text>
+<g id="img_2">
+<image id="image" x="128.2" y="22" width="34" height="34" preserveAspectRatio="none" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNMTggMTQgTDM3IDM2IFE1MCAzMSA2MyAzNiBMODIgMTQgTDg0IDUyIFE4MiA4NCA1MCA5MCBRMTggODQgMTYgNTIgWiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjM3IiBjeT0iNTYiIHI9IjQuNSIgZmlsbD0iIzExMSIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTU3IDU2IFE2MyA1MCA2OSA1NiIvPgogIDxwYXRoIGQ9Ik00MCA3MiBRNTAgODAgNjAgNzIiLz4KPC9zdmc+Cg=="/>
+</g>
+</g>
+<g id="nav__mid">
+<g id="pill_2">
+<rect x="533.38" y="24.4" width="69.13" height="29.2" rx="14.6" fill="none" stroke="#000000" stroke-width="1.5" id="border_4"/>
+<g clip-path="url(#pill-clip_2)"><g id="roll_2">
+<g clip-path="url(#roll-clip_2)"><g id="span_9">
+<text id="text-work" x="545.13" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">WORK</text>
+</g>
+<g id="span_10" transform="translate(567.94 39.5) matrix(1 0 0 1 0 19.6301) translate(-567.94 -39.5)">
+<text id="text-work_2" x="545.13" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">WORK</text>
+</g></g>
+</g></g>
+</g>
+<g id="pill_3">
+<rect x="630" y="24.4" width="104.87" height="29.2" rx="14.6" fill="none" stroke="#000000" stroke-width="1.5" id="border_5"/>
+<g clip-path="url(#pill-clip_3)"><g id="roll_3">
+<g clip-path="url(#roll-clip_3)"><g id="span_11">
+<text id="text-my-world" x="641.75" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">MY WORLD</text>
+</g>
+<g id="span_12" transform="translate(682.43 39.5) matrix(1 0 0 1 0 19.6301) translate(-682.43 -39.5)">
+<text id="text-my-world_2" x="641.75" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">MY WORLD</text>
+</g></g>
+</g></g>
+</g>
+<g id="pill_4">
+<rect x="762.37" y="24.4" width="95.27" height="29.2" rx="14.6" fill="none" stroke="#000000" stroke-width="1.5" id="border_6"/>
+<g clip-path="url(#pill-clip_4)"><g id="roll_4">
+<g clip-path="url(#roll-clip_4)"><g id="span_13">
+<text id="text-contact" x="774.12" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">CONTACT</text>
+</g>
+<g id="span_14" transform="translate(810 39.5) matrix(1 0 0 1 0 19.6301) translate(-810 -39.5)">
+<text id="text-contact_2" x="774.12" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">CONTACT</text>
+</g></g>
+</g></g>
+</g>
+</g>
+<g id="nav__right">
+<g id="pill_5">
+<rect x="1229.57" y="24.4" width="84.34" height="29.2" rx="14.6" fill="none" stroke="#000000" stroke-width="1.5" id="border_7"/>
+<g clip-path="url(#pill-clip_5)"><g id="roll_5">
+<g clip-path="url(#roll-clip_5)"><g id="span_15">
+<text id="text-r-sum" x="1241.32" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">RÉSUMÉ</text>
+</g>
+<g id="span_16" transform="translate(1271.74 39.5) matrix(1 0 0 1 0 19.6301) translate(-1271.74 -39.5)">
+<text id="text-r-sum_2" x="1241.32" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">RÉSUMÉ</text>
+</g></g>
+</g></g>
+</g>
+<g id="pill_6">
+<rect x="1325.41" y="24.4" width="85.04" height="29.2" rx="14.6" fill="none" stroke="#000000" stroke-width="1.5" id="border_8"/>
+<g clip-path="url(#pill-clip_6)"><g id="roll_6">
+<g clip-path="url(#roll-clip_6)"><g id="span_17">
+<text id="text-say-hi" x="1337.16" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">SAY HI ✿</text>
+</g>
+<g id="span_18" transform="translate(1367.93 39.5) matrix(1 0 0 1 0 19.6301) translate(-1367.93 -39.5)">
+<text id="text-say-hi_2" x="1337.16" y="45.55" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#000000" xml:space="preserve">SAY HI ✿</text>
+</g></g>
+</g></g>
+</g>
+</g>
+</g></g>
+</g>
+</g>
+</svg>

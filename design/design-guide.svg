@@ -1,0 +1,755 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="4797" viewBox="0 0 1440 4797">
+<defs><clipPath id="pill-clip"><rect x="109.5" y="3123.44" width="70.63" height="29" rx="14.5"/></clipPath>
+<clipPath id="pill-clip_2"><rect x="202.13" y="3123.44" width="106.37" height="29" rx="14.5"/></clipPath>
+<clipPath id="pill-clip_3"><rect x="330.49" y="3123.44" width="86.54" height="29" rx="14.5"/></clipPath>
+<clipPath id="pill-clip_4"><rect x="516.03" y="3123.44" width="160.09" height="48.68" rx="24.34"/></clipPath>
+<linearGradient id="grad" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#ffb59c"/><stop offset="0.33" stop-color="#79c2ff"/><stop offset="0.66" stop-color="#ff8a5b"/><stop offset="1" stop-color="#1b1640"/></linearGradient>
+<clipPath id="pill-clip_5"><rect x="109.5" y="3305.62" width="137.45" height="29" rx="14.5"/></clipPath>
+<clipPath id="pill-clip_6"><rect x="268.95" y="3305.62" width="86.79" height="29" rx="14.5"/></clipPath>
+<clipPath id="pill-clip_7"><rect x="768" y="3628.71" width="146.16" height="29" rx="14.5"/></clipPath>
+<clipPath id="pwin__body-clip"><rect x="82" y="3608.21" width="616" height="155.99"/></clipPath>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<linearGradient id="grad_2" x1="0.33" y1="0.03" x2="0.67" y2="0.97"><stop offset="0" stop-color="#1c2a6b"/><stop offset="1" stop-color="#121a40"/></linearGradient>
+<clipPath id="tv__ch-clip"><rect x="120" y="4007.2" width="273" height="280" rx="10"/></clipPath>
+<clipPath id="tv__ch-clip_2"><rect x="407" y="4007.2" width="273" height="280" rx="10"/></clipPath>
+<clipPath id="tv__screen-clip"><rect x="80" y="3967.2" width="640" height="360" rx="22"/></clipPath>
+<clipPath id="body-clip"><rect x="0" y="0" width="1440" height="4797.3"/></clipPath></defs>
+<g id="screen">
+<rect id="page-background" x="0" y="0" width="1440" height="4797" fill="rgb(255, 255, 255)"/>
+<g id="body">
+<rect x="0" y="0" width="1440" height="4797.3" fill="#ffffff" id="fill"/>
+<g clip-path="url(#body-clip)"><g id="g">
+<g id="label">
+<text id="text--design-guide-starter" x="80" y="88.59" font-family="Inter Tight" font-size="13" font-weight="500" letter-spacing="-0.26" fill="#0e0e0e" xml:space="preserve">( DESIGN GUIDE · STARTER )</text>
+</g>
+<g id="h1">
+<text id="text-gwyn-s-world" x="80" y="208.8" font-family="Inter Tight" font-size="150" font-weight="600" letter-spacing="-11.25" fill="#0e0e0e" xml:space="preserve">Gwyn's World</text>
+</g>
+<g id="note">
+<text id="text-a-starting-point-for-you" x="80" y="254.4" font-family="Instrument Serif" font-size="22" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">A starting point for your own guide, built from the live site's CSS. Change anything here in</text>
+<text id="text-figma-then-copy-the-new" x="80" y="283.4" font-family="Instrument Serif" font-size="22" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">Figma, then copy the new values into</text>
+<g id="b">
+<text id="text-css-style-css" x="372.84" y="283.4" font-family="Instrument Serif" font-size="22" font-weight="700" font-style="italic" fill="#0e0e0e" xml:space="preserve">css/style.css</text>
+</g>
+<text id="text--colours-fonts-are-the" x="464.08" y="283.4" font-family="Instrument Serif" font-size="22" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">(colours + fonts are the variables at the top).</text>
+</g>
+<g id="h2">
+<line x1="80" y1="381.15" x2="1360" y2="381.15" stroke="#0e0e0e" stroke-width="1.5" id="border"/>
+<text id="text-colour" x="80" y="449.8" font-family="Inter Tight" font-size="54" font-weight="600" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Colour</text>
+<g id="small">
+<text id="text-css-style-css-root" x="1205.89" y="450.16" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">css/style.css → :root</text>
+</g>
+</g>
+<g id="row">
+<g id="sw">
+<g id="i">
+<rect x="80" y="480.49" width="190" height="130" rx="14" fill="#0e0e0e" id="fill_2"/>
+<rect x="80.75" y="481.24" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_2"/>
+</g>
+<g id="b_2">
+<text id="text-ink" x="80" y="639.39" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Ink</text>
+</g>
+<g id="code">
+<text id="text---ink-0e0e0e" x="80" y="662.87" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">--ink #0e0e0e</text>
+</g>
+</g>
+<g id="sw_2">
+<g id="i_2">
+<rect x="292" y="480.49" width="190" height="130" rx="14" fill="#ffffff" id="fill_3"/>
+<rect x="292.75" y="481.24" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_3"/>
+</g>
+<g id="b_3">
+<text id="text-background" x="292" y="639.39" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Background</text>
+</g>
+<g id="code_2">
+<text id="text---bg-ffffff" x="292" y="662.87" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">--bg #ffffff</text>
+</g>
+</g>
+<g id="sw_3">
+<g id="i_3">
+<rect x="504" y="480.49" width="190" height="130" rx="14" fill="#ff5a1f" id="fill_4"/>
+<rect x="504.75" y="481.24" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_4"/>
+</g>
+<g id="b_4">
+<text id="text-fox-orange" x="504" y="639.39" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Fox orange</text>
+</g>
+<g id="code_3">
+<text id="text---accent-ff5a1f" x="504" y="662.87" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">--accent #ff5a1f</text>
+</g>
+</g>
+<g id="sw_4">
+<g id="i_4">
+<rect x="716" y="480.49" width="190" height="130" rx="14" fill="#f4efe6" id="fill_5"/>
+<rect x="716.75" y="481.24" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_5"/>
+</g>
+<g id="b_5">
+<text id="text-paper" x="716" y="639.39" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Paper</text>
+</g>
+<g id="code_4">
+<text id="text---paper-f4efe6" x="716" y="662.87" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">--paper #f4efe6</text>
+</g>
+</g>
+<g id="sw_5">
+<g id="i_5">
+<rect x="928" y="480.49" width="190" height="130" rx="14" fill="#8a857c" id="fill_6"/>
+<rect x="928.75" y="481.24" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_6"/>
+</g>
+<g id="b_6">
+<text id="text-soft" x="928" y="639.39" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Soft</text>
+</g>
+<g id="code_5">
+<text id="text---soft-8a857c" x="928" y="662.87" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">--soft #8a857c</text>
+</g>
+</g>
+</g>
+<g id="h2_2">
+<line x1="80" y1="759.64" x2="1360" y2="759.64" stroke="#0e0e0e" stroke-width="1.5" id="border_7"/>
+<text id="text-time-of-day" x="80" y="828.29" font-family="Inter Tight" font-size="54" font-weight="600" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Time of day</text>
+<g id="small_2">
+<text id="text-js-main-js-pal" x="1242.61" y="828.66" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">js/main.js → PAL</text>
+</g>
+</g>
+<g id="tod-row">
+<g id="span">
+<text id="text---bg" x="240" y="872.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">--bg</text>
+</g>
+<g id="span_2">
+<text id="text---paper" x="466" y="872.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">--paper</text>
+</g>
+<g id="span_3">
+<text id="text---soft" x="692" y="872.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">--soft</text>
+</g>
+<g id="span_4">
+<text id="text---stage-a" x="918" y="872.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">--stage-a</text>
+</g>
+<g id="span_5">
+<text id="text---stage-b" x="1144" y="872.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">--stage-b</text>
+</g>
+</g>
+<g id="tod-row_2">
+<g id="span_6">
+<text id="text-sunrise" x="80" y="928.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">SUNRISE</text>
+</g>
+<g id="i_6">
+<rect x="240" y="886.98" width="216" height="74" rx="12" fill="#fff3ea" id="fill_7"/>
+<rect x="240.75" y="887.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_8"/>
+<text id="text--fff3ea" x="249.5" y="947.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#fff3ea</text>
+</g>
+<g id="i_7">
+<rect x="466" y="886.98" width="216" height="74" rx="12" fill="#fbe4d4" id="fill_8"/>
+<rect x="466.75" y="887.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_9"/>
+<text id="text--fbe4d4" x="475.5" y="947.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#fbe4d4</text>
+</g>
+<g id="i_8">
+<rect x="692" y="886.98" width="216" height="74" rx="12" fill="#94806f" id="fill_9"/>
+<rect x="692.75" y="887.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_10"/>
+<text id="text--94806f" x="701.5" y="947.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#94806f</text>
+</g>
+<g id="i_9">
+<rect x="918" y="886.98" width="216" height="74" rx="12" fill="#fff0e2" id="fill_10"/>
+<rect x="918.75" y="887.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_11"/>
+<text id="text--fff0e2" x="927.5" y="947.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#fff0e2</text>
+</g>
+<g id="i_10">
+<rect x="1144" y="886.98" width="216" height="74" rx="12" fill="#ffc9a8" id="fill_11"/>
+<rect x="1144.75" y="887.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_12"/>
+<text id="text--ffc9a8" x="1153.5" y="947.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#ffc9a8</text>
+</g>
+</g>
+<g id="tod-row_3">
+<g id="span_7">
+<text id="text-day" x="80" y="1012.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">DAY</text>
+</g>
+<g id="i_11">
+<rect x="240" y="970.98" width="216" height="74" rx="12" fill="#ffffff" id="fill_12"/>
+<rect x="240.75" y="971.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_13"/>
+<text id="text--ffffff" x="249.5" y="1031.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#ffffff</text>
+</g>
+<g id="i_12">
+<rect x="466" y="970.98" width="216" height="74" rx="12" fill="#f4efe6" id="fill_13"/>
+<rect x="466.75" y="971.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_14"/>
+<text id="text--f4efe6" x="475.5" y="1031.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#f4efe6</text>
+</g>
+<g id="i_13">
+<rect x="692" y="970.98" width="216" height="74" rx="12" fill="#8a857c" id="fill_14"/>
+<rect x="692.75" y="971.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_15"/>
+<text id="text--8a857c" x="701.5" y="1031.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#8a857c</text>
+</g>
+<g id="i_14">
+<rect x="918" y="970.98" width="216" height="74" rx="12" fill="#fff3e8" id="fill_15"/>
+<rect x="918.75" y="971.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_16"/>
+<text id="text--fff3e8" x="927.5" y="1031.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#fff3e8</text>
+</g>
+<g id="i_15">
+<rect x="1144" y="970.98" width="216" height="74" rx="12" fill="#f1d9c6" id="fill_16"/>
+<rect x="1144.75" y="971.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_17"/>
+<text id="text--f1d9c6" x="1153.5" y="1031.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#f1d9c6</text>
+</g>
+</g>
+<g id="tod-row_4">
+<g id="span_8">
+<text id="text-sunset" x="80" y="1096.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">SUNSET</text>
+</g>
+<g id="i_16">
+<rect x="240" y="1054.98" width="216" height="74" rx="12" fill="#ffe9e1" id="fill_17"/>
+<rect x="240.75" y="1055.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_18"/>
+<text id="text--ffe9e1" x="249.5" y="1115.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#ffe9e1</text>
+</g>
+<g id="i_17">
+<rect x="466" y="1054.98" width="216" height="74" rx="12" fill="#f8d6cc" id="fill_18"/>
+<rect x="466.75" y="1055.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_19"/>
+<text id="text--f8d6cc" x="475.5" y="1115.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#f8d6cc</text>
+</g>
+<g id="i_18">
+<rect x="692" y="1054.98" width="216" height="74" rx="12" fill="#957a7f" id="fill_19"/>
+<rect x="692.75" y="1055.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_20"/>
+<text id="text--957a7f" x="701.5" y="1115.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#957a7f</text>
+</g>
+<g id="i_19">
+<rect x="918" y="1054.98" width="216" height="74" rx="12" fill="#ffd9c4" id="fill_20"/>
+<rect x="918.75" y="1055.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_21"/>
+<text id="text--ffd9c4" x="927.5" y="1115.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#ffd9c4</text>
+</g>
+<g id="i_20">
+<rect x="1144" y="1054.98" width="216" height="74" rx="12" fill="#d98aa0" id="fill_21"/>
+<rect x="1144.75" y="1055.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_22"/>
+<text id="text--d98aa0" x="1153.5" y="1115.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#0e0e0e" xml:space="preserve">#d98aa0</text>
+</g>
+</g>
+<g id="tod-row_5">
+<g id="span_9">
+<text id="text-night" x="80" y="1180.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">NIGHT</text>
+</g>
+<g id="i_21">
+<rect x="240" y="1138.98" width="216" height="74" rx="12" fill="#0f0e12" id="fill_22"/>
+<rect x="240.75" y="1139.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_23"/>
+<text id="text--0f0e12" x="249.5" y="1199.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#0f0e12</text>
+</g>
+<g id="i_22">
+<rect x="466" y="1138.98" width="216" height="74" rx="12" fill="#1b1a20" id="fill_23"/>
+<rect x="466.75" y="1139.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_24"/>
+<text id="text--1b1a20" x="475.5" y="1199.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#1b1a20</text>
+</g>
+<g id="i_23">
+<rect x="692" y="1138.98" width="216" height="74" rx="12" fill="#8f8a99" id="fill_24"/>
+<rect x="692.75" y="1139.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_25"/>
+<text id="text--8f8a99" x="701.5" y="1199.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#8f8a99</text>
+</g>
+<g id="i_24">
+<rect x="918" y="1138.98" width="216" height="74" rx="12" fill="#2a2440" id="fill_25"/>
+<rect x="918.75" y="1139.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_26"/>
+<text id="text--2a2440" x="927.5" y="1199.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#2a2440</text>
+</g>
+<g id="i_25">
+<rect x="1144" y="1138.98" width="216" height="74" rx="12" fill="#0d0b16" id="fill_26"/>
+<rect x="1144.75" y="1139.73" width="214.5" height="72.5" rx="11.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_27"/>
+<text id="text--0d0b16" x="1153.5" y="1199.62" font-family="Space Mono" font-size="10" font-weight="700" fill="#ffffff" xml:space="preserve">#0d0b16</text>
+</g>
+</g>
+<g id="h2_3">
+<line x1="80" y1="1303.73" x2="1360" y2="1303.73" stroke="#0e0e0e" stroke-width="1.5" id="border_28"/>
+<text id="text-magnets-room-accents" x="80" y="1372.38" font-family="Inter Tight" font-size="54" font-weight="600" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Magnets + room accents</text>
+<g id="small_3">
+<text id="text-js-room-panels-js-magn" x="1117.77" y="1372.75" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">js/room/panels.js → MAGNET_COLORS</text>
+</g>
+</g>
+<g id="row_2">
+<g id="sw_6">
+<g id="i_26">
+<rect x="80" y="1403.08" width="190" height="130" rx="14" fill="#ff5a1f" id="fill_27"/>
+<rect x="80.75" y="1403.83" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_29"/>
+</g>
+<g id="b_7">
+<text id="text-orange" x="80" y="1561.97" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Orange</text>
+</g>
+<g id="code_6">
+<text id="text--ff5a1f" x="80" y="1585.45" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#ff5a1f</text>
+</g>
+</g>
+<g id="sw_7">
+<g id="i_27">
+<rect x="292" y="1403.08" width="190" height="130" rx="14" fill="#f2c94c" id="fill_28"/>
+<rect x="292.75" y="1403.83" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_30"/>
+</g>
+<g id="b_8">
+<text id="text-butter" x="292" y="1561.97" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Butter</text>
+</g>
+<g id="code_7">
+<text id="text--f2c94c" x="292" y="1585.45" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#f2c94c</text>
+</g>
+</g>
+<g id="sw_8">
+<g id="i_28">
+<rect x="504" y="1403.08" width="190" height="130" rx="14" fill="#7aa7ff" id="fill_29"/>
+<rect x="504.75" y="1403.83" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_31"/>
+</g>
+<g id="b_9">
+<text id="text-sky" x="504" y="1561.97" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Sky</text>
+</g>
+<g id="code_8">
+<text id="text--7aa7ff" x="504" y="1585.45" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#7aa7ff</text>
+</g>
+</g>
+<g id="sw_9">
+<g id="i_29">
+<rect x="716" y="1403.08" width="190" height="130" rx="14" fill="#5fd3b4" id="fill_30"/>
+<rect x="716.75" y="1403.83" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_32"/>
+</g>
+<g id="b_10">
+<text id="text-mint" x="716" y="1561.97" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Mint</text>
+</g>
+<g id="code_9">
+<text id="text--5fd3b4" x="716" y="1585.45" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#5fd3b4</text>
+</g>
+</g>
+<g id="sw_10">
+<g id="i_30">
+<rect x="928" y="1403.08" width="190" height="130" rx="14" fill="#ff8fb1" id="fill_31"/>
+<rect x="928.75" y="1403.83" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_33"/>
+</g>
+<g id="b_11">
+<text id="text-bubblegum" x="928" y="1561.97" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Bubblegum</text>
+</g>
+<g id="code_10">
+<text id="text--ff8fb1" x="928" y="1585.45" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#ff8fb1</text>
+</g>
+</g>
+<g id="sw_11">
+<g id="i_31">
+<rect x="1140" y="1403.08" width="190" height="130" rx="14" fill="#b38cff" id="fill_32"/>
+<rect x="1140.75" y="1403.83" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_34"/>
+</g>
+<g id="b_12">
+<text id="text-lilac" x="1140" y="1561.97" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Lilac</text>
+</g>
+<g id="code_11">
+<text id="text--b38cff" x="1140" y="1585.45" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#b38cff</text>
+</g>
+</g>
+<g id="sw_12">
+<g id="i_32">
+<rect x="80" y="1613.48" width="190" height="130" rx="14" fill="#bfe3cf" id="fill_33"/>
+<rect x="80.75" y="1614.23" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_35"/>
+</g>
+<g id="b_13">
+<text id="text-fridge" x="80" y="1772.37" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Fridge</text>
+</g>
+<g id="code_12">
+<text id="text--bfe3cf" x="80" y="1795.85" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#bfe3cf</text>
+</g>
+</g>
+<g id="sw_13">
+<g id="i_33">
+<rect x="292" y="1613.48" width="190" height="130" rx="14" fill="#2b2440" id="fill_34"/>
+<rect x="292.75" y="1614.23" width="188.5" height="128.5" rx="13.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_36"/>
+</g>
+<g id="b_14">
+<text id="text-tapestry" x="292" y="1772.37" font-family="Inter Tight" font-size="20" font-weight="600" letter-spacing="-1" fill="#0e0e0e" xml:space="preserve">Tapestry</text>
+</g>
+<g id="code_13">
+<text id="text--2b2440" x="292" y="1795.85" font-family="Space Mono" font-size="11" font-weight="700" fill="#0e0e0e" xml:space="preserve">#2b2440</text>
+</g>
+</g>
+</g>
+<g id="h2_4">
+<line x1="80" y1="1892.63" x2="1360" y2="1892.63" stroke="#0e0e0e" stroke-width="1.5" id="border_37"/>
+<text id="text-type" x="80" y="1961.28" font-family="Inter Tight" font-size="54" font-weight="600" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Type</text>
+<g id="small_4">
+<text id="text-inter-tight-instrument" x="904.67" y="1961.64" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">Inter Tight · Instrument Serif · Space Mono · Permanent Marker</text>
+</g>
+</g>
+<g id="type">
+<line x1="80" y1="2189.77" x2="1360" y2="2189.77" stroke="#8a857c" stroke-width="1" id="border_38"/>
+<g id="code_14">
+<g id="b_15">
+<text id="text-display" x="80" y="2126.78" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Display</text>
+</g>
+<text id="text-inter-tight-600--7-5" x="80" y="2148.64" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Inter Tight 600 · -7.5% · lh .8</text>
+<text id="text-hero-title-contact-emai" x="80" y="2165.14" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">hero title, contact email</text>
+</g>
+<g id="div">
+<text id="text-gwyn-s" x="370" y="2126.37" font-family="Inter Tight" font-size="150" font-weight="600" letter-spacing="-11.25" fill="#0e0e0e" xml:space="preserve">Gwyn's</text>
+</g>
+</g>
+<g id="type_2">
+<line x1="80" y1="2300.56" x2="1360" y2="2300.56" stroke="#8a857c" stroke-width="1" id="border_39"/>
+<g id="code_15">
+<g id="b_16">
+<text id="text-headline" x="80" y="2237.58" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Headline</text>
+</g>
+<text id="text-inter-tight-600--6-5" x="80" y="2259.44" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Inter Tight 600 · -6.5% · caps</text>
+<text id="text-hero-headline" x="80" y="2275.94" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">hero headline</text>
+</g>
+<g id="div_2">
+<text id="text-gwyn-is-a-designer-mak" x="370" y="2236.87" font-family="Inter Tight" font-size="32" font-weight="600" letter-spacing="-2.08" fill="#0e0e0e" xml:space="preserve">GWYN IS A DESIGNER &amp; MAKER</text>
+</g>
+</g>
+<g id="type_3">
+<line x1="80" y1="2414.36" x2="1360" y2="2414.36" stroke="#8a857c" stroke-width="1" id="border_40"/>
+<g id="code_16">
+<g id="b_17">
+<text id="text-section" x="80" y="2367.87" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Section</text>
+</g>
+<text id="text-inter-tight-700--6" x="80" y="2389.73" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Inter Tight 700 · -6%</text>
+</g>
+<g id="div_3">
+<text id="text-selected-work" x="370" y="2367.46" font-family="Inter Tight" font-size="54" font-weight="700" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Selected work</text>
+</g>
+</g>
+<g id="type_4">
+<line x1="80" y1="2498.16" x2="1360" y2="2498.16" stroke="#8a857c" stroke-width="1" id="border_41"/>
+<g id="code_17">
+<g id="b_18">
+<text id="text-body-caps" x="80" y="2451.67" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Body caps</text>
+</g>
+<text id="text-inter-tight-500--4" x="80" y="2473.53" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Inter Tight 500 · -4% · caps</text>
+</g>
+<g id="div_4">
+<text id="text-branding-zines-interfa" x="370" y="2450.86" font-family="Inter Tight" font-size="19" font-weight="500" letter-spacing="-0.76" fill="#0e0e0e" xml:space="preserve">BRANDING, ZINES, INTERFACES, 3D TOYS</text>
+</g>
+</g>
+<g id="type_5">
+<line x1="80" y1="2581.45" x2="1360" y2="2581.45" stroke="#8a857c" stroke-width="1" id="border_42"/>
+<g id="code_18">
+<g id="b_19">
+<text id="text-pill-label" x="80" y="2534.97" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Pill / label</text>
+</g>
+<text id="text-inter-tight-500-17px" x="80" y="2556.83" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Inter Tight 500 · 17px / 13px · caps</text>
+</g>
+<g id="div_5">
+<text id="text-work-my-world-contac" x="370" y="2534.56" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#0e0e0e" xml:space="preserve">WORK · MY WORLD · CONTACT</text>
+</g>
+</g>
+<g id="type_6">
+<line x1="80" y1="2682.25" x2="1360" y2="2682.25" stroke="#8a857c" stroke-width="1" id="border_43"/>
+<g id="code_19">
+<g id="b_20">
+<text id="text-serif-accent" x="80" y="2635.76" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Serif accent</text>
+</g>
+<text id="text-instrument-serif-italic" x="80" y="2657.63" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Instrument Serif italic</text>
+</g>
+<g id="div_6">
+<text id="text-you-can-look-and-you-ca" x="370" y="2635.95" font-family="Instrument Serif" font-size="40" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">you can look, and you can touch!</text>
+</g>
+</g>
+<g id="type_7">
+<line x1="80" y1="2765.55" x2="1360" y2="2765.55" stroke="#8a857c" stroke-width="1" id="border_44"/>
+<g id="code_20">
+<g id="b_21">
+<text id="text-mono-detail" x="80" y="2719.06" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Mono detail</text>
+</g>
+<text id="text-space-mono-700-11-12px" x="80" y="2740.92" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Space Mono 700 · 11–12px</text>
+</g>
+<g id="div_7">
+<text id="text-demo-mode-notes-stay-in" x="370" y="2719.01" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">DEMO MODE: NOTES STAY IN YOUR BROWSER · 2026 · CH 01</text>
+</g>
+</g>
+<g id="type_8">
+<line x1="80" y1="2868.84" x2="1360" y2="2868.84" stroke="#8a857c" stroke-width="1" id="border_45"/>
+<g id="code_21">
+<g id="b_22">
+<text id="text-hand" x="80" y="2822.36" font-family="Inter Tight" font-size="18" font-weight="600" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">Hand</text>
+</g>
+<text id="text-permanent-marker" x="80" y="2844.22" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">Permanent Marker</text>
+</g>
+<g id="div_8">
+<text id="text-sweep-it-under-the-rug" x="370" y="2821.55" font-family="Permanent Marker" font-size="40" font-weight="400" fill="#0e0e0e" xml:space="preserve">sweep it under the rug</text>
+</g>
+</g>
+<g id="h2_5">
+<line x1="80" y1="2960.09" x2="1360" y2="2960.09" stroke="#0e0e0e" stroke-width="1.5" id="border_46"/>
+<text id="text-buttons-controls" x="80" y="3028.74" font-family="Inter Tight" font-size="54" font-weight="600" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Buttons + controls</text>
+<g id="small_5">
+<text id="text--pill-mode-tod" x="1213.12" y="3029.11" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">.pill · .mode · .tod</text>
+</g>
+</g>
+<g id="row_5">
+<g id="comp">
+<rect x="80.75" y="3060.19" width="365.03" height="121" rx="17.25" fill="none" stroke="#8a857c" stroke-width="1.5" stroke-dasharray="4.5 3" id="border_47"/>
+<g id="code_22">
+<text id="text--pill" x="109.5" y="3101.31" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">.pill</text>
+</g>
+<g id="row_3">
+<g id="pill">
+<rect x="110.25" y="3124.19" width="69.13" height="27.5" rx="13.75" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_48"/>
+<g clip-path="url(#pill-clip)"><g id="span_10">
+<text id="text-work" x="122" y="3144.34" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#0e0e0e" xml:space="preserve">WORK</text>
+</g></g>
+</g>
+<g id="pill_2">
+<rect x="202.88" y="3124.19" width="104.87" height="27.5" rx="13.75" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_49"/>
+<g clip-path="url(#pill-clip_2)"><g id="span_11">
+<text id="text-my-world" x="214.63" y="3144.34" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#0e0e0e" xml:space="preserve">MY WORLD</text>
+</g></g>
+</g>
+<g id="pill_3">
+<rect x="331.24" y="3124.19" width="85.04" height="27.5" rx="13.75" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_50"/>
+<g clip-path="url(#pill-clip_3)"><g id="span_12">
+<text id="text-say-hi" x="342.99" y="3144.34" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#0e0e0e" xml:space="preserve">SAY HI ✿</text>
+</g></g>
+</g>
+</g>
+</g>
+<g id="comp_2">
+<rect x="487.28" y="3060.19" width="217.59" height="140.68" rx="17.25" fill="none" stroke="#8a857c" stroke-width="1.5" stroke-dasharray="4.5 3" id="border_51"/>
+<g id="code_23">
+<text id="text--pill--big" x="516.03" y="3101.31" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">.pill--big</text>
+</g>
+<g id="pill_4">
+<rect x="516.78" y="3124.19" width="158.59" height="47.18" rx="23.59" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_52"/>
+<g clip-path="url(#pill-clip_4)"><g id="span_13">
+<text id="text-enter" x="535.53" y="3159.64" font-family="Inter Tight" font-size="31.68" font-weight="500" letter-spacing="-1.58" fill="#0e0e0e" xml:space="preserve">ENTER ↓</text>
+</g></g>
+</g>
+</g>
+<g id="comp_3">
+<rect x="746.38" y="3060.19" width="198.88" height="108" rx="17.25" fill="none" stroke="#8a857c" stroke-width="1.5" stroke-dasharray="4.5 3" id="border_53"/>
+<g id="code_24">
+<text id="text--mode-lights-switch" x="775.13" y="3101.31" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">.mode (lights switch)</text>
+</g>
+<g id="mode">
+<g id="mode__switch">
+<rect x="775.13" y="3123.44" width="30" height="16" rx="8" fill="#0e0e0e" id="fill_35"/>
+<rect x="775.88" y="3124.19" width="28.5" height="14.5" rx="7.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_54"/>
+<g id="i_34">
+<rect x="778.63" y="3126.94" width="9" height="9" rx="4.5" fill="#ffffff" id="fill_36"/>
+</g>
+</g>
+<g id="mode__txt">
+<text id="text-lights-off" x="813.13" y="3136.65" font-family="Inter Tight" font-size="15" font-weight="700" letter-spacing="-0.9" fill="#0e0e0e" xml:space="preserve">LIGHTS OFF</text>
+</g>
+</g>
+</g>
+<g id="comp_4">
+<rect x="986.75" y="3060.19" width="302.3" height="106" rx="17.25" fill="none" stroke="#8a857c" stroke-width="1.5" stroke-dasharray="4.5 3" id="border_55"/>
+<g id="code_25">
+<text id="text--tod-time-of-day" x="1015.5" y="3101.31" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">.tod (time of day)</text>
+</g>
+<g id="tod">
+<g id="tod__label">
+<text id="text-day_2" x="1054.02" y="3135.2" font-family="Space Mono" font-size="12" font-weight="700" letter-spacing="0.48" fill="#0e0e0e" xml:space="preserve">DAY</text>
+</g>
+<g id="tod__range">
+<rect x="1087.5" y="3123.44" width="172.8" height="14" rx="7" fill="url(#grad)" id="gradient"/>
+<rect x="1088.25" y="3124.19" width="171.3" height="12.5" rx="6.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_56"/>
+<circle id="thumb" cx="1147.43" cy="3130.44" r="6" fill="#ffffff" stroke="#101010" stroke-width="2"/>
+</g>
+</g>
+</g>
+<g id="comp_5">
+<rect x="80" y="3241.62" width="305.23" height="122.5" rx="18" fill="#0f0e12" id="fill_37"/>
+<rect x="80.75" y="3242.37" width="303.73" height="121" rx="17.25" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="4.5 3" id="border_57"/>
+<g id="code_26">
+<text id="text-on-dark" x="109.5" y="3283.49" font-family="Space Mono" font-size="11" font-weight="700" fill="#8a857c" xml:space="preserve">on dark</text>
+</g>
+<g id="row_4">
+<g id="pill_5">
+<rect x="110.25" y="3306.37" width="135.95" height="27.5" rx="13.75" fill="none" stroke="#ffffff" stroke-width="1.5" id="border_58"/>
+<g clip-path="url(#pill-clip_5)"><g id="span_14">
+<text id="text-back-to-room" x="122" y="3326.52" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#ffffff" xml:space="preserve">BACK TO ROOM</text>
+</g></g>
+</g>
+<g id="pill_6">
+<rect x="269.7" y="3306.37" width="85.29" height="27.5" rx="13.75" fill="none" stroke="#ffffff" stroke-width="1.5" id="border_59"/>
+<g clip-path="url(#pill-clip_6)"><g id="span_15">
+<text id="text--guide" x="281.45" y="3326.52" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#ffffff" xml:space="preserve">← GUIDE</text>
+</g></g>
+</g>
+</g>
+</g>
+</g>
+<g id="h2_6">
+<line x1="80" y1="3454.87" x2="1360" y2="3454.87" stroke="#0e0e0e" stroke-width="1.5" id="border_60"/>
+<text id="text-windows-panels" x="80" y="3523.52" font-family="Inter Tight" font-size="54" font-weight="600" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Windows + panels</text>
+<g id="small_6">
+<text id="text-the-sticker-look-2px-in" x="970.77" y="3523.88" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">the sticker look: 2px ink border + hard offset shadow</text>
+</g>
+</g>
+<g id="row_6">
+<g id="rugtools">
+<rect x="758" y="3562.21" width="340" height="121.5" rx="16" fill="#0e0e0e" id="shadow"/>
+<rect x="750" y="3554.21" width="340" height="121.5" rx="16" fill="#ffffff" id="fill_38"/>
+<rect x="751" y="3555.21" width="338" height="119.5" rx="15" fill="none" stroke="#0e0e0e" stroke-width="2" id="border_61"/>
+<g id="label_2">
+<text id="text--your-rug" x="768" y="3583.3" font-family="Inter Tight" font-size="13" font-weight="500" letter-spacing="-0.26" fill="#0e0e0e" xml:space="preserve">( YOUR RUG )</text>
+</g>
+<g id="p">
+<text id="text-put-a-picture-on-the-rug" x="768" y="3612.84" font-family="Instrument Serif" font-size="18" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">Put a picture on the rug.</text>
+</g>
+<g id="pill_7">
+<rect x="768.75" y="3629.46" width="144.66" height="27.5" rx="13.75" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_62"/>
+<g clip-path="url(#pill-clip_7)"><g id="span_16">
+<text id="text-import-picture" x="780.5" y="3649.61" font-family="Inter Tight" font-size="17" font-weight="500" letter-spacing="-0.85" fill="#0e0e0e" xml:space="preserve">IMPORT PICTURE</text>
+</g></g>
+</g>
+</g>
+<g id="pwin">
+<rect x="90" y="3564.21" width="620" height="211.99" rx="16" fill="#0e0e0e" id="shadow_2"/>
+<rect x="80" y="3554.21" width="620" height="211.99" rx="16" fill="#ffffff" id="fill_39"/>
+<rect x="81" y="3555.21" width="618" height="209.99" rx="15" fill="none" stroke="#0e0e0e" stroke-width="2" id="border_63"/>
+<g id="pwin__bar">
+<rect x="82" y="3556.21" width="616" height="52" rx="13" fill="#ff8fb1" id="fill_40"/>
+<line x1="82" y1="3607.21" x2="698" y2="3607.21" stroke="#0e0e0e" stroke-width="2" id="border_64"/>
+<g id="pwin__dots">
+<g id="i_35">
+<rect x="96" y="3575.21" width="12" height="12" rx="6" fill="#ffffff" id="fill_41"/>
+<rect x="97" y="3576.21" width="10" height="10" rx="5" fill="none" stroke="#111111" stroke-width="2" id="border_65"/>
+</g>
+<g id="i_36">
+<rect x="114" y="3575.21" width="12" height="12" rx="6" fill="#ffffff" id="fill_42"/>
+<rect x="115" y="3576.21" width="10" height="10" rx="5" fill="none" stroke="#111111" stroke-width="2" id="border_66"/>
+</g>
+<g id="i_37">
+<rect x="132" y="3575.21" width="12" height="12" rx="6" fill="#ffffff" id="fill_43"/>
+<rect x="133" y="3576.21" width="10" height="10" rx="5" fill="none" stroke="#111111" stroke-width="2" id="border_67"/>
+</g>
+</g>
+<g id="pwin__file">
+<text id="text-project-name-project" x="156" y="3585.96" font-family="Space Mono" font-size="13" font-weight="700" fill="#111111" xml:space="preserve">project-name.project</text>
+</g>
+<g id="pwin__close">
+<rect x="654" y="3566.21" width="30" height="30" rx="15" fill="#ffffff" id="fill_44"/>
+<rect x="655" y="3567.21" width="28" height="28" rx="14" fill="none" stroke="#111111" stroke-width="2" id="border_68"/>
+<text id="text" x="656" y="3586.21" font-family="Space Mono" font-size="16" font-weight="700" fill="#111111" xml:space="preserve">✕</text>
+</g>
+</g>
+<g id="pwin__body">
+<g clip-path="url(#pwin__body-clip)"><g id="label_3">
+<text id="text--project-window" x="106" y="3648.8" font-family="Inter Tight" font-size="13" font-weight="500" letter-spacing="-0.26" fill="#0e0e0e" xml:space="preserve">( PROJECT WINDOW )</text>
+</g>
+<g id="p_2">
+<text id="text-project-title" x="106" y="3699.81" font-family="Inter Tight" font-size="44" font-weight="600" letter-spacing="-2.64" fill="#0e0e0e" xml:space="preserve">Project title</text>
+</g>
+<g id="p_3">
+<text id="text-one-line-description-of" x="106" y="3734.2" font-family="Instrument Serif" font-size="20" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">One-line description of the project.</text>
+</g></g>
+</g>
+</g>
+</g>
+<g id="row_8">
+<g id="fr">
+<rect x="88" y="3824.2" width="620" height="101" rx="22" fill="#111111" id="shadow_3"/>
+<rect x="80" y="3816.2" width="620" height="101" rx="22" fill="#bfe3cf" id="fill_45"/>
+<rect x="81" y="3817.2" width="618" height="99" rx="21" fill="none" stroke="#111111" stroke-width="2" id="border_69"/>
+<g id="label_4">
+<text id="text--leave-me-a-note" x="100" y="3845.3" font-family="Inter Tight" font-size="13" font-weight="500" letter-spacing="-0.26" fill="#111111" xml:space="preserve">( LEAVE ME A NOTE )</text>
+</g>
+<g id="row_7">
+<g id="mag" transform="translate(121 3879.2) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-121 -3879.2)">
+<rect x="100" y="3860.2" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_4"/>
+<rect x="100" y="3857.2" width="42" height="44" rx="6" fill="#ff5a1f" id="fill_46"/>
+<text id="text-h" x="113.87" y="3886.1" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">H</text>
+</g>
+<g id="mag_2" transform="translate(169 3879.2) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-169 -3879.2)">
+<rect x="148" y="3860.2" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_5"/>
+<rect x="148" y="3857.2" width="42" height="44" rx="6" fill="#ff8fb1" id="fill_47"/>
+<text id="text-i" x="166.52" y="3886.1" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">I</text>
+</g>
+<g id="mag_3" transform="translate(217 3879.2) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-217 -3879.2)">
+<rect x="196" y="3860.2" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_6"/>
+<rect x="196" y="3857.2" width="42" height="44" rx="6" fill="#7aa7ff" id="fill_48"/>
+<text id="text-g" x="209.72" y="3886.1" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">G</text>
+</g>
+<g id="mag_4" transform="translate(265 3879.2) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-265 -3879.2)">
+<rect x="244" y="3860.2" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_7"/>
+<rect x="244" y="3857.2" width="42" height="44" rx="6" fill="#5fd3b4" id="fill_49"/>
+<text id="text-w" x="254.96" y="3886.1" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">W</text>
+</g>
+<g id="mag_5" transform="translate(313 3879.2) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-313 -3879.2)">
+<rect x="292" y="3860.2" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_8"/>
+<rect x="292" y="3857.2" width="42" height="44" rx="6" fill="#f2c94c" id="fill_50"/>
+<text id="text-y" x="306.08" y="3886.1" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">Y</text>
+</g>
+<g id="mag_6" transform="translate(361 3879.2) matrix(0.99939 0.0349 -0.0349 0.99939 0 0) translate(-361 -3879.2)">
+<rect x="340" y="3860.2" width="42" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_9"/>
+<rect x="340" y="3857.2" width="42" height="44" rx="6" fill="#b38cff" id="fill_51"/>
+<text id="text-n" x="353.98" y="3886.1" font-family="Inter Tight" font-size="20" font-weight="700" fill="#111111" xml:space="preserve">N</text>
+</g>
+<g id="mag_7" transform="translate(427.99 3879.2) matrix(0.99863 -0.05234 0.05234 0.99863 0 0) translate(-427.99 -3879.2)">
+<rect x="388" y="3860.2" width="79.98" height="44" rx="6" fill="#000000" fill-opacity="0.35" id="shadow_10"/>
+<rect x="388" y="3857.2" width="79.98" height="44" rx="6" fill="#111111" id="fill_52"/>
+<text id="text-send" x="394" y="3886.1" font-family="Inter Tight" font-size="20" font-weight="700" fill="#ffffff" xml:space="preserve">SEND ✉</text>
+</g>
+</g>
+</g>
+<g id="comp_6">
+<rect x="80" y="3967.2" width="640" height="360" rx="18" fill="#0f0e12" id="fill_53"/>
+<g id="tv__screen">
+<rect x="80" y="3997.2" width="640" height="360" rx="22" fill="#000000" fill-opacity="0.5" filter="url(#blur)" id="shadow_11"/>
+<rect x="78" y="3965.2" width="644" height="364" rx="24" fill="#444444" id="shadow_12"/>
+<rect x="80" y="3967.2" width="640" height="360" rx="22" fill="#111111" id="fill_54"/>
+<rect x="87" y="3974.2" width="626" height="346" rx="15" fill="none" stroke="#151515" stroke-width="14" id="border_70"/>
+<g clip-path="url(#tv__screen-clip)"><g id="div_9">
+<rect x="94" y="3981.2" width="612" height="332" fill="url(#grad_2)" id="gradient_2"/>
+<g id="tv__ch">
+<rect x="120" y="4007.2" width="273" height="280" rx="10" fill="#5a3550" id="fill_55"/>
+<rect x="121" y="4008.2" width="271" height="278" rx="9" fill="none" stroke="#ffffff" stroke-width="2" id="border_71"/>
+<g clip-path="url(#tv__ch-clip)"><g id="b_23">
+<text id="text-connection" x="132.91" y="4243.19" font-family="Inter Tight" font-size="26" font-weight="700" letter-spacing="-1.3" fill="#ffffff" xml:space="preserve">Connection</text>
+</g>
+<g id="em">
+<text id="text-hand-drawn-animated-shor" x="132.91" y="4269.29" font-family="Instrument Serif" font-size="16" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">hand-drawn animated short</text>
+</g></g>
+</g>
+<g id="tv__ch_2">
+<rect x="407" y="4007.2" width="273" height="280" rx="10" fill="#3a4a8a" id="fill_56"/>
+<rect x="408" y="4008.2" width="271" height="278" rx="9" fill="none" stroke="#ffffff" stroke-width="2" id="border_72"/>
+<g clip-path="url(#tv__ch-clip_2)"><g id="b_24">
+<text id="text-digital-art-game" x="419.91" y="4243.19" font-family="Inter Tight" font-size="26" font-weight="700" letter-spacing="-1.3" fill="#ffffff" xml:space="preserve">Digital Art Game</text>
+</g>
+<g id="em_2">
+<text id="text-game-video" x="419.91" y="4269.29" font-family="Instrument Serif" font-size="16" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">game video</text>
+</g></g>
+</g>
+</g></g>
+</g>
+</g>
+</g>
+<g id="h2_7">
+<line x1="80" y1="4417.95" x2="1360" y2="4417.95" stroke="#0e0e0e" stroke-width="1.5" id="border_73"/>
+<text id="text-radius-shadow" x="80" y="4486.6" font-family="Inter Tight" font-size="54" font-weight="600" letter-spacing="-3.24" fill="#0e0e0e" xml:space="preserve">Radius + shadow</text>
+<g id="small_7">
+<text id="text-reuse-these" x="1279.21" y="4486.97" font-family="Space Mono" font-size="12" font-weight="700" fill="#0e0e0e" xml:space="preserve">reuse these</text>
+</g>
+</g>
+<g id="ramp">
+<g id="i_38">
+<rect x="80" y="4517.3" width="160" height="48" rx="24" fill="#ffffff" id="fill_57"/>
+<rect x="80.75" y="4518.05" width="158.5" height="46.5" rx="23.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_74"/>
+</g>
+<g id="i_39">
+<rect x="250" y="4517.3" width="88" height="88" rx="6" fill="#ffffff" id="fill_58"/>
+<rect x="250.75" y="4518.05" width="86.5" height="86.5" rx="5.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_75"/>
+</g>
+<g id="i_40">
+<rect x="348" y="4517.3" width="88" height="88" rx="10" fill="#ffffff" id="fill_59"/>
+<rect x="348.75" y="4518.05" width="86.5" height="86.5" rx="9.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_76"/>
+</g>
+<g id="i_41">
+<rect x="446" y="4517.3" width="88" height="88" rx="16" fill="#ffffff" id="fill_60"/>
+<rect x="446.75" y="4518.05" width="86.5" height="86.5" rx="15.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_77"/>
+</g>
+<g id="i_42">
+<rect x="544" y="4517.3" width="88" height="88" rx="22" fill="#ffffff" id="fill_61"/>
+<rect x="544.75" y="4518.05" width="86.5" height="86.5" rx="21.25" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_78"/>
+</g>
+<g id="i_43">
+<rect x="650" y="4525.3" width="88" height="88" rx="16" fill="#0e0e0e" id="shadow_13"/>
+<rect x="642" y="4517.3" width="88" height="88" rx="16" fill="#ffffff" id="fill_62"/>
+<rect x="643" y="4518.3" width="86" height="86" rx="15" fill="none" stroke="#0e0e0e" stroke-width="2" id="border_79"/>
+</g>
+<g id="i_44">
+<rect x="750" y="4527.3" width="88" height="88" rx="16" fill="#0e0e0e" id="shadow_14"/>
+<rect x="740" y="4517.3" width="88" height="88" rx="16" fill="#ffffff" id="fill_63"/>
+<rect x="741" y="4518.3" width="86" height="86" rx="15" fill="none" stroke="#0e0e0e" stroke-width="2" id="border_80"/>
+</g>
+</g>
+<g id="note_2">
+<text id="text-pill-99px-magnet-6px" x="80" y="4641.3" font-family="Instrument Serif" font-size="22" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">pill 99px · magnet 6px · channel 10px · window 16px · fridge 22px · panel shadow 8–10px offset, no</text>
+<text id="text-blur" x="80" y="4670.3" font-family="Instrument Serif" font-size="22" font-weight="400" font-style="italic" fill="#0e0e0e" xml:space="preserve">blur</text>
+</g>
+</g></g>
+</g>
+</g>
+</svg>

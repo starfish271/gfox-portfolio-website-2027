@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>design guide · Gwyn's World</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  /* starter design guide: built from the real site styles, so it stays true to the code */
+  body{background:#fff;color:var(--ink);cursor:auto}
+  .g{width:1440px;padding:72px 80px 120px;margin:0 auto}
+  .g h1{font:600 150px/.8 var(--sans);letter-spacing:-.075em;margin:0 0 18px}
+  .g h2{font:600 54px/.9 var(--sans);letter-spacing:-.06em;margin:90px 0 26px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+  .g h2 small{font:700 12px var(--mono);letter-spacing:0}
+  .g .note{font:italic 22px var(--serif);margin:0;max-width:760px}
+  .row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .sw{width:190px}
+  .sw i{display:block;height:130px;border-radius:14px;border:1.5px solid var(--ink)}
+  .sw b{display:block;font:600 20px/1 var(--sans);letter-spacing:-.05em;margin:12px 0 4px}
+  .sw code{font:700 11px var(--mono)}
+  .tod-row{display:grid;grid-template-columns:150px repeat(5,1fr);gap:10px;align-items:center;margin-bottom:10px}
+  .tod-row span{font:700 12px var(--mono)}
+  .tod-row i{display:flex;align-items:flex-end;height:74px;border-radius:12px;border:1.5px solid var(--ink);padding:8px;font:700 10px var(--mono);font-style:normal}
+  .type{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:baseline;padding:20px 0;border-bottom:1px dashed var(--soft)}
+  .type code{font:700 11px/1.5 var(--mono);color:var(--soft)}
+  .type code b{display:block;font:600 18px/1.1 var(--sans);color:var(--ink);letter-spacing:-.04em;margin-bottom:6px}
+  .comp{border:1.5px dashed var(--soft);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+  .comp>code{font:700 11px var(--mono);color:var(--soft)}
+  .dark{background:#0f0e12;color:#fff;border-color:#555}
+  /* freeze the panels in their open state */
+  .fr,.mail,.rugtools{transform:none!important}
+  .pwin.static{position:relative;left:auto;top:auto;transform:none;opacity:1;visibility:visible;width:620px;display:flex}
+  .static-tv{width:640px}
+  .static-tv .tv__screen{max-height:none}
+  .ramp{display:flex;gap:10px}
+  .ramp i{width:88px;height:88px;border:1.5px solid var(--ink);background:#fff}
+</style>
+</head>
+<body>
+<main class="g">
+  <span class="label">( DESIGN GUIDE · STARTER )</span>
+  <h1>Gwyn's World</h1>
+  <p class="note">A starting point for your own guide, built from the live site's CSS. Change anything here in Figma, then copy the new values into <b>css/style.css</b> (colours + fonts are the variables at the top).</p>
+
+  <h2>Colour <small>css/style.css → :root</small></h2>
+  <div class="row">
+    <div class="sw"><i style="background:#0e0e0e"></i><b>Ink</b><code>--ink #0e0e0e</code></div>
+    <div class="sw"><i style="background:#ffffff"></i><b>Background</b><code>--bg #ffffff</code></div>
+    <div class="sw"><i style="background:#ff5a1f"></i><b>Fox orange</b><code>--accent #ff5a1f</code></div>
+    <div class="sw"><i style="background:#f4efe6"></i><b>Paper</b><code>--paper #f4efe6</code></div>
+    <div class="sw"><i style="background:#8a857c"></i><b>Soft</b><code>--soft #8a857c</code></div>
+  </div>
+
+  <h2>Time of day <small>js/main.js → PAL</small></h2>
+  <div class="tod-row"><span></span><span>--bg</span><span>--paper</span><span>--soft</span><span>--stage-a</span><span>--stage-b</span></div>
+  <div class="tod-row"><span>SUNRISE</span><i style="background:#fff3ea">#fff3ea</i><i style="background:#fbe4d4">#fbe4d4</i><i style="background:#94806f;color:#fff">#94806f</i><i style="background:#fff0e2">#fff0e2</i><i style="background:#ffc9a8">#ffc9a8</i></div>
+  <div class="tod-row"><span>DAY</span><i style="background:#ffffff">#ffffff</i><i style="background:#f4efe6">#f4efe6</i><i style="background:#8a857c;color:#fff">#8a857c</i><i style="background:#fff3e8">#fff3e8</i><i style="background:#f1d9c6">#f1d9c6</i></div>
+  <div class="tod-row"><span>SUNSET</span><i style="background:#ffe9e1">#ffe9e1</i><i style="background:#f8d6cc">#f8d6cc</i><i style="background:#957a7f;color:#fff">#957a7f</i><i style="background:#ffd9c4">#ffd9c4</i><i style="background:#d98aa0">#d98aa0</i></div>
+  <div class="tod-row"><span>NIGHT</span><i style="background:#0f0e12;color:#fff">#0f0e12</i><i style="background:#1b1a20;color:#fff">#1b1a20</i><i style="background:#8f8a99;color:#fff">#8f8a99</i><i style="background:#2a2440;color:#fff">#2a2440</i><i style="background:#0d0b16;color:#fff">#0d0b16</i></div>
+
+  <h2>Magnets + room accents <small>js/room/panels.js → MAGNET_COLORS</small></h2>
+  <div class="row">
+    <div class="sw"><i style="background:#ff5a1f"></i><b>Orange</b><code>#ff5a1f</code></div>
+    <div class="sw"><i style="background:#f2c94c"></i><b>Butter</b><code>#f2c94c</code></div>
+    <div class="sw"><i style="background:#7aa7ff"></i><b>Sky</b><code>#7aa7ff</code></div>
+    <div class="sw"><i style="background:#5fd3b4"></i><b>Mint</b><code>#5fd3b4</code></div>
+    <div class="sw"><i style="background:#ff8fb1"></i><b>Bubblegum</b><code>#ff8fb1</code></div>
+    <div class="sw"><i style="background:#b38cff"></i><b>Lilac</b><code>#b38cff</code></div>
+    <div class="sw"><i style="background:#bfe3cf"></i><b>Fridge</b><code>#bfe3cf</code></div>
+    <div class="sw"><i style="background:#2b2440"></i><b>Tapestry</b><code>#2b2440</code></div>
+  </div>
+
+  <h2>Type <small>Inter Tight · Instrument Serif · Space Mono · Permanent Marker</small></h2>
+  <div class="type"><code><b>Display</b>Inter Tight 600 · -7.5% · lh .8<br>hero title, contact email</code><div style="font:600 150px/.8 var(--sans);letter-spacing:-.075em">Gwyn's</div></div>
+  <div class="type"><code><b>Headline</b>Inter Tight 600 · -6.5% · caps<br>hero headline</code><div style="font:600 32px/.98 var(--sans);letter-spacing:-.065em;text-transform:uppercase">Gwyn is a designer &amp; maker</div></div>
+  <div class="type"><code><b>Section</b>Inter Tight 700 · -6%</code><div style="font:700 54px/1 var(--sans);letter-spacing:-.06em">Selected work</div></div>
+  <div class="type"><code><b>Body caps</b>Inter Tight 500 · -4% · caps</code><div style="font:500 19px/1.05 var(--sans);letter-spacing:-.04em;text-transform:uppercase">Branding, zines, interfaces, 3D toys</div></div>
+  <div class="type"><code><b>Pill / label</b>Inter Tight 500 · 17px / 13px · caps</code><div style="font:500 17px/1 var(--sans);letter-spacing:-.05em;text-transform:uppercase">Work · My World · Contact</div></div>
+  <div class="type"><code><b>Serif accent</b>Instrument Serif italic</code><div style="font:italic 40px/1 var(--serif)">you can look, and you can touch!</div></div>
+  <div class="type"><code><b>Mono detail</b>Space Mono 700 · 11–12px</code><div style="font:700 12px var(--mono)">DEMO MODE: NOTES STAY IN YOUR BROWSER · 2026 · CH 01</div></div>
+  <div class="type"><code><b>Hand</b>Permanent Marker</code><div style="font:40px/1 var(--hand)">sweep it under the rug</div></div>
+
+  <h2>Buttons + controls <small>.pill · .mode · .tod</small></h2>
+  <div class="row" style="gap:40px">
+    <div class="comp"><code>.pill</code><div class="row"><a class="pill"><span>WORK</span></a><a class="pill"><span>MY WORLD</span></a><a class="pill"><span>SAY HI ✿</span></a></div></div>
+    <div class="comp"><code>.pill--big</code><a class="pill pill--big"><span>ENTER ↓</span></a></div>
+    <div class="comp"><code>.mode (lights switch)</code><button class="mode"><span class="mode__switch"><i></i></span><span class="mode__txt">LIGHTS OFF</span></button></div>
+    <div class="comp"><code>.tod (time of day)</code><label class="tod"><span class="tod__label">DAY</span><input class="tod__range" type="range" min="0" max="3" step="0.01" value="1"></label></div>
+    <div class="comp dark"><code>on dark</code><div class="row" style="color:#fff"><a class="pill"><span>BACK TO ROOM</span></a><a class="pill"><span>← GUIDE</span></a></div></div>
+  </div>
+
+  <h2>Windows + panels <small>the sticker look: 2px ink border + hard offset shadow</small></h2>
+  <div class="row" style="gap:50px;align-items:flex-start">
+    <div class="pwin static" style="--pc:#ff8fb1">
+      <div class="pwin__bar"><span class="pwin__dots"><i></i><i></i><i></i></span><span class="pwin__file">project-name.project</span><span class="pwin__close">✕</span></div>
+      <div class="pwin__body" style="padding:24px"><span class="label">( PROJECT WINDOW )</span><p style="font:600 44px/.9 var(--sans);letter-spacing:-.06em;margin:10px 0">Project title</p><p style="font:italic 20px var(--serif);margin:0">One-line description of the project.</p></div>
+    </div>
+    <div class="rugtools"><span class="label">( YOUR RUG )</span><p style="margin:0;font:italic 18px var(--serif)">Put a picture on the rug.</p><a class="pill"><span>IMPORT PICTURE</span></a></div>
+  </div>
+  <div class="row" style="gap:50px;margin-top:50px;align-items:flex-start">
+    <div class="fr" style="width:620px">
+      <span class="label">( LEAVE ME A NOTE )</span>
+      <div class="row" style="gap:6px">
+        <button class="mag" style="--m:#ff5a1f">H</button><button class="mag" style="--m:#ff8fb1">I</button><button class="mag" style="--m:#7aa7ff">G</button><button class="mag" style="--m:#5fd3b4">W</button><button class="mag" style="--m:#f2c94c">Y</button><button class="mag" style="--m:#b38cff">N</button><button class="mag" style="--m:#111;color:#fff">SEND ✉</button>
+      </div>
+    </div>
+    <div class="comp dark static-tv" style="padding:0;border:0"><div class="tv__screen" style="width:640px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:26px;height:100%;box-sizing:border-box;background:linear-gradient(160deg,#1c2a6b,#121a40)">
+      <button class="tv__ch" style="--c:#ff8a5b;background:#5a3550"><b style="font:700 26px var(--sans)">Connection</b><em style="font:italic 16px var(--serif)">hand-drawn animated short</em></button>
+      <button class="tv__ch" style="background:#3a4a8a"><b style="font:700 26px var(--sans)">Digital Art Game</b><em style="font:italic 16px var(--serif)">game video</em></button>
+    </div></div></div>
+  </div>
+
+  <h2>Radius + shadow <small>reuse these</small></h2>
+  <div class="ramp">
+    <i style="border-radius:99px;width:160px;height:48px"></i>
+    <i style="border-radius:6px"></i><i style="border-radius:10px"></i><i style="border-radius:16px"></i><i style="border-radius:22px"></i>
+    <i style="border-radius:16px;border-width:2px;box-shadow:8px 8px 0 var(--ink)"></i>
+    <i style="border-radius:16px;border-width:2px;box-shadow:10px 10px 0 var(--ink)"></i>
+  </div>
+  <p class="note" style="margin-top:14px">pill 99px · magnet 6px · channel 10px · window 16px · fridge 22px · panel shadow 8–10px offset, no blur</p>
+</main>
+</body>
+</html>

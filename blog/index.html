@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the secret blog · Gwyn's World</title>
+  <!-- unlisted: only linked from the BLOG stair in the room, and hidden from search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <header class="page-nav">
+    <a class="logo" href="../index.html" style="color:var(--ink)">GWYN<img src="../assets/img/mascot.svg" alt="" style="filter:none"></a>
+    <a class="pill" href="../index.html#world"><span data-roll>← BACK DOWN THE STAIRS</span></a>
+  </header>
+  <main class="page-wrap">
+    <span class="tag">( YOU FOUND THE SECRET STAIR ✿ )</span>
+    <h1 class="page-title">the blog <em>shh</em></h1>
+    <p class="page-lede">Half-finished thoughts, process notes and things I'm not ready to put in the zine.</p>
+
+    <!-- New post: copy one <article> block, change the date, title and text. Newest at the top. -->
+    <article class="post">
+      <time datetime="2026-12-10">DEC 10, 2026</time>
+      <div><h2>Building my world</h2>
+        <p class="todo">PLACEHOLDER: your first post. Maybe about designing this site: the loft sketch, the zine, the fridge magnets.</p></div>
+    </article>
+    <article class="post">
+      <time datetime="2026-11-20">NOV 20, 2026</time>
+      <div><h2>Hiding "Hi" in a swatch</h2>
+        <p class="todo">PLACEHOLDER: a second post.</p></div>
+    </article>
+  </main>
+  <script>document.querySelectorAll('[data-roll]').forEach(e=>{e.classList.add('roll');e.innerHTML='<span>'+e.innerHTML+'</span><span aria-hidden="true">'+e.innerHTML+'</span>'})</script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="844" viewBox="0 0 390 844">
+<defs><clipPath id="hero-clip"><rect x="0" y="-844" width="390" height="844"/></clipPath>
+<clipPath id="roll-clip"><rect x="212.46" y="546.61" width="28.1" height="5.19"/></clipPath>
+<clipPath id="pill-clip"><rect x="207.2" y="542.99" width="38.63" height="11.95" rx="5.98"/></clipPath>
+<clipPath id="face-clip"><rect x="194.99" y="327.13" width="171.98" height="242.23"/></clipPath>
+<clipPath id="roll-clip_2"><rect x="212.46" y="546.61" width="28.1" height="5.19"/></clipPath>
+<clipPath id="pill-clip_2"><rect x="207.2" y="542.99" width="38.63" height="11.95" rx="5.98"/></clipPath>
+<clipPath id="face-clip_2"><rect x="194.99" y="327.13" width="171.98" height="242.23"/></clipPath>
+<clipPath id="roll-clip_3"><rect x="212.46" y="546.61" width="28.1" height="5.19"/></clipPath>
+<clipPath id="pill-clip_3"><rect x="207.2" y="542.99" width="38.63" height="11.95" rx="5.98"/></clipPath>
+<clipPath id="face-clip_3"><rect x="194.99" y="327.13" width="171.98" height="242.23"/></clipPath>
+<clipPath id="roll-clip_4"><rect x="212.46" y="546.61" width="28.1" height="5.19"/></clipPath>
+<clipPath id="pill-clip_4"><rect x="207.2" y="542.99" width="38.63" height="11.95" rx="5.98"/></clipPath>
+<clipPath id="face-clip_4"><rect x="194.99" y="327.13" width="171.98" height="242.23"/></clipPath>
+<clipPath id="roll-clip_5"><rect x="212.46" y="546.61" width="28.1" height="5.19"/></clipPath>
+<clipPath id="pill-clip_5"><rect x="207.2" y="542.99" width="38.63" height="11.95" rx="5.98"/></clipPath>
+<clipPath id="face-clip_5"><rect x="194.99" y="327.13" width="171.98" height="242.23"/></clipPath>
+<clipPath id="roll-clip_6"><rect x="212.46" y="546.61" width="28.1" height="5.19"/></clipPath>
+<clipPath id="pill-clip_6"><rect x="207.2" y="542.99" width="38.63" height="11.95" rx="5.98"/></clipPath>
+<clipPath id="face-clip_6"><rect x="194.99" y="327.13" width="171.98" height="242.23"/></clipPath>
+<linearGradient id="grad" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#999999"/><stop offset="0.5" stop-color="#eeeeee"/><stop offset="1" stop-color="#999999"/></linearGradient>
+<linearGradient id="grad_2" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#999999"/><stop offset="0.5" stop-color="#eeeeee"/><stop offset="1" stop-color="#999999"/></linearGradient>
+<clipPath id="face-clip_7"><rect x="194.99" y="327.13" width="171.98" height="242.23"/></clipPath>
+<clipPath id="roll-clip_7"><rect x="32" y="794" width="48.66" height="16.5"/></clipPath>
+<clipPath id="zineprev-clip"><rect x="19.5" y="787.5" width="73.66" height="28.5" rx="14.25"/></clipPath>
+<clipPath id="roll-clip_8"><rect x="308.15" y="794" width="49.85" height="16.5"/></clipPath>
+<clipPath id="zinenext-clip"><rect x="295.65" y="787.5" width="74.85" height="28.5" rx="14.25"/></clipPath>
+<clipPath id="zine__sticky-clip"><rect x="0" y="0" width="390" height="844"/></clipPath>
+<clipPath id="roll-clip_9"><rect x="215.02" y="28.5" width="53.69" height="16.5"/></clipPath>
+<clipPath id="pill-clip_7"><rect x="202.52" y="22" width="78.69" height="28.5" rx="14.25"/></clipPath>
+<clipPath id="roll-clip_10"><rect x="303.7" y="28.5" width="54.3" height="16.5"/></clipPath>
+<clipPath id="pill-clip_8"><rect x="291.2" y="22" width="79.3" height="28.5" rx="14.25"/></clipPath>
+<clipPath id="custom-cursor-clip"><rect x="0" y="-844" width="390" height="10779.79"/></clipPath></defs>
+<g id="screen">
+<rect id="page-background" x="0" y="0" width="390" height="844" fill="rgb(255, 255, 255)"/>
+<g id="custom-cursor">
+<rect x="0" y="-844" width="390" height="10779.79" fill="#ffffff" id="fill"/>
+<g clip-path="url(#custom-cursor-clip)"><g id="top">
+<g id="hero">
+<g clip-path="url(#hero-clip)"><g id="hero__strip">
+<g id="span">
+<text id="text" x="19.5" y="-28.91" font-family="Inter Tight" font-size="13" font-weight="400" letter-spacing="-0.65" fill="#0e0e0e" xml:space="preserve">[</text>
+</g>
+<g id="span_2">
+<text id="text-i-make-small-worlds" x="28.93" y="-28.91" font-family="Inter Tight" font-size="13" font-weight="400" letter-spacing="-0.65" fill="#0e0e0e" xml:space="preserve">I make small worlds</text>
+</g>
+<g id="span_3">
+<text id="text-you-re-welcome-to-visit" x="186.69" y="-28.91" font-family="Inter Tight" font-size="13" font-weight="400" letter-spacing="-0.65" fill="#0e0e0e" xml:space="preserve">You're welcome to visit</text>
+</g>
+<g id="span_4">
+<text id="text_2" x="305.86" y="-28.91" font-family="Inter Tight" font-size="13" font-weight="400" letter-spacing="-0.65" fill="#0e0e0e" xml:space="preserve">]</text>
+</g>
+</g>
+<g id="hero__time">
+<g id="modetoggle">
+<g id="mode__txt">
+<text id="text-lights-off" x="311.3" y="-30.91" font-family="Inter Tight" font-size="12" font-weight="700" letter-spacing="-0.72" fill="#0e0e0e" xml:space="preserve">LIGHTS OFF</text>
+</g>
+</g>
+</g></g>
+</g>
+<g id="zine">
+<rect x="0" y="0" width="390" height="7089.59" fill="#f4efe6" id="fill_2"/>
+<g id="zine__sticky">
+<g clip-path="url(#zine__sticky-clip)"><g id="zine__head">
+<g id="label">
+<text id="text--selected-work" x="19.5" y="107.09" font-family="Inter Tight" font-size="13" font-weight="500" letter-spacing="-0.26" fill="#0e0e0e" xml:space="preserve">( SELECTED WORK )</text>
+</g>
+<g id="zinecount">
+<text id="text-cover" x="330.13" y="107.09" font-family="Inter Tight" font-size="13" font-weight="500" letter-spacing="-0.26" fill="#0e0e0e" xml:space="preserve">COVER</text>
+</g>
+</g>
+<g id="book-wrap">
+<g id="book" transform="translate(195 448.25) matrix(1 0 0 1 -85.9941 0) translate(-195 -448.25)">
+<g id="leaf">
+<g id="face">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_3"/>
+<g clip-path="url(#face-clip)"><g id="page">
+<g id="grain" opacity="0.35">
+<image id="bg-image" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g id="pnum">
+<g id="span_5">
+<text id="text-n-06" x="207.2" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">Nº 06</text>
+</g>
+<g id="span_6">
+<text id="text-2024" x="342.84" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">2024</text>
+</g>
+</g>
+<g id="pkind">
+<text id="text-typography" x="207.2" y="370.72" font-family="Inter Tight" font-size="14.43" font-weight="600" letter-spacing="-1.01" fill="#111111" xml:space="preserve">Typography</text>
+</g>
+<g id="prole">
+<text id="text-designer" x="207.2" y="379.26" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.09" fill="#555555" xml:space="preserve">DESIGNER</text>
+</g>
+<g id="pblurb">
+<text id="text-a-weekly-poster-challeng" x="207.2" y="394" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">A weekly poster challenge: one word, one typeface,</text>
+<text id="text-as-loud-as-possible-52" x="207.2" y="403.01" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">as loud as possible. 52 weeks, some of them</text>
+<text id="text-animated" x="207.2" y="412.02" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">animated.</text>
+</g>
+<g id="pnotes">
+<g id="li" transform="translate(280.98 422.09) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -422.09)">
+<text id="text-52-posters" x="215.18" y="423.82" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">52 posters</text>
+</g>
+<g id="li_2" transform="translate(284.48 430.82) matrix(0.99985 0.01745 -0.01745 0.99985 0 0) translate(-284.48 -430.82)">
+<text id="text-8-animated" x="222.16" y="432.55" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">8 animated</text>
+</g>
+<g id="li_3" transform="translate(280.98 439.55) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -439.55)">
+<text id="text-favourite-honk" x="215.18" y="441.29" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">favourite: &quot;HONK&quot;</text>
+</g>
+</g>
+<g id="pquote" transform="translate(238.29 455.91) matrix(0.99978 0.02094 -0.02094 0.99978 0 0) translate(-238.29 -455.91)">
+<rect x="207.2" y="449.01" width="62.19" height="13.81" fill="#111111" id="fill_4"/>
+<text id="text--if-it-whispers-try-aga" x="211.85" y="457.91" font-family="Instrument Serif" font-size="5.83" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">&quot;if it whispers, try again&quot;</text>
+</g>
+<g id="ptools">
+<g id="span_7" transform="translate(221.32 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-221.32 -535.21)">
+<rect x="207.45" y="531.26" width="27.75" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border"/>
+<text id="text-illustrator" x="209.76" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">ILLUSTRATOR</text>
+</g>
+<g id="span_8" transform="translate(253.89 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-253.89 -535.21)">
+<rect x="237.91" y="531.26" width="31.96" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_2"/>
+<text id="text-after-effects" x="240.23" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">AFTER EFFECTS</text>
+</g>
+</g>
+<g id="pactions">
+<g id="pill">
+<rect x="207.95" y="543.74" width="37.13" height="10.45" rx="5.23" fill="none" stroke="#111111" stroke-width="1.5" id="border_3"/>
+<g clip-path="url(#pill-clip)"><g id="roll">
+<g clip-path="url(#roll-clip)"><g id="span_9">
+<text id="text-read-more" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g>
+<g id="span_10" transform="translate(226.51 549.2) matrix(1 0 0 1 0 5.44688) translate(-226.51 -549.2)">
+<text id="text-read-more_2" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g></g>
+</g></g>
+</g>
+</g>
+<g id="folio">
+<text id="text-13" x="353.99" y="563.51" font-family="Space Mono" font-size="3.88" font-weight="700" letter-spacing="0.23" fill="#111111" xml:space="preserve">13</text>
+</g>
+</g></g>
+</g>
+</g>
+<g id="leaf_2">
+<g id="face_2">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_5"/>
+<g clip-path="url(#face-clip_2)"><g id="page_2">
+<g id="grain_2" opacity="0.35">
+<image id="bg-image_2" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g id="pnum_2">
+<g id="span_11">
+<text id="text-n-05" x="207.2" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">Nº 05</text>
+</g>
+<g id="span_12">
+<text id="text-2024_2" x="342.84" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">2024</text>
+</g>
+</g>
+<g id="pkind_2">
+<text id="text-photo-series" x="207.2" y="370.72" font-family="Inter Tight" font-size="14.43" font-weight="600" letter-spacing="-1.01" fill="#111111" xml:space="preserve">Photo series</text>
+</g>
+<g id="prole_2">
+<text id="text-photographer" x="207.2" y="379.26" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.09" fill="#555555" xml:space="preserve">PHOTOGRAPHER</text>
+</g>
+<g id="pblurb_2">
+<text id="text-a-35mm-photo-series-of-w" x="207.2" y="394" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">A 35mm photo series of windows at golden hour,</text>
+<text id="text-about-how-light-makes-or" x="207.2" y="403.01" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">about how light makes ordinary rooms feel like</text>
+<text id="text-somewhere-else" x="207.2" y="412.02" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">somewhere else.</text>
+</g>
+<g id="pnotes_2">
+<g id="li_4" transform="translate(280.98 422.09) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -422.09)">
+<text id="text-36-frames-12-kept" x="215.18" y="423.82" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">36 frames, 12 kept</text>
+</g>
+<g id="li_5" transform="translate(284.48 430.82) matrix(0.99985 0.01745 -0.01745 0.99985 0 0) translate(-284.48 -430.82)">
+<text id="text-portra-400" x="222.16" y="432.55" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">Portra 400</text>
+</g>
+<g id="li_6" transform="translate(280.98 439.55) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -439.55)">
+<text id="text-exhibited-at-a-caf" x="215.18" y="441.29" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">exhibited at a café</text>
+</g>
+</g>
+<g id="pquote_2" transform="translate(244.68 455.91) matrix(0.99978 0.02094 -0.02094 0.99978 0 0) translate(-244.68 -455.91)">
+<rect x="207.2" y="449.01" width="74.97" height="13.81" fill="#111111" id="fill_6"/>
+<text id="text--every-window-is-a-littl" x="211.85" y="457.91" font-family="Instrument Serif" font-size="5.83" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">&quot;every window is a little screen&quot;</text>
+</g>
+<g id="ptools_2">
+<g id="span_13" transform="translate(219.22 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-219.22 -535.21)">
+<rect x="207.45" y="531.26" width="23.55" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_4"/>
+<text id="text-35mm-film" x="209.76" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">35MM FILM</text>
+</g>
+<g id="span_14" transform="translate(245.48 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-245.48 -535.21)">
+<rect x="233.71" y="531.26" width="23.55" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_5"/>
+<text id="text-lightroom" x="236.02" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">LIGHTROOM</text>
+</g>
+</g>
+<g id="pactions_2">
+<g id="pill_2">
+<rect x="207.95" y="543.74" width="37.13" height="10.45" rx="5.23" fill="none" stroke="#111111" stroke-width="1.5" id="border_6"/>
+<g clip-path="url(#pill-clip_2)"><g id="roll_2">
+<g clip-path="url(#roll-clip_2)"><g id="span_15">
+<text id="text-read-more_3" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g>
+<g id="span_16" transform="translate(226.51 549.2) matrix(1 0 0 1 0 5.44688) translate(-226.51 -549.2)">
+<text id="text-read-more_4" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g></g>
+</g></g>
+</g>
+</g>
+<g id="folio_2">
+<text id="text-11" x="353.99" y="563.51" font-family="Space Mono" font-size="3.88" font-weight="700" letter-spacing="0.23" fill="#111111" xml:space="preserve">11</text>
+</g>
+</g></g>
+</g>
+</g>
+<g id="leaf_3">
+<g id="face_3">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_7"/>
+<g clip-path="url(#face-clip_3)"><g id="page_3">
+<g id="grain_3" opacity="0.35">
+<image id="bg-image_3" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g id="pnum_3">
+<g id="span_17">
+<text id="text-n-04" x="207.2" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">Nº 04</text>
+</g>
+<g id="span_18">
+<text id="text-2026" x="342.84" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">2026</text>
+</g>
+</g>
+<g id="pkind_3">
+<text id="text-3d-character-toy" x="207.2" y="370.72" font-family="Inter Tight" font-size="14.43" font-weight="600" letter-spacing="-1.01" fill="#111111" xml:space="preserve">3D character / toy</text>
+</g>
+<g id="prole_3">
+<text id="text-character-designer" x="207.2" y="379.26" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.09" fill="#555555" xml:space="preserve">CHARACTER DESIGNER</text>
+</g>
+<g id="pblurb_3">
+<text id="text-an-original-fox-characte" x="207.2" y="394" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">An original fox character, sculpted, printed and</text>
+<text id="text-hand-painted-and-the-un" x="207.2" y="403.01" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">hand-painted, and the unofficial mascot of this</text>
+<text id="text-website" x="207.2" y="412.02" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">website.</text>
+</g>
+<g id="pnotes_3">
+<g id="li_7" transform="translate(280.98 422.09) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -422.09)">
+<text id="text-sculpted-on-ipad" x="215.18" y="423.82" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">sculpted on iPad</text>
+</g>
+<g id="li_8" transform="translate(284.48 430.82) matrix(0.99985 0.01745 -0.01745 0.99985 0 0) translate(-284.48 -430.82)">
+<text id="text-resin-print-acrylic-pa" x="222.16" y="432.55" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">resin print + acrylic paint</text>
+</g>
+<g id="li_9" transform="translate(280.98 439.55) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -439.55)">
+<text id="text-lives-on-my-shelf" x="215.18" y="441.29" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">lives on my shelf</text>
+</g>
+</g>
+<g id="pquote_3" transform="translate(240.55 455.91) matrix(0.99978 0.02094 -0.02094 0.99978 0 0) translate(-240.55 -455.91)">
+<rect x="207.2" y="449.01" width="66.71" height="13.81" fill="#111111" id="fill_8"/>
+<text id="text--every-world-needs-a-gui" x="211.85" y="457.91" font-family="Instrument Serif" font-size="5.83" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">&quot;every world needs a guide&quot;</text>
+</g>
+<g id="ptools_3">
+<g id="span_19" transform="translate(217.12 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-217.12 -535.21)">
+<rect x="207.45" y="531.26" width="19.34" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_7"/>
+<text id="text-blender" x="209.76" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">BLENDER</text>
+</g>
+<g id="span_20" transform="translate(244.44 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-244.44 -535.21)">
+<rect x="229.51" y="531.26" width="29.86" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_8"/>
+<text id="text-nomad-sculpt" x="231.82" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">NOMAD SCULPT</text>
+</g>
+<g id="span_21" transform="translate(275.96 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-275.96 -535.21)">
+<rect x="262.09" y="531.26" width="27.75" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_9"/>
+<text id="text-3d-printing" x="264.4" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">3D PRINTING</text>
+</g>
+</g>
+<g id="pactions_3">
+<g id="pill_3">
+<rect x="207.95" y="543.74" width="37.13" height="10.45" rx="5.23" fill="none" stroke="#111111" stroke-width="1.5" id="border_10"/>
+<g clip-path="url(#pill-clip_3)"><g id="roll_3">
+<g clip-path="url(#roll-clip_3)"><g id="span_22">
+<text id="text-read-more_5" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g>
+<g id="span_23" transform="translate(226.51 549.2) matrix(1 0 0 1 0 5.44688) translate(-226.51 -549.2)">
+<text id="text-read-more_6" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g></g>
+</g></g>
+</g>
+</g>
+<g id="folio_3">
+<text id="text-09" x="353.99" y="563.51" font-family="Space Mono" font-size="3.88" font-weight="700" letter-spacing="0.23" fill="#111111" xml:space="preserve">09</text>
+</g>
+</g></g>
+</g>
+</g>
+<g id="leaf_4">
+<g id="face_4">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_9"/>
+<g clip-path="url(#face-clip_4)"><g id="page_4">
+<g id="grain_4" opacity="0.35">
+<image id="bg-image_4" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g id="pnum_4">
+<g id="span_24">
+<text id="text-n-03" x="207.2" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">Nº 03</text>
+</g>
+<g id="span_25">
+<text id="text-2026_2" x="342.84" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">2026</text>
+</g>
+</g>
+<g id="pkind_4">
+<text id="text-app-ui-design" x="207.2" y="370.72" font-family="Inter Tight" font-size="14.43" font-weight="600" letter-spacing="-1.01" fill="#111111" xml:space="preserve">App / UI design</text>
+</g>
+<g id="prole_4">
+<text id="text-product-designer" x="207.2" y="379.26" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.09" fill="#555555" xml:space="preserve">PRODUCT DESIGNER</text>
+</g>
+<g id="pblurb_4">
+<text id="text-a-tiny-plant-care-app-th" x="207.2" y="394" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">A tiny plant-care app that turns watering</text>
+<text id="text-reminders-into-a-little" x="207.2" y="403.01" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">reminders into a little garden that grows on your</text>
+<text id="text-home-screen" x="207.2" y="412.02" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">home screen.</text>
+</g>
+<g id="pnotes_4">
+<g id="li_10" transform="translate(280.98 422.09) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -422.09)">
+<text id="text-widget-first-design" x="215.18" y="423.82" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">widget-first design</text>
+</g>
+<g id="li_11" transform="translate(284.48 430.82) matrix(0.99985 0.01745 -0.01745 0.99985 0 0) translate(-284.48 -430.82)">
+<text id="text-usability-tested-w-8-pe" x="222.16" y="432.55" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">usability tested w/ 8 people</text>
+</g>
+<g id="li_12" transform="translate(280.98 439.55) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -439.55)">
+<text id="text-cute-but-not-childish" x="215.18" y="441.29" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">cute but not childish</text>
+</g>
+</g>
+<g id="pquote_4" transform="translate(243.86 455.91) matrix(0.99978 0.02094 -0.02094 0.99978 0 0) translate(-243.86 -455.91)">
+<rect x="207.2" y="449.01" width="73.34" height="13.81" fill="#111111" id="fill_10"/>
+<text id="text--reminders-that-feel-lik" x="211.85" y="457.91" font-family="Instrument Serif" font-size="5.83" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">&quot;reminders that feel like a gift&quot;</text>
+</g>
+<g id="ptools_4">
+<g id="span_26" transform="translate(215.02 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-215.02 -535.21)">
+<rect x="207.45" y="531.26" width="15.14" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_11"/>
+<text id="text-figma" x="209.76" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">FIGMA</text>
+</g>
+<g id="span_27" transform="translate(236.03 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-236.03 -535.21)">
+<rect x="225.3" y="531.26" width="21.45" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_12"/>
+<text id="text-protopie" x="227.62" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">PROTOPIE</text>
+</g>
+<g id="span_28" transform="translate(268.6 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-268.6 -535.21)">
+<rect x="249.47" y="531.26" width="38.27" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_13"/>
+<text id="text-swift-a-little" x="251.78" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">SWIFT (A LITTLE)</text>
+</g>
+</g>
+<g id="pactions_4">
+<g id="pill_4">
+<rect x="207.95" y="543.74" width="37.13" height="10.45" rx="5.23" fill="none" stroke="#111111" stroke-width="1.5" id="border_14"/>
+<g clip-path="url(#pill-clip_4)"><g id="roll_4">
+<g clip-path="url(#roll-clip_4)"><g id="span_29">
+<text id="text-read-more_7" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g>
+<g id="span_30" transform="translate(226.51 549.2) matrix(1 0 0 1 0 5.44688) translate(-226.51 -549.2)">
+<text id="text-read-more_8" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g></g>
+</g></g>
+</g>
+</g>
+<g id="folio_4">
+<text id="text-07" x="353.99" y="563.51" font-family="Space Mono" font-size="3.88" font-weight="700" letter-spacing="0.23" fill="#111111" xml:space="preserve">07</text>
+</g>
+</g></g>
+</g>
+</g>
+<g id="leaf_5">
+<g id="face_5">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_11"/>
+<g clip-path="url(#face-clip_5)"><g id="page_5">
+<g id="grain_5" opacity="0.35">
+<image id="bg-image_5" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g id="pnum_5">
+<g id="span_31">
+<text id="text-n-02" x="207.2" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">Nº 02</text>
+</g>
+<g id="span_32">
+<text id="text-2025" x="342.84" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">2025</text>
+</g>
+</g>
+<g id="pkind_5">
+<text id="text-editorial-print" x="207.2" y="370.72" font-family="Inter Tight" font-size="14.43" font-weight="600" letter-spacing="-1.01" fill="#111111" xml:space="preserve">Editorial / print</text>
+</g>
+<g id="prole_5">
+<text id="text-editor-designer" x="207.2" y="379.26" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.09" fill="#555555" xml:space="preserve">EDITOR + DESIGNER</text>
+</g>
+<g id="pblurb_5">
+<text id="text-a-risograph-zine-about-t" x="207.2" y="394" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">A risograph zine about the things people make</text>
+<text id="text-after-midnight-24-pages" x="207.2" y="403.01" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">after midnight. 24 pages, 2 colours, 150 copies.</text>
+</g>
+<g id="pnotes_5">
+<g id="li_13" transform="translate(280.98 413.08) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -413.08)">
+<text id="text-riso-blue-fluoro-pink" x="215.18" y="414.81" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">riso: blue + fluoro pink</text>
+</g>
+<g id="li_14" transform="translate(284.48 421.81) matrix(0.99985 0.01745 -0.01745 0.99985 0 0) translate(-284.48 -421.81)">
+<text id="text-9-contributors" x="222.16" y="423.55" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">9 contributors</text>
+</g>
+<g id="li_15" transform="translate(280.98 430.55) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -430.55)">
+<text id="text-sold-out-in-2-weeks" x="215.18" y="432.28" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">sold out in 2 weeks</text>
+</g>
+</g>
+<g id="pquote_5" transform="translate(259.6 446.91) matrix(0.99978 0.02094 -0.02094 0.99978 0 0) translate(-259.6 -446.91)">
+<rect x="207.2" y="440" width="104.8" height="13.81" fill="#111111" id="fill_12"/>
+<text id="text--nothing-good-happens-af" x="211.85" y="448.91" font-family="Instrument Serif" font-size="5.83" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">&quot;nothing good happens after 2am, except this&quot;</text>
+</g>
+<g id="ptools_5">
+<g id="span_33" transform="translate(218.17 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-218.17 -535.21)">
+<rect x="207.45" y="531.26" width="21.45" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_15"/>
+<text id="text-indesign" x="209.76" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">INDESIGN</text>
+</g>
+<g id="span_34" transform="translate(243.38 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-243.38 -535.21)">
+<rect x="231.61" y="531.26" width="23.55" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_16"/>
+<text id="text-risograph" x="233.92" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">RISOGRAPH</text>
+</g>
+<g id="span_35" transform="translate(267.55 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-267.55 -535.21)">
+<rect x="257.88" y="531.26" width="19.34" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_17"/>
+<text id="text-scanner" x="260.19" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">SCANNER</text>
+</g>
+</g>
+<g id="pactions_5">
+<g id="pill_5">
+<rect x="207.95" y="543.74" width="37.13" height="10.45" rx="5.23" fill="none" stroke="#111111" stroke-width="1.5" id="border_18"/>
+<g clip-path="url(#pill-clip_5)"><g id="roll_5">
+<g clip-path="url(#roll-clip_5)"><g id="span_36">
+<text id="text-read-more_9" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g>
+<g id="span_37" transform="translate(226.51 549.2) matrix(1 0 0 1 0 5.44688) translate(-226.51 -549.2)">
+<text id="text-read-more_10" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g></g>
+</g></g>
+</g>
+</g>
+<g id="folio_5">
+<text id="text-05" x="353.99" y="563.51" font-family="Space Mono" font-size="3.88" font-weight="700" letter-spacing="0.23" fill="#111111" xml:space="preserve">05</text>
+</g>
+</g></g>
+</g>
+</g>
+<g id="leaf_6">
+<g id="face_6">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_13"/>
+<g clip-path="url(#face-clip_6)"><g id="page_6">
+<g id="grain_6" opacity="0.35">
+<image id="bg-image_6" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g id="pnum_6">
+<g id="span_38">
+<text id="text-n-01" x="207.2" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">Nº 01</text>
+</g>
+<g id="span_39">
+<text id="text-2025_2" x="342.84" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" letter-spacing="0.27" fill="#111111" xml:space="preserve">2025</text>
+</g>
+</g>
+<g id="pkind_6">
+<text id="text-brand-identity" x="207.2" y="370.72" font-family="Inter Tight" font-size="14.43" font-weight="600" letter-spacing="-1.01" fill="#111111" xml:space="preserve">Brand identity</text>
+</g>
+<g id="prole_6">
+<text id="text-lead-designer" x="207.2" y="379.26" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.09" fill="#555555" xml:space="preserve">LEAD DESIGNER</text>
+</g>
+<g id="pblurb_6">
+<text id="text-a-warm-hand-drawn-ident" x="207.2" y="394" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">A warm, hand-drawn identity for a</text>
+<text id="text-neighbourhood-bakery-lo" x="207.2" y="403.01" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">neighbourhood bakery: logo, packaging, menus</text>
+<text id="text-and-a-very-smug-croissan" x="207.2" y="412.02" font-family="Instrument Serif" font-size="8.04" font-weight="400" fill="#111111" xml:space="preserve">and a very smug croissant mascot.</text>
+</g>
+<g id="pnotes_6">
+<g id="li_16" transform="translate(280.98 422.09) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -422.09)">
+<text id="text-hand-lettered-wordmark" x="215.18" y="423.82" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">hand-lettered wordmark</text>
+</g>
+<g id="li_17" transform="translate(284.48 430.82) matrix(0.99985 0.01745 -0.01745 0.99985 0 0) translate(-284.48 -430.82)">
+<text id="text-12-pastry-icons" x="222.16" y="432.55" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">12 pastry icons</text>
+</g>
+<g id="li_18" transform="translate(280.98 439.55) matrix(0.99966 -0.02618 0.02618 0.99966 0 0) translate(-280.98 -439.55)">
+<text id="text-packaging-system" x="215.18" y="441.29" font-family="Permanent Marker" font-size="5.83" font-weight="400" fill="#c02c0c" xml:space="preserve">packaging system</text>
+</g>
+</g>
+<g id="pquote_6" transform="translate(254.5 455.91) matrix(0.99978 0.02094 -0.02094 0.99978 0 0) translate(-254.5 -455.91)">
+<rect x="207.2" y="449.01" width="94.62" height="13.81" fill="#111111" id="fill_14"/>
+<text id="text--make-it-feel-like-the-s" x="211.85" y="457.91" font-family="Instrument Serif" font-size="5.83" font-weight="400" font-style="italic" fill="#ffffff" xml:space="preserve">&quot;make it feel like the smell of fresh bread&quot;</text>
+</g>
+<g id="ptools_6">
+<g id="span_40" transform="translate(215.02 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-215.02 -535.21)">
+<rect x="207.45" y="531.26" width="15.14" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_19"/>
+<text id="text-figma_2" x="209.76" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">FIGMA</text>
+</g>
+<g id="span_41" transform="translate(239.18 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-239.18 -535.21)">
+<rect x="225.3" y="531.26" width="27.75" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_20"/>
+<text id="text-illustrator_2" x="227.62" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">ILLUSTRATOR</text>
+</g>
+<g id="span_42" transform="translate(267.55 535.21) matrix(0.99939 -0.0349 0.0349 0.99939 0 0) translate(-267.55 -535.21)">
+<rect x="255.77" y="531.26" width="23.55" height="7.91" rx="0.78" fill="none" stroke="#111111" stroke-width="0.5" id="border_21"/>
+<text id="text-procreate" x="258.09" y="536.71" font-family="Space Mono" font-size="3.44" font-weight="700" fill="#111111" xml:space="preserve">PROCREATE</text>
+</g>
+</g>
+<g id="pactions_6">
+<g id="pill_6">
+<rect x="207.95" y="543.74" width="37.13" height="10.45" rx="5.23" fill="none" stroke="#111111" stroke-width="1.5" id="border_22"/>
+<g clip-path="url(#pill-clip_6)"><g id="roll_6">
+<g clip-path="url(#roll-clip_6)"><g id="span_43">
+<text id="text-read-more_11" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g>
+<g id="span_44" transform="translate(226.51 549.2) matrix(1 0 0 1 0 5.44688) translate(-226.51 -549.2)">
+<text id="text-read-more_12" x="212.46" y="550.69" font-family="Inter Tight" font-size="4.72" font-weight="500" letter-spacing="-0.24" fill="#111111" xml:space="preserve">READ MORE ↗</text>
+</g></g>
+</g></g>
+</g>
+</g>
+<g id="folio_6">
+<text id="text-03" x="353.99" y="563.51" font-family="Space Mono" font-size="3.88" font-weight="700" letter-spacing="0.23" fill="#111111" xml:space="preserve">03</text>
+</g>
+</g></g>
+</g>
+</g>
+<g id="leaf_7">
+<g id="face_7">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#fffdf8" id="fill_15"/>
+<g clip-path="url(#face-clip_7)"><g id="page_7">
+<rect x="194.99" y="327.13" width="171.98" height="242.23" fill="#ff5a1f" id="fill_16"/>
+<g id="grain_7" opacity="0.35">
+<image id="bg-image_7" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n" x="194.99" y="327.13" width="171.98" height="242.23" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g id="staple">
+<rect x="198.88" y="380.42" width="1.94" height="9.98" rx="0.97" fill="url(#grad)" id="gradient"/>
+</g>
+<g id="staple_2">
+<rect x="198.88" y="501.54" width="1.94" height="9.98" rx="0.97" fill="url(#grad_2)" id="gradient_2"/>
+</g>
+<g id="cover__top">
+<g id="span_45">
+<text id="text-issue-n-01" x="207.2" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" fill="#111111" xml:space="preserve">ISSUE Nº01</text>
+</g>
+<g id="span_46">
+<text id="text-6-projects" x="327.63" y="343.98" font-family="Space Mono" font-size="4.44" font-weight="700" fill="#111111" xml:space="preserve">6 PROJECTS</text>
+</g>
+</g>
+<g id="cover__mascot" transform="translate(340.07 437.21) matrix(0.97815 0.20791 -0.20791 0.97815 0 0) translate(-340.07 -437.21)">
+<image id="image" x="322.05" y="419.18" width="36.05" height="36.05" preserveAspectRatio="none" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNMTggMTQgTDM3IDM2IFE1MCAzMSA2MyAzNiBMODIgMTQgTDg0IDUyIFE4MiA4NCA1MCA5MCBRMTggODQgMTYgNTIgWiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjM3IiBjeT0iNTYiIHI9IjQuNSIgZmlsbD0iIzExMSIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTU3IDU2IFE2MyA1MCA2OSA1NiIvPgogIDxwYXRoIGQ9Ik00MCA3MiBRNTAgODAgNjAgNzIiLz4KPC9zdmc+Cg=="/>
+</g>
+<g id="cover__title">
+<text id="text-gwyn" x="207.2" y="425.49" font-family="Inter Tight" font-size="39.95" font-weight="700" letter-spacing="-3.2" fill="#111111" xml:space="preserve">GWYN</text>
+<text id="text-zine" x="207.2" y="456.65" font-family="Inter Tight" font-size="39.95" font-weight="700" letter-spacing="-3.2" fill="#111111" xml:space="preserve">ZINE</text>
+<g id="em">
+<text id="text-selected-works" x="207.2" y="485.31" font-family="Instrument Serif" font-size="24.77" font-weight="400" font-style="italic" letter-spacing="-0.5" fill="#111111" xml:space="preserve">selected works</text>
+</g>
+</g>
+<g id="cover__bot">
+<text id="text-a-small-collection-of-th" x="207.2" y="549.02" font-family="Instrument Serif" font-size="6.94" font-weight="400" font-style="italic" fill="#111111" xml:space="preserve">a small collection of things I made,</text>
+<text id="text-stapled-together-with-lo" x="207.2" y="556.65" font-family="Instrument Serif" font-size="6.94" font-weight="400" font-style="italic" fill="#111111" xml:space="preserve">stapled together with love ✿</text>
+</g>
+</g></g>
+</g>
+</g>
+</g>
+</g>
+<g id="zine__ctrl">
+<g id="zineprev">
+<rect x="20.25" y="788.25" width="72.16" height="27" rx="13.5" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_23"/>
+<g clip-path="url(#zineprev-clip)"><g id="roll_7">
+<g clip-path="url(#roll-clip_7)"><g id="span_47">
+<text id="text--prev" x="32" y="807.21" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#0e0e0e" xml:space="preserve">← PREV</text>
+</g>
+<g id="span_48" transform="translate(56.33 802.25) matrix(1 0 0 1 0 17.325) translate(-56.33 -802.25)">
+<text id="text--prev_2" x="32" y="807.21" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#0e0e0e" xml:space="preserve">← PREV</text>
+</g></g>
+</g></g>
+</g>
+<g id="zinenext">
+<rect x="296.4" y="788.25" width="73.35" height="27" rx="13.5" fill="none" stroke="#0e0e0e" stroke-width="1.5" id="border_24"/>
+<g clip-path="url(#zinenext-clip)"><g id="roll_8">
+<g clip-path="url(#roll-clip_8)"><g id="span_49">
+<text id="text-next" x="308.15" y="807.21" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#0e0e0e" xml:space="preserve">NEXT →</text>
+</g>
+<g id="span_50" transform="translate(333.07 802.25) matrix(1 0 0 1 0 17.325) translate(-333.07 -802.25)">
+<text id="text-next_2" x="308.15" y="807.21" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#0e0e0e" xml:space="preserve">NEXT →</text>
+</g></g>
+</g></g>
+</g>
+</g></g>
+</g>
+</g>
+</g>
+<g id="nav">
+<g id="logo">
+<text id="text-gwyn_2" x="19.5" y="46.25" font-family="Inter Tight" font-size="28" font-weight="700" letter-spacing="-2.24" fill="#000000" xml:space="preserve">GWYN</text>
+<g id="img">
+<image id="image_2" x="102.06" y="22.25" width="28" height="28" preserveAspectRatio="none" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNMTggMTQgTDM3IDM2IFE1MCAzMSA2MyAzNiBMODIgMTQgTDg0IDUyIFE4MiA4NCA1MCA5MCBRMTggODQgMTYgNTIgWiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjM3IiBjeT0iNTYiIHI9IjQuNSIgZmlsbD0iIzExMSIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTU3IDU2IFE2MyA1MCA2OSA1NiIvPgogIDxwYXRoIGQ9Ik00MCA3MiBRNTAgODAgNjAgNzIiLz4KPC9zdmc+Cg=="/>
+</g>
+</g>
+<g id="nav__right">
+<g id="pill_7">
+<rect x="203.27" y="22.75" width="77.19" height="27" rx="13.5" fill="none" stroke="#000000" stroke-width="1.5" id="border_25"/>
+<g clip-path="url(#pill-clip_7)"><g id="roll_9">
+<g clip-path="url(#roll-clip_9)"><g id="span_51">
+<text id="text-r-sum" x="215.02" y="41.71" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#000000" xml:space="preserve">RÉSUMÉ</text>
+</g>
+<g id="span_52" transform="translate(241.86 36.75) matrix(1 0 0 1 0 17.325) translate(-241.86 -36.75)">
+<text id="text-r-sum_2" x="215.02" y="41.71" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#000000" xml:space="preserve">RÉSUMÉ</text>
+</g></g>
+</g></g>
+</g>
+<g id="pill_8">
+<rect x="291.95" y="22.75" width="77.8" height="27" rx="13.5" fill="none" stroke="#000000" stroke-width="1.5" id="border_26"/>
+<g clip-path="url(#pill-clip_8)"><g id="roll_10">
+<g clip-path="url(#roll-clip_10)"><g id="span_53">
+<text id="text-say-hi" x="303.7" y="41.71" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#000000" xml:space="preserve">SAY HI ✿</text>
+</g>
+<g id="span_54" transform="translate(330.85 36.75) matrix(1 0 0 1 0 17.325) translate(-330.85 -36.75)">
+<text id="text-say-hi_2" x="303.7" y="41.71" font-family="Inter Tight" font-size="15" font-weight="500" letter-spacing="-0.75" fill="#000000" xml:space="preserve">SAY HI ✿</text>
+</g></g>
+</g></g>
+</g>
+</g>
+</g></g>
+</g>
+</g>
+</svg>

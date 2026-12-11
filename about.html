@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Gwyn's World</title>
+  <meta name="description" content="About Gwyn: creative technologist and designer.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="page-nav">
+    <a class="logo" href="index.html" style="color:var(--ink)">GWYN<img src="assets/img/mascot.svg" alt="" style="filter:none"></a>
+    <a class="pill" href="index.html#world"><span data-roll>← BACK TO MY WORLD</span></a>
+  </header>
+  <main class="page-wrap">
+    <span class="tag">( ABOUT )</span>
+    <h1 class="page-title">Hi, I'm Gwyn <em>(nice to meet you)</em></h1>
+    <!-- EDIT ME: this is a first draft pulled from your current portfolio. Make it sound like you. -->
+    <p class="page-lede">I'm a Creative Technology &amp; Design student at the University of Colorado Boulder. I started out in photography and videography, and now I weave circuits into cloth, grow purses out of kombucha, design furniture in SketchUp and build little worlds on the web.</p>
+    <div class="page-grid">
+      <section><h3>Education</h3><p>University of Colorado Boulder<br>Creative Technology &amp; Design (in progress)</p></section>
+      <section><h3>Making</h3><ul>
+        <li><span class="tag">E-textiles</span></li><li><span class="tag">Weaving</span></li><li><span class="tag">Biodesign</span></li>
+        <li><span class="tag">Furniture</span></li><li><span class="tag">Textile sculpture</span></li><li><span class="tag">Zines</span></li></ul></section>
+      <section><h3>Digital</h3><ul>
+        <li><span class="tag">Video editing</span></li><li><span class="tag">Photo editing</span></li><li><span class="tag">Adobe CC</span></li>
+        <li><span class="tag">HTML / CSS / JS</span></li><li><span class="tag">C++ / Arduino</span></li><li><span class="tag">3D modeling</span></li></ul></section>
+      <section><h3>Currently</h3><p class="todo">EDIT ME: what you're working on / looking for right now.</p></section>
+    </div>
+    <a class="pill pill--big" href="index.html#world"><span data-roll>COME SEE MY ROOM →</span></a>
+  </main>
+  <script>document.querySelectorAll('[data-roll]').forEach(e=>{e.classList.add('roll');e.innerHTML='<span>'+e.innerHTML+'</span><span aria-hidden="true">'+e.innerHTML+'</span>'})</script>
+</body>
+</html>
