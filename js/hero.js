@@ -186,12 +186,15 @@ export async function initHero({ root, link, reduced = false }) {
   /* ---------- drawing ---------- */
   function charFor(r, g, b, range) {
     let l = clamp(((r * 0.3 + g * 0.59 + b * 0.11) / 255 - range[0]) / (range[1] - range[0]));
-    if (!night) l = 1 - l;                       // dense where it's darker on a light page, brighter on a dark one
     return RAMP[Math.min(RAMP.length - 1, (l * RAMP.length) | 0)];
   }
-  function inkFor(r, g, b, lift = 0) {
-    if (night) { const k = 0.25 + lift; return `${(r + (255 - r) * k) | 0},${(g + (255 - g) * k) | 0},${(b + (255 - b) * k) | 0}`; }
-    const k = 0.62 - lift * 0.2; return `${(r * k) | 0},${(g * k) | 0},${(b * k) | 0}`;
+  // white letter with a faint shadow so it still reads on the pale tiles
+  const sh = () => Math.max(1, dpr * 0.8);
+  function glyph(ch, x, y, k) {
+    ctx.fillStyle = `rgba(0,0,0,${0.3 * k})`;
+    ctx.fillText(ch, x + sh(), y + sh());
+    ctx.fillStyle = `rgba(255,255,255,${k})`;
+    ctx.fillText(ch, x, y);
   }
 
   // the jump: squash, launch, hang, land, settle
@@ -209,7 +212,7 @@ export async function initHero({ root, link, reduced = false }) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(baked, 0, 0);
-    const fs = cell * 1.08;
+    const fs = cell * 1.4;
     ctx.font = `700 ${fs}px "Space Mono", ui-monospace, monospace`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
@@ -222,11 +225,8 @@ export async function initHero({ root, link, reduced = false }) {
       const o = n * 4, a = plateCells[o + 3] / 255 * tileAlpha(i, j);
       if (a < 0.05) continue;
       const k = clamp(h * 1.4) * a, x = i * cell, y = j * cell;
-      ctx.fillStyle = `rgba(${bg[0]},${bg[1]},${bg[2]},${k})`;
-      ctx.fillRect(x, y, cell + 0.5, cell + 0.5);
       const r = plateCells[o], g = plateCells[o + 1], b = plateCells[o + 2];
-      ctx.fillStyle = `rgba(${inkFor(r, g, b)},${k})`;
-      ctx.fillText(charFor(r, g, b, plateRange), x + cell / 2, y + cell / 2 + cell * 0.04);
+      glyph(charFor(r, g, b, plateRange), x + cell / 2, y + cell / 2 + cell * 0.04, k);
     }
 
     // me (photo ↔ ASCII), with the jump
@@ -241,11 +241,8 @@ export async function initHero({ root, link, reduced = false }) {
         const o = (j * cols + i) * 4, a = meCells[o + 3] / 255;
         if (a < 0.35) continue;
         const x = i * cell, y = j * cell, k = ascii * Math.min(1, a * 1.3);
-        ctx.fillStyle = `rgba(${bg[0]},${bg[1]},${bg[2]},${k})`;
-        ctx.fillRect(x, y, cell + 0.5, cell + 0.5);
         const r = meCells[o], g = meCells[o + 1], b = meCells[o + 2];
-        ctx.fillStyle = `rgba(${inkFor(r, g, b, 0.15)},${k})`;
-        ctx.fillText(charFor(r, g, b, meRange), x + cell / 2, y + cell / 2 + cell * 0.04);
+        glyph(charFor(r, g, b, meRange), x + cell / 2, y + cell / 2 + cell * 0.04, k);
       }
     }
     ctx.restore();
