@@ -63,7 +63,7 @@ addEventListener('cursor:label', (e) => { roomLabel = e.detail || ''; setLabel(r
 
 /* ---------- hero: mouse parallax + scroll drift ---------- */
 const photo = $('#heroPhoto');
-initHero({ root: photo, link: $('#heroHole'), reduced }).catch((e) => console.warn('hero photo', e));
+initHero({ root: photo, link: $('#heroHole'), meLink: $('#heroMe'), reduced }).catch((e) => console.warn('hero photo', e));
 const title = $('.hero__title');
 let mx = 0, my = 0, pmx = 0, pmy = 0;
 addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
