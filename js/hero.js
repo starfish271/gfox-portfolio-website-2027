@@ -55,9 +55,8 @@ export async function initHero({ root, link, meLink, reduced = false }) {
   const baked = document.createElement('canvas'), bx = baked.getContext('2d');
   const tmp = document.createElement('canvas'), tx = tmp.getContext('2d', { willReadFrequently: true });
   let bg = [255, 255, 255], ink = [14, 14, 14], night = false;
-  // glow layers around my outline: a tight rim and a soft aura
-  const aura = document.createElement('canvas'), ax = aura.getContext('2d');
-  const rim = document.createElement('canvas'), rx3 = rim.getContext('2d');
+  // glow layers around my outline (smoothly blurred copies of my silhouette) and the hole's exact shape
+  let aura = null, rim = null, holeFill = null;
   // me with my bottom edge faded out (used while I'm in the air)
   const lift = document.createElement('canvas'), lx = lift.getContext('2d');
   // the hole's light is drawn small, faded at its edges, then scaled up (soft edges, no hard wedges)
@@ -144,20 +143,63 @@ export async function initHero({ root, link, meLink, reduced = false }) {
     }
     return D;
   }
-  // my silhouette in the glow colour at low resolution; scaling it back up makes it soft (works in every browser)
-  function silhouette(c, x, scale) {
-    c.width = Math.max(8, Math.round(W * scale)); c.height = Math.max(8, Math.round(H * scale));
-    x.clearRect(0, 0, c.width, c.height);
-    x.drawImage(me, 0, 0, c.width, c.height);
+  const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(2, Math.round(w)); c.height = Math.max(2, Math.round(h)); return c; };
+  // smooth blur that works in every browser: halve the image `steps` times, then double it back up `up` times
+  function soften(src, steps, up) {
+    let cur = src;
+    for (let i = 0; i < steps; i++) {
+      const n = cv(cur.width / 2, cur.height / 2), x = n.getContext('2d');
+      x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, n.width, n.height); cur = n;
+    }
+    for (let i = 0; i < up; i++) {
+      const n = cv(cur.width * 2, cur.height * 2), x = n.getContext('2d');
+      x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, n.width, n.height); cur = n;
+    }
+    return cur;
+  }
+  // a shape in the glow colour, on a padded canvas so the blur can spread past the edges
+  const PAD = 0.12;
+  function tinted(img, w, h, colour) {
+    const c = cv(w * (1 + PAD * 2), h * (1 + PAD * 2)), x = c.getContext('2d');
+    x.drawImage(img, w * PAD, h * PAD, w, h);
     x.globalCompositeOperation = 'source-in';
-    x.fillStyle = `rgb(${LIGHT})`; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = colour; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+  // no glow along the photo's bottom edge, where I'm cut off by the frame
+  function fadeBottom(c) {
+    const x = c.getContext('2d'), k = c.height / (1 + PAD * 2), bottom = c.height - PAD * k;
+    x.globalCompositeOperation = 'destination-out';
+    const g = x.createLinearGradient(0, bottom - k * 0.07, 0, bottom);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    x.fillStyle = g; x.fillRect(0, bottom - k * 0.07, c.width, k * 0.07);
+    x.fillStyle = '#000'; x.fillRect(0, bottom, c.width, c.height - bottom);
     x.globalCompositeOperation = 'source-over';
+    return c;
   }
   function buildGlow() {
     glowC.width = Math.ceil(W / LS); glowC.height = Math.ceil(H / LS);
     lift.width = W; lift.height = H;
-    silhouette(rim, rx3, 1 / 6);
-    silhouette(aura, ax, 1 / 16);
+    const base = tinted(me, W / 2, H / 2, `rgb(${LIGHT})`);
+    rim = fadeBottom(soften(base, 3, 2));    // tight, soft edge
+    aura = fadeBottom(soften(base, 5, 3));   // wide, very soft spread
+    // the hole: transparent pixels of the photo inside the hole's area, filled with white, edges feathered
+    const hw = W / 2, hh = H / 2, m = cv(hw, hh), mx = m.getContext('2d');
+    mx.fillStyle = '#fff';
+    mx.beginPath(); mx.ellipse(HOLE.x * hw, HOLE.y * hh, HOLE.rx * hw * 1.35, HOLE.ry * hh * 1.5, 0, 0, Math.PI * 2); mx.fill();
+    mx.globalCompositeOperation = 'destination-out';
+    mx.drawImage(plate, 0, 0, hw, hh);
+    mx.globalCompositeOperation = 'source-over';
+    const hp = tinted(m, hw, hh, 'rgb(255,255,252)');
+    const hs = soften(hp, 1, 1);
+    holeFill = cv(hp.width, hp.height);
+    const hx = holeFill.getContext('2d');
+    hx.drawImage(hp, 0, 0); hx.drawImage(hs, 0, 0, hp.width, hp.height); hx.drawImage(soften(hp, 3, 3), 0, 0, hp.width, hp.height);
+  }
+  // draws a padded layer so it lines up with the photo
+  function drawPadded(img, grow = 0) {
+    const w = W * (1 + PAD * 2) * (1 + grow), h = H * (1 + PAD * 2) * (1 + grow);
+    ctx.drawImage(img, W / 2 - w / 2, H / 2 - h / 2, w, h);
   }
 
   // the light: soft rays + a bright halo, used by the hole and by me
@@ -336,13 +378,10 @@ export async function initHero({ root, link, meLink, reduced = false }) {
     // light from the hole (behind me)
     if (glow > 0.003) {
       const hx = HOLE.x * W, hy = HOLE.y * H, rx = HOLE.rx * W, ry = HOLE.ry * H, t = now / 1000;
-      // the opening fills with light
+      // the opening fills evenly with white (its exact shape, soft edge)
       ctx.save();
-      ctx.beginPath(); ctx.ellipse(hx, hy, rx * 1.02, ry * 1.08, 0, 0, Math.PI * 2);
-      const core = ctx.createRadialGradient(hx, hy, 0, hx, hy, rx);
-      core.addColorStop(0, `rgba(255,255,252,${glow * 0.92})`);
-      core.addColorStop(1, `rgba(${LIGHT.join(',')},${glow * 0.92})`);
-      ctx.fillStyle = core; ctx.fill();
+      ctx.globalAlpha = Math.min(1, glow * 1.05);
+      drawPadded(holeFill);
       ctx.restore();
       // rays + halo, small and soft, fading out well before the photo's edge
       const gw = glowC.width, gh = glowC.height;
@@ -378,12 +417,13 @@ export async function initHero({ root, link, meLink, reduced = false }) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.imageSmoothingQuality = 'high';
-      ctx.globalAlpha = Math.min(1, meGlow * 0.4 * pulse);   // soft spread
-      ctx.drawImage(aura, -W * 0.035, -H * 0.016, W * 1.07, H * 1.032);
-      ctx.globalAlpha = Math.min(1, meGlow * 0.8 * pulse);
-      ctx.drawImage(aura, -W * 0.012, -H * 0.006, W * 1.024, H * 1.012);
-      ctx.globalAlpha = Math.min(1, meGlow * 0.95 * pulse);
-      ctx.drawImage(rim, -W * 0.006, -H * 0.003, W * 1.012, H * 1.006);
+      ctx.globalAlpha = Math.min(1, meGlow * 0.75 * pulse);   // wide soft spread
+      drawPadded(aura, 0.015);
+      ctx.globalAlpha = Math.min(1, meGlow * 0.85 * pulse);
+      drawPadded(aura, 0.015);
+      ctx.globalAlpha = Math.min(1, meGlow * pulse);           // bright soft edge
+      drawPadded(rim, 0.006);
+      drawPadded(rim, 0.006);
       ctx.restore();
     }
     if (p.y < -0.001) {
