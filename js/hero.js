@@ -163,6 +163,9 @@ export async function initHero({ root, link, meLink, reduced = false }) {
   // the light: soft rays + a bright halo, used by the hole and by me
   function light(c, x, y, r, k, t, rays, seed) {
     const L = LIGHT.join(',');
+    // rays take the brightest value where they overlap (not the sum), so there are no bright seams
+    const op = c.globalCompositeOperation;
+    c.globalCompositeOperation = 'lighten';
     for (let i = 0; i < rays; i++) {
       const a0 = (i / rays) * Math.PI * 2 + t * 0.12 + Math.sin(t * 0.7 + i + seed) * 0.05 + seed;
       const len = r * (2.6 + 5.2 * k) * (0.7 + 0.3 * Math.sin(t * 1.3 + i * 1.7 + seed));
@@ -176,6 +179,7 @@ export async function initHero({ root, link, meLink, reduced = false }) {
       c.lineTo(x + Math.cos(a0 + wdt) * len, y + Math.sin(a0 + wdt) * len * 0.8);
       c.closePath(); c.fill();
     }
+    c.globalCompositeOperation = op;
     const R = r * (2 + 4.5 * k);
     const halo = c.createRadialGradient(x, y, r * 0.3, x, y, R);
     halo.addColorStop(0, `rgba(255,255,250,${Math.min(1, 1.1 * k)})`);
@@ -336,8 +340,8 @@ export async function initHero({ root, link, meLink, reduced = false }) {
       ctx.save();
       ctx.beginPath(); ctx.ellipse(hx, hy, rx * 1.02, ry * 1.08, 0, 0, Math.PI * 2);
       const core = ctx.createRadialGradient(hx, hy, 0, hx, hy, rx);
-      core.addColorStop(0, `rgba(255,255,252,${glow})`);
-      core.addColorStop(1, `rgba(${LIGHT.join(',')},${glow})`);
+      core.addColorStop(0, `rgba(255,255,252,${glow * 0.92})`);
+      core.addColorStop(1, `rgba(${LIGHT.join(',')},${glow * 0.92})`);
       ctx.fillStyle = core; ctx.fill();
       ctx.restore();
       // rays + halo, small and soft, fading out well before the photo's edge
@@ -347,7 +351,7 @@ export async function initHero({ root, link, meLink, reduced = false }) {
       gx.clearRect(0, 0, gw, gh);
       gx.setTransform(1 / LS, 0, 0, 1 / LS, 0, 0);
       gx.globalCompositeOperation = 'lighter';
-      light(gx, hx, hy, rx, glow, t, 16, 0);
+      light(gx, hx, hy, rx, glow * 0.82, t, 16, 0);
       gx.setTransform(1, 0, 0, 1, 0, 0);
       gx.globalCompositeOperation = 'destination-in';
       const fade = gx.createRadialGradient(hx / LS, hy / LS, W * 0.08 / LS, hx / LS, hy / LS, W * 0.5 / LS);
@@ -374,9 +378,11 @@ export async function initHero({ root, link, meLink, reduced = false }) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.imageSmoothingQuality = 'high';
-      ctx.globalAlpha = meGlow * 0.55 * pulse;
+      ctx.globalAlpha = Math.min(1, meGlow * 0.4 * pulse);   // soft spread
+      ctx.drawImage(aura, -W * 0.035, -H * 0.016, W * 1.07, H * 1.032);
+      ctx.globalAlpha = Math.min(1, meGlow * 0.8 * pulse);
       ctx.drawImage(aura, -W * 0.012, -H * 0.006, W * 1.024, H * 1.012);
-      ctx.globalAlpha = meGlow * 0.7 * pulse;
+      ctx.globalAlpha = Math.min(1, meGlow * 0.95 * pulse);
       ctx.drawImage(rim, -W * 0.006, -H * 0.003, W * 1.012, H * 1.006);
       ctx.restore();
     }
