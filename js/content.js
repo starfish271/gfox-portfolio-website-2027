@@ -290,4 +290,5 @@ export const OBJECTS = {
   kitchen:    { pos: [2.7, 0, -4.6] },
   island:     { pos: [3.25, 0, -1.25] },
   floorRug:   { pos: [2.45, 0, 2.35], rot: [0, 0, 0] },
+  zebraRug:   { pos: [-1.85, 0, 2.3], rot: [0, 90, 0] },   // living room, under the coffee table
 };

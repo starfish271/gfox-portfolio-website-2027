@@ -487,6 +487,7 @@ export async function initRoom({ openProject, track, zineInfo }) {
       return { left: Math.round(x0), top: Math.round(y0), right: Math.round(x1), bottom: Math.round(y1) };
     },
     snapshot() { renderer.render(scene, camera); return canvas.toDataURL('image/png'); },
+    setFloor: (l, rough) => W.setFloorLayers(l, rough), floorSize: W.floorSize,
     raw() { ray.setFromCamera(ndc, camera); return ray.intersectObject(room, true).slice(0, 4).map((h) => [h.object.geometry.type, +h.distance.toFixed(2), h.object.parent && h.object.parent.name, !!h.object.material.transparent]); } };
 
   return {

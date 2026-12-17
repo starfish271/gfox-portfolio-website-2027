@@ -81,9 +81,10 @@ export function buildWorld({ THREE, room, T, hot }) {
   const INK = '#151515';
 
   /* ---------- shell ---------- */
-  // downstairs floor: twill-woven zebra print; hovering warms the black stripes to grey
+  // downstairs floor: small cream hexagon tiles; hovering lights the tile under the pointer (and softly the ring
+  // around it) in its own pink
   const FW = 1536, FHW = 256;
-  const floorL = T.zebraLayers(FW, FW, 4, FW / 10.6);
+  let floorL = T.hexFloor(FW, FW / 10.6);
   const floorC = T.makeCanvas(FW, FW), floorX = floorC.getContext('2d'); floorX.drawImage(floorL.base, 0, 0);
   const fHeatC = T.makeCanvas(FHW, FHW), fHeatX = fHeatC.getContext('2d');
   const fTmpC = T.makeCanvas(FW, FW), fTmpX = fTmpC.getContext('2d');
@@ -93,7 +94,25 @@ export function buildWorld({ THREE, room, T, hot }) {
   const floorTop = mesh(new THREE.PlaneGeometry(10.6, 10.6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 1 }), 0, 0.002, 0, room);
   floorTop.rotation.x = -Math.PI / 2; floorTop.castShadow = false; floorTop.receiveShadow = true;
   let fWarm = 0, fFrame = 0;
+  // optional per-tile heating: the floor can come with a map of which pixel belongs to which tile (fish scale,
+  // hex…), and then hovering warms whole tiles near the pointer instead of a soft blob
+  let cell = null;
   const floorHeatAt = (uv) => {
+    if (cell) {
+      // the tile under the pointer is fully lit and stays lit while the pointer rests there;
+      // the ring of tiles touching it glows softly; everything else fades out quickly
+      const px = uv.x, py = 1 - uv.y, R2 = cell.r * cell.r, m = cell.m;
+      const under = cell.ids[Math.min(m - 1, Math.floor(py * m)) * m + Math.min(m - 1, Math.floor(uv.x * m))];
+      const hold = [];
+      let best = under, bd = 1e9;
+      for (let i = 0; i < cell.n; i++) {
+        const dx = cell.cx[i] - px, dy = cell.cy[i] - py, d2 = dx * dx + dy * dy;
+        if (d2 < bd) { bd = d2; if (under < 0) best = i; }
+        if (d2 < R2) hold.push(i);
+      }
+      cell.hold = hold.map((i) => [i, i === best ? 1 : 0.3]);
+      fWarm = 9; return;
+    }
     fHeatX.globalCompositeOperation = 'source-over';
     const x = uv.x * FHW, y = (1 - uv.y) * FHW, rr = FHW * 0.033;
     const g = fHeatX.createRadialGradient(x, y, 0, x, y, rr);
@@ -103,6 +122,25 @@ export function buildWorld({ THREE, room, T, hot }) {
   };
   function updateFloorHeat(dt) {
     if (fWarm <= 0) return;
+    if (cell) {
+      fWarm -= dt;
+      const k = Math.min(1, dt * 12);
+      if (cell.hold) { fWarm = 9; cell.hold.forEach(([i, v]) => { cell.target[i] = Math.max(cell.target[i], v); }); }
+      for (let i = 0; i < cell.n; i++) {
+        cell.target[i] = Math.max(0, cell.target[i] - dt * 2.4);           // the trail is gone in under half a second
+        cell.heat[i] += (cell.target[i] - cell.heat[i]) * k;                // each tile fades in/out as one piece
+      }
+      if (++fFrame % 3) return;
+      const d = cell.img.data, ids = cell.ids, H = cell.heat;
+      for (let p = 0, q = 3; p < ids.length; p++, q += 4) { const id = ids[p]; d[q] = id >= 0 ? H[id] * 255 : 0; }
+      cell.mx.putImageData(cell.img, 0, 0);
+      floorX.drawImage(floorL.base, 0, 0);
+      fTmpX.globalCompositeOperation = 'source-over'; fTmpX.clearRect(0, 0, FW, FW); fTmpX.drawImage(floorL.reveal, 0, 0);
+      fTmpX.globalCompositeOperation = 'destination-in'; fTmpX.imageSmoothingEnabled = false; fTmpX.drawImage(cell.mc, 0, 0, FW, FW); fTmpX.imageSmoothingEnabled = true;
+      floorX.drawImage(fTmpC, 0, 0);
+      floorTex.needsUpdate = true;
+      return;
+    }
     fWarm -= dt;
     if (++fFrame % 5 === 0) { fHeatX.globalCompositeOperation = 'destination-out'; fHeatX.fillStyle = 'rgba(0,0,0,.06)'; fHeatX.fillRect(0, 0, FHW, FHW); }
     if (fWarm <= 0) fHeatX.clearRect(0, 0, FHW, FHW);
@@ -112,6 +150,20 @@ export function buildWorld({ THREE, room, T, hot }) {
     floorX.drawImage(fTmpC, 0, 0);
     floorTex.needsUpdate = true;
   }
+  // swap the floor's pattern ({ base, reveal } canvases at FW × FW; reveal = its hover colours), e.g. from dev/floor-lab.html
+  W.floorSize = FW;
+  W.setFloorLayers = (l, rough) => {
+    floorL = l; floorX.drawImage(l.base, 0, 0); floorTex.needsUpdate = true; fHeatX.clearRect(0, 0, FHW, FHW);
+    // l.cells = { ids: Int32Array(m*m) tile index per pixel (-1 = grout), m, cx, cy: tile centres (0..1), r: hover reach (0..1) }
+    cell = null;
+    if (l.cells) {
+      const c = l.cells, n = c.cx.length, mc = T.makeCanvas(c.m, c.m), mx = mc.getContext('2d'), img = mx.createImageData(c.m, c.m);
+      for (let q = 0; q < img.data.length; q += 4) { img.data[q] = img.data[q + 1] = img.data[q + 2] = 255; }
+      cell = { ...c, n, mc, mx, img, heat: new Float32Array(n), target: new Float32Array(n), hold: null };
+    }
+    if (rough != null) floorTop.material.roughness = rough;
+  };
+  W.setFloorLayers(floorL);
   const wallTex = T.wallTex();
   const wallM = texMat(wallTex, { color: '#ffffff' });
   const edge = std(INK);
@@ -178,6 +230,11 @@ export function buildWorld({ THREE, room, T, hot }) {
   const woodDark = texMat(T.woodTex('#8a5a35', '#6e4527'), { color: '#ffffff' });
   // table woods: light pine boards + the dark brown legs/rails (also the bed frame)
   const pine = texMat(T.woodTex('#d8c690', '#c4ae74'), { color: '#ffffff' });
+  // leather (couch, stool seats): soft sheen with a fine pebbled grain
+  const grain = (() => { const c = T.makeCanvas(256, 256), x = c.getContext('2d'), r = T.rng(91); x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256);
+    for (let k = 0; k < 2600; k++) { const v = 90 + r() * 90 | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.beginPath(); x.arc(r() * 256, r() * 256, 1 + r() * 2.2, 0, 7); x.fill(); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t; })();
+  const leather = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.48, metalness: 0, bumpMap: grain, bumpScale: 0.6 });
   const stain = texMat(T.woodTex('#7a4326', '#663519'), { color: '#ffffff' });
 
   // bed
@@ -577,14 +634,37 @@ export function buildWorld({ THREE, room, T, hot }) {
   /* =====================================================
      LIVING ROOM (downstairs)
      ===================================================== */
+  // thermochromic couch: light pink leather that turns grey where the pointer passes, then fades back.
+  // a short trail of warm spots (world positions) is fed to the material's shader
+  const COUCH_N = 12, couchHot = { p: Array.from({ length: COUCH_N }, () => new THREE.Vector3(0, -99, 0)), a: new Array(COUCH_N).fill(0), i: 0, last: new THREE.Vector3(0, -99, 0) };
+  const couchU = { hotP: { value: couchHot.p }, hotA: { value: couchHot.a }, hotCol: { value: new THREE.Color('#8c8f96') } };
+  const thermo = (m) => {
+    m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, couchU);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;')
+        .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWP; uniform vec3 hotP[${COUCH_N}]; uniform float hotA[${COUCH_N}]; uniform vec3 hotCol;`)
+        .replace('#include <map_fragment>', `#include <map_fragment>
+{ float ht = 0.0; for (int i = 0; i < ${COUCH_N}; i++) ht += hotA[i] * smoothstep(0.42, 0.16, distance(vWP, hotP[i]));
+  diffuseColor.rgb = mix(diffuseColor.rgb, hotCol, clamp(ht, 0.0, 1.0)); }`);
+    };
+    m.customProgramCacheKey = () => 'couch-thermo';
+    return m;
+  };
+  const couchWarm = (pt) => {
+    if (pt.distanceTo(couchHot.last) < 0.06) { couchHot.a[(couchHot.i + COUCH_N - 1) % COUCH_N] = 1; return; }
+    couchHot.last.copy(pt); couchHot.p[couchHot.i].copy(pt); couchHot.a[couchHot.i] = 1; couchHot.i = (couchHot.i + 1) % COUCH_N;
+  };
+  const couchCool = (dt) => { for (let i = 0; i < COUCH_N; i++) couchHot.a[i] = Math.max(0, couchHot.a[i] - dt * 0.4); };
   slot('couch', (p) => {
-    const fabric = std('#e8578a'), cushion = std('#ee6d98');   // same darker pink as the carpet
+    const fabric = thermo(leather('#f6c1d3')), cushion = thermo(leather('#f9cbda'));   // light pink leather, warms to grey
     box(p, 1.8, 0.34, 0.85, fabric, 0, 0.25, 0);
     [-0.43, 0.43].forEach((x) => box(p, 0.85, 0.16, 0.7, cushion, x, 0.5, 0.06));
     box(p, 1.8, 0.56, 0.22, fabric, 0, 0.62, -0.32);
     [-0.92, 0.92].forEach((x) => box(p, 0.18, 0.56, 0.85, fabric, x, 0.36, 0));
     [[-0.8, -0.35], [0.8, -0.35], [-0.8, 0.35], [0.8, 0.35]].forEach(([x, z]) => cyl(p, 0.03, 0.02, 0.08, woodDark, x, 0.04, z, 8));
-    ball(p, 0.17, '#fbc4d5', -0.62, 0.68, -0.12, [1, 1, 0.45]).rotation.z = 0.3; // throw pillow (light, so it shows on the couch)
+    ball(p, 0.17, '#e8578a', -0.62, 0.68, -0.12, [1, 1, 0.45]).rotation.z = 0.3; // throw pillow (hot pink, so it shows on the light couch)
   });
   slot('mochi', (p, g) => {
     const white = std('#fffaf3', { roughness: 0.95 });
@@ -704,11 +784,14 @@ export function buildWorld({ THREE, room, T, hot }) {
   /* =====================================================
      KITCHEN (under the loft) + FRIDGE MAGNETS
      ===================================================== */
+  // kitchen countertops: polished black marble with white streaks
+  const marbleT = new THREE.CanvasTexture(T.marbleTex(1024, 320, 3, true)); marbleT.colorSpace = THREE.SRGBColorSpace; marbleT.anisotropy = 8;
+  const marble = new THREE.MeshStandardMaterial({ map: marbleT, roughness: 0.18, metalness: 0, envMapIntensity: 0.6 });
   slot('kitchen', (p) => {
     const white = std('#f7f3ec');
     box(p, 2.2, 0.88, 0.6, white, 0, 0.44, 0);
     for (let i = -1; i <= 1; i++) deco(box(p, 0.008, 0.8, 0.01, INK, i * 0.55, 0.44, 0.305));
-    box(p, 2.26, 0.05, 0.66, '#e8578a', 0, 0.905, 0.01);   // countertop: carpet pink
+    box(p, 2.26, 0.05, 0.66, marble, 0, 0.905, 0.01);   // countertop: black marble
     box(p, 0.5, 0.02, 0.36, '#9aa3ab', 0.45, 0.93, 0.03);
     cyl(p, 0.015, 0.015, 0.28, '#c9c9c9', 0.45, 1.07, -0.18, 8);
     box(p, 1.5, 0.04, 0.26, wood, -0.2, 1.6, -0.17);
@@ -773,9 +856,9 @@ export function buildWorld({ THREE, room, T, hot }) {
   });
   slot('island', (p) => {
     box(p, 2.2, 0.9, 0.62, '#f7f3ec', 0, 0.45, 0);
-    box(p, 2.34, 0.05, 0.74, '#e8578a', 0, 0.925, 0);
+    box(p, 2.34, 0.05, 0.74, marble, 0, 0.925, 0);   // island top: black marble
     [-0.5, 0.5].forEach((x) => {
-      cyl(p, 0.2, 0.2, 0.06, '#e8578a', x, 0.7, 0.72, 20);
+      cyl(p, 0.2, 0.2, 0.06, leather('#1c1b1e'), x, 0.7, 0.72, 20);   // black leather seat, same as the couch
       [0, 2.1, 4.2].forEach((a) => { const l = cyl(p, 0.015, 0.015, 0.7, INK, x + Math.cos(a) * 0.13, 0.35, 0.72 + Math.sin(a) * 0.13, 6); l.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); });
     });
   });
@@ -803,6 +886,25 @@ export function buildWorld({ THREE, room, T, hot }) {
     click: () => A.rugTools(floorRug.mesh, floorRug, setFloorRugImage, { title: 'YOUR RUG', what: 'RUG',
       text: 'Put your own photo on the rug, then drag it around the room. Your photo stays on your device: nothing is saved or uploaded.' }),
   });
+
+  // living-room rug: a tan-and-white shag in a hide shape, under the coffee table
+  {
+    const zr = C.OBJECTS.zebraRug, RW = 3.2, RD = 4.1, PPM = 240;
+    const fur = T.furHide(Math.round(RW * PPM), Math.round(RD * PPM), PPM, 6, 5, { shag: true });
+    const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+    const hide = new THREE.Group(); hide.name = 'zebraRug';
+    hide.position.set(zr.pos[0], zr.pos[1], zr.pos[2]); hide.rotation.y = deg((zr.rot || [0, 0, 0])[1]);
+    const layer = (map, y, sx = RW, sz = RD, opts = {}) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), new THREE.MeshStandardMaterial({ map, roughness: 1, ...opts }));
+      m.rotation.x = -Math.PI / 2; m.position.y = y; hide.add(m); return m;
+    };
+    const sp = fur.pad / PPM;
+    const sh = layer(tex(fur.shadow), 0.004, RW + sp * 2, RD + sp * 2, { color: '#000', transparent: true, depthWrite: false });
+    sh.material.map.colorSpace = THREE.NoColorSpace; sh.userData.noPick = true;
+    layer(tex(fur.base), 0.007, RW, RD, { alphaTest: 0.5 }).receiveShadow = true;
+    fur.shells.forEach((c, i) => { const m = layer(tex(c), 0.011 + i * 0.006, RW, RD, { alphaTest: 0.5 }); m.userData.noPick = true; m.receiveShadow = true; });
+    room.add(hide);
+  }
 
   /* ---------- the "connect" lamp: unplugged until you hover, then it plugs itself in and lights up ---------- */
   {
@@ -855,6 +957,7 @@ export function buildWorld({ THREE, room, T, hot }) {
 
   /* ---------- per-frame ---------- */
   const cloths = [sheet, tapestry, floorRug];
+  const couchMeshes = new Set(); W.slots.couch.traverse((o) => { if (o.isMesh && o.material.customProgramCacheKey) couchMeshes.add(o); });
   const hitList = [];
   let tvAcc = 0;
   W.setPractical = (k) => { W.practical = k; };
@@ -877,12 +980,18 @@ export function buildWorld({ THREE, room, T, hot }) {
       if (hitList[0] && hitList[0].uv) carpetHeatAt(hitList[0].uv);
     }
     updateCarpetHeat(dt);
+    couchCool(dt);
     // the floor isn't clickable, so warm it when the pointer is over it and nothing else
+    if (cell && cell.hold && (!inside || hovered)) cell.hold = null;        // pointer left the floor
     if (inside && !hovered && (ndc.x !== lastFx || ndc.y !== lastFy)) {
       lastFx = ndc.x; lastFy = ndc.y;
       ray.setFromCamera(ndc, camera);
       const h = ray.intersectObject(room, true).find((i) => i.object.visible && !i.object.userData.noPick);
       if (h && h.object === floorTop && h.uv) floorHeatAt(h.uv);
+      else {
+        if (cell) cell.hold = null;
+        if (h && couchMeshes.has(h.object)) couchWarm(h.point);
+      }
     }
     updateFloorHeat(dt);
     // the picture frame under the pointer glows (from the room view or the zoomed-in gallery)
