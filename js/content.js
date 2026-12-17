@@ -218,11 +218,15 @@ export const STAIRS = [
 /* ---------- TV ----------
    src   → an .mp4 in assets/video/ (plays on the TV in the room AND full screen)
    embed → a YouTube / Vimeo link (plays full screen only; the room TV shows the title card) */
+/* ---------- TV CHANNELS ----------
+   src → the video shown in the TV guide (with sound), tv → a small silent copy that plays on the
+   3D screen (it moves to the next channel when a clip ends). Originals stay out of git; the web
+   copies in assets/video/web + assets/video/tv were made with ffmpeg (720p / 512×288). */
 export const TV_CHANNELS = [
-  { title: 'Connection', sub: 'hand-drawn animated short', color: '#fb8fb0', src: '', embed: '' },
-  { title: 'Digital Art Game', sub: 'game video', color: '#7aa7ff', src: '', embed: '' },
-  { title: 'Summer Road Trip', sub: 'footage edit', color: '#f2c94c', src: '', embed: '' },
-  { title: 'Earth Simulator', sub: 'compositing project', color: '#5fd3b4', src: '', embed: '' },
+  { title: 'Earth Simulator', sub: 'compositing project', color: '#5fd3b4', src: 'assets/video/web/project3-cut.mp4', tv: 'assets/video/tv/project3-cut.mp4', embed: '' },
+  { title: 'Summer Road Trip', sub: 'footage edit', color: '#f2c94c', src: 'assets/video/web/u-dont-survive-edit.mp4', tv: 'assets/video/tv/u-dont-survive-edit.mp4', embed: '' },
+  { title: 'Connection', sub: 'hand-drawn animated short', color: '#fb8fb0', src: 'assets/video/web/moving-image.mp4', tv: 'assets/video/tv/moving-image.mp4', embed: '' },
+  { title: 'Into the Void', sub: 'video project', color: '#9f8cff', src: 'assets/video/web/finalproject.mp4', tv: 'assets/video/tv/finalproject.mp4', embed: '' },
 ];
 
 /* ---------- GALLERY WALL (side of the stairs + the wall under the stair top) ----------
@@ -256,7 +260,7 @@ export const RACK = [
 /* ---------- WORDS ON THE WALLS (drawn in the site's fonts) ---------- */
 export const WALL_TEXT = {
   welcome: ['WELCOME TO', 'MY WORLD'],
-  welcomeSub: '[ you can look — and you can touch! ]',
+  welcomeSub: 'Explore my projects with your mouse',
   projects: 'PROJECTS',
   more: 'MORE PROJECTS',
   rug: ['WANT TO', 'CONNECT?'],
@@ -281,8 +285,7 @@ export const OBJECTS = {
   sideTableR: { pos: [-0.62, 0, 0.1], rot: [0, -8, 0], model: null },
   zineTable:  { pos: [-1.85, 0, 1.2], rot: [0, 0, 0], model: null },
   zine:       { pos: [-1.7, 0.44, 1.18], rot: [0, 75, 0], model: null },
-  tv:         { pos: [-4.9, 1.9, 1.55], rot: [0, 90, 0], model: null },
-  plant:      { pos: [-4.4, 0, 3.4], model: null },
+  tv:         { pos: [-4.98, 0, 2.45], rot: [0, 90, 0], model: null },
   fridge:     { pos: [4.35, 0, -4.55], rot: [0, 0, 0], model: null },
   kitchen:    { pos: [2.7, 0, -4.6] },
   island:     { pos: [3.25, 0, -1.25] },

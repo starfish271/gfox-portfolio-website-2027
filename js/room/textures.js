@@ -53,14 +53,18 @@ function measureTracked(x, text, track) { let w = 0; for (const ch of text) w +=
 export function welcomeTex(lines, sub) {
   return canvasTex(2048, 1024, (x, w, h) => {
     x.fillStyle = WALL_INK; x.textBaseline = 'alphabetic';
-    x.font = `700 250px ${FONT.sans}`;
-    tracked(x, lines[0], 40, 270, -16);
-    // line 2: solid, with two stars
-    x.font = `700 330px ${FONT.sans}`;
-    star(x, 120, 470, 62, WALL_INK, true); star(x, 270, 500, 46, ACCENT, true);
-    x.fillStyle = WALL_INK; tracked(x, lines[1], 360, 620, -20);
+    // both lines the same size: as big as fits (the second line starts after the two stars)
+    const STAR = 320, track = (s) => -s * 0.06;
+    x.font = `700 100px ${FONT.sans}`;
+    const w1 = measureTracked(x, lines[0], track(100)) / 100, w2 = measureTracked(x, lines[1], track(100)) / 100;
+    const s = Math.min(330, (w - 80) / w1, (w - 80 - STAR) / w2);
+    x.font = `700 ${s}px ${FONT.sans}`;
+    const y1 = 40 + s * 0.78, y2 = y1 + s * 0.98;
+    tracked(x, lines[0], 40, y1, track(s));
+    star(x, 120, y2 - s * 0.45, 62, WALL_INK, true); star(x, 270, y2 - s * 0.36, 46, ACCENT, true);
+    x.fillStyle = WALL_INK; tracked(x, lines[1], 40 + STAR, y2, track(s));
     x.font = `italic 400 120px ${FONT.serif}`;
-    x.fillText(sub, 46, 800);
+    x.fillText(sub, 46, y2 + 190);
   });
 }
 export function wordTex(text, { outline = false, size = 300, color = WALL_INK, w = 2048, h = 512, font = FONT.sans, weight = 700, track = -18 } = {}) {

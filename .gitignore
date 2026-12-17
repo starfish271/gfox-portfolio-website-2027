@@ -5,3 +5,7 @@ hero-photo-animation/
 
 # local-only tuning page (sliders), never pushed
 dev/
+
+# original full-size videos (too big for GitHub); the site uses the copies in assets/video/web + tv
+assets/video/*.mp4
+assets/video/*.mov

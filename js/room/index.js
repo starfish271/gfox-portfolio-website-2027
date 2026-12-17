@@ -223,6 +223,17 @@ export async function initRoom({ openProject, track, zineInfo }) {
     focus(c.clone().add(HOME_DIR.clone().multiplyScalar(dist)), c, 'focus', () =>
       openProject(id, { list, onClosed: goHome }));
   }
+  // where a flat plane (like the TV screen) lands on the page, in CSS pixels
+  const _v = new THREE.Vector3();
+  function screenRect(m, w, h) {
+    const cr = canvas.getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      _v.set(sx * w / 2, sy * h / 2, 0).applyMatrix4(m.matrixWorld).project(camera);
+      const px = cr.left + (_v.x + 1) / 2 * cr.width, py = cr.top + (1 - _v.y) / 2 * cr.height;
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+    }
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
   function frontOf(obj, normal, dist, lift = 0.15) {
     const c = center(obj);
     return [c.clone().add(normal.clone().multiplyScalar(dist)).add(new THREE.Vector3(0, lift, 0)), c];
@@ -235,9 +246,18 @@ export async function initRoom({ openProject, track, zineInfo }) {
       const [p, c] = frontOf(obj, new THREE.Vector3(0.12, 0, 1).normalize(), 4.2);
       focus(p, c, 'focus', () => P.openTapestry({ openProject, onClose: goHome }));
     },
-    tv(obj) {
-      const [p, c] = frontOf(obj, new THREE.Vector3(1, 0, 0.1).normalize(), 2.6, 0);
-      focus(p, c, 'focus', () => P.openTv({ onClose: goHome, onChannel: (i) => W.tvChannel(i) }));
+    // fly straight at the TV until its screen fills the view, then the player sits right on the screen
+    tv() {
+      const s = W.tvScreen; if (!s) return;
+      const m = s.mesh; m.updateWorldMatrix(true, false);
+      const c = m.getWorldPosition(new THREE.Vector3());
+      const n = new THREE.Vector3(0, 0, 1).transformDirection(m.matrixWorld);
+      const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const d = Math.max((s.h / 2) / tan, (s.w / 2) / (tan * camera.aspect)) * 1.04;
+      focus(c.clone().addScaledVector(n, d), c, 'focus', () => {
+        const start = W.tvNow(); W.tvHold(true);
+        P.openTv({ start, rect: () => screenRect(m, s.w, s.h), onClose: (st) => { W.tvHold(false, st.ch, st.time); goHome(); } });
+      });
     },
     fridge() {
       const [p, c] = frontOf(W.freezer, new THREE.Vector3(0.05, 0, 1).normalize(), 2.2, 0.05);

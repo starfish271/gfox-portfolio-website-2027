@@ -157,9 +157,6 @@ export function buildWorld({ THREE, room, T, hot }) {
     room.add(m); return m;
   };
   decal(T.welcomeTex(C.WALL_TEXT.welcome, C.WALL_TEXT.welcomeSub), 5.4, 2.7, -4.985, 4.95, 1.45, Math.PI / 2);
-  // "MORE PROJECTS" sits to the left of the TV, with an arrow pointing at it
-  decal(T.signTex(C.WALL_TEXT.more.split(' ')), 1.6, 1.2, -4.985, 2.05, 4.05, Math.PI / 2);
-  decal(T.wordTex(C.WALL_TEXT.projects, { size: 340 }), 3.8, 0.95, 2.9, 5.35, -4.985, 0);
 
   /* ---------- window (sky follows the time of day) ---------- */
   const skyC = T.makeCanvas(512, 420), skyX = skyC.getContext('2d');
@@ -610,24 +607,36 @@ export function buildWorld({ THREE, room, T, hot }) {
   const tvC = T.makeCanvas(512, 288), tvX = tvC.getContext('2d');
   const tvTex = new THREE.CanvasTexture(tvC); tvTex.colorSpace = THREE.SRGBColorSpace;
   const screenMat = new THREE.MeshBasicMaterial({ map: tvTex, toneMapped: false });
-  const vids = C.TV_CHANNELS.map((c) => {
-    if (!c.src) return null;
+  // each channel's small silent copy plays on the screen; when a clip ends the TV flips to the next channel
+  const vids = C.TV_CHANNELS.map((c, i) => {
+    const src = c.tv || c.src; if (!src) return null;
     const v = document.createElement('video');
-    Object.assign(v, { src: c.src, muted: true, loop: true, playsInline: true, crossOrigin: 'anonymous', preload: 'auto' });
+    Object.assign(v, { src, muted: true, loop: false, playsInline: true, crossOrigin: 'anonymous', preload: i === 0 ? 'auto' : 'none' });
+    v.addEventListener('ended', () => { if (tvCh === i) { tvClock = 0; tvCh = (tvCh + 1) % C.TV_CHANNELS.length; } v.currentTime = 0; });
     const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace;
     return { v, t };
   });
   let tvCh = 0, tvClock = 0, tvLight;
+  // TV on a little stand, sitting on a low wooden console against the wall
   slot('tv', (p, g) => {
-    box(p, 2.3, 1.36, 0.07, INK, 0, 0, 0.035);
-    const scr = mesh(new THREE.PlaneGeometry(2.16, 1.215), screenMat, 0, 0, 0.072, p);
+    const D = 0.55, LEG = 0.08, CH = 0.5, top = LEG + CH;
+    box(p, 4.3, CH, D, wood, 0, LEG + CH / 2, D / 2);                              // console body
+    [-1.43, 1.43].forEach((x) => box(p, 0.02, CH - 0.08, 0.01, '#6e4a2c', x, LEG + CH / 2, D + 0.002));   // door seams
+    [-0.72, 0.72, -1.8, 1.8].forEach((x) => box(p, 0.16, 0.025, 0.01, '#3a2a1e', x, LEG + CH * 0.62, D + 0.004)); // handles
+    [[-2.05, 0.08], [2.05, 0.08], [-2.05, D - 0.08], [2.05, D - 0.08]].forEach(([x, z]) => box(p, 0.06, LEG, 0.06, '#3a2a1e', x, LEG / 2, z));
+    const metal = std('#4a4950');                                                   // same dark grey as the frame
+    box(p, 0.75, 0.03, 0.3, metal, 0, top + 0.015, D / 2);                         // stand foot
+    box(p, 0.14, 0.26, 0.06, metal, 0, top + 0.15, D / 2 - 0.04);                 // stand neck
+    const tvg = new THREE.Group(); tvg.position.set(0, top + 0.24 + 0.8575, D / 2); p.add(tvg);
+    box(tvg, 2.9, 1.715, 0.07, std('#4a4950'), 0, 0, 0);                           // bezel: dark grey
+    const scr = mesh(new THREE.PlaneGeometry(2.772, 1.561), screenMat, 0, 0, 0.037, tvg);
     scr.castShadow = false; scr.userData.noGlow = true;
-    box(p, 0.3, 0.3, 0.04, '#333', 0, 0, -0.01);
-    tvLight = new THREE.PointLight('#9fc6ff', 0, 5, 1.6); tvLight.position.set(0, 0, 0.9); p.add(tvLight);
+    W.tvScreen = { mesh: scr, w: 2.772, h: 1.561 };                                  // the room zooms onto this
+    tvLight = new THREE.PointLight('#9fc6ff', 0, 5, 1.6); tvLight.position.set(0, 0, 0.9); tvg.add(tvLight);
     hot(g, {
       key: 'tv', tip: 'Video work · click for the TV guide', cursor: 'watch',
-      click: () => A.tv(g),
-      anim(h) { screenMat.color.setScalar(1 + 0.25 * h); p.position.z = 0.04 * h; },
+      click: () => A.tv(tvg),
+      anim(h) { screenMat.color.setScalar(1 + 0.25 * h); tvg.position.z = D / 2 + 0.04 * h; },
     });
   });
   function drawTv(t) {
@@ -643,13 +652,16 @@ export function buildWorld({ THREE, room, T, hot }) {
     x.fillStyle = 'rgba(0,0,0,.12)'; for (let y = (t * 40) % 4; y < h; y += 4) x.fillRect(0, y, w, 1);
     tvTex.needsUpdate = true;
   }
-  W.tvChannel = (i) => { tvCh = i; tvClock = 0; };
-  slot('plant', (p) => {
-    cyl(p, 0.22, 0.17, 0.42, '#c9643c', 0, 0.21, 0, 20);
-    cyl(p, 0.2, 0.2, 0.02, '#4a3426', 0, 0.41, 0, 20);
-    const leaf = std('#3f8f5a'), leaf2 = std('#5aa86f');
-    for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; const l = ball(p, 0.2, i % 2 ? leaf : leaf2, Math.cos(a) * 0.14, 0.7 + (i % 3) * 0.12, Math.sin(a) * 0.14, [0.35, 1, 0.12]); l.rotation.set(Math.sin(a) * 0.6, -a, Math.cos(a) * 0.6); }
-  });
+  W.tvChannel = (i) => { tvCh = i; tvClock = 0; if (vids[i]) vids[i].v.currentTime = 0; };
+  // while you're watching up close the room's own loop pauses; on the way out it carries on from
+  // whatever channel + moment you were watching
+  let tvHeld = false;
+  W.tvNow = () => ({ ch: tvCh, time: vids[tvCh] ? vids[tvCh].v.currentTime : 0 });
+  W.tvHold = (on, ch, time) => {
+    tvHeld = on;
+    if (on) { vids.forEach((v) => v && v.v.pause()); return; }
+    if (ch != null) { tvCh = ch; tvClock = 0; const v = vids[ch]; if (v && time != null && isFinite(time)) { try { v.v.currentTime = time; } catch (e) {} } }
+  };
   // bookshelf tucked under the loft
   {
     const g = new THREE.Group(); g.position.set(-4.0, 0, -4.72); room.add(g);
@@ -804,15 +816,20 @@ export function buildWorld({ THREE, room, T, hot }) {
     bulbs.forEach((m, i) => (m.emissiveIntensity = 0.15 + k * (1.8 + Math.sin(t * 2 + i) * 0.5)));
     practicals.forEach((f) => f(k));
     // TV: cycle channels on loop
+    if (!tvHeld) {
     tvClock += dt;
-    if (tvClock > 7) { tvClock = 0; tvCh = (tvCh + 1) % C.TV_CHANNELS.length; }
     const vid = vids[tvCh];
+    // channels without a video show their title card for 7 s; videos play to the end (with a safety cap)
+    if (tvClock > (vid ? 120 : 7)) { tvClock = 0; tvCh = (tvCh + 1) % C.TV_CHANNELS.length; }
+    // get the next channel's clip ready
+    const nxt = vids[(tvCh + 1) % vids.length]; if (nxt && nxt.v.preload === 'none') nxt.v.preload = 'auto';
     vids.forEach((v, i) => { if (v && i !== tvCh && !v.v.paused) v.v.pause(); });
     if (vid && vid.v.readyState >= 2) { if (screenMat.map !== vid.t) screenMat.map = vid.t; if (vid.v.paused) vid.v.play().catch(() => {}); }
     else {
       if (vid && vid.v.paused) vid.v.play().catch(() => {});
       if (screenMat.map !== tvTex) screenMat.map = tvTex;
       tvAcc += dt; if (tvAcc > 1 / 24) { tvAcc = 0; drawTv(t); }
+    }
     }
     if (tvLight) tvLight.intensity = 0.3 + k * 2.5 + Math.sin(t * 13) * 0.15 * k;
   };

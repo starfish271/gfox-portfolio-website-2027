@@ -93,37 +93,117 @@ export function openTapestry({ openProject, onClose }) {
   return { close: () => { removeEventListener('keydown', key); close(); } };
 }
 
-/* ---------- TV guide + full-size TV ---------- */
-export function openTv({ onClose, onChannel }) {
-  const p = panel('rp-tv', `
-    <div class="tv" role="dialog" aria-label="TV guide">
-      <div class="tv__screen" id="tvScreen"></div>
-      <div class="tv__bar">
-        <button class="pill" id="tvGuideBtn" hidden><span data-roll>← GUIDE</span></button>
-        <span class="label">( GWYN TV )</span>
-        <button class="pill" data-close><span data-roll>BACK TO ROOM ✕</span></button>
+/* ---------- the TV, watched up close ----------
+   In the room this sits exactly on top of the 3D TV's screen (rect() gives where the screen is on
+   the page, every frame), so the video and the guide look like they're on the TV itself.
+   Without a rect (the plain list version of the site) it floats in the middle of the page. */
+const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+export function openTv({ rect = null, start = { ch: 0, time: 0 }, onClose } = {}) {
+  let ch = start.ch || 0, muted = false, hideT = 0, raf = 0, dragging = false, guideOn = false;
+  const p = panel('rp-tvx' + (rect ? '' : ' rp-tvx--float'), `
+    <div class="tvx" role="dialog" aria-label="Gwyn TV">
+      <video class="tvx__vid" playsinline preload="auto"></video>
+      <div class="tvx__guide" hidden></div>
+      <div class="tvx__ui">
+        <div class="tvx__top"><div class="tvx__tl"><button class="tvx__btn" data-k="guide">☰ GUIDE</button><span class="tvx__now"></span></div><button class="tvx__btn" data-close>BACK TO ROOM ✕</button></div>
+        <div class="tvx__bar">
+          <div class="tvx__scrub" role="slider" aria-label="Scrub through the video" tabindex="0"><i class="tvx__fill"></i><i class="tvx__knob"></i></div>
+          <div class="tvx__row">
+            <button class="tvx__btn" data-k="back" aria-label="Back 10 seconds">« 10s</button>
+            <button class="tvx__btn tvx__play" data-k="play" aria-label="Play or pause">❚❚</button>
+            <button class="tvx__btn" data-k="fwd" aria-label="Forward 10 seconds">10s »</button>
+            <span class="tvx__time">0:00 / 0:00</span>
+            <button class="tvx__btn tvx__mute" data-k="mute">SOUND ON</button>
+          </div>
+        </div>
       </div>
-    </div>`, () => { screen.innerHTML = ''; onClose && onClose(); });
-  const screen = p.el.querySelector('#tvScreen'), guideBtn = p.el.querySelector('#tvGuideBtn');
-  function guide() {
-    guideBtn.hidden = true;
-    screen.innerHTML = `<div class="tv__guide"><h3>CHANNELS</h3><div class="tv__grid">${TV_CHANNELS.map((c, i) => `
-      <button class="tv__ch" data-ch="${i}" style="--c:${esc(c.color)}" data-cursor="watch">
-        <span class="tv__num">CH ${String(i + 1).padStart(2, '0')}</span>
-        <b>${esc(c.title)}</b><i>${esc(c.sub)}</i>
-      </button>`).join('')}</div></div>`;
+    </div>`, () => { cleanup(); onClose && onClose({ ch, time: v.currentTime || 0 }); });
+  const box = p.el.querySelector('.tvx'), v = box.querySelector('video'), guideEl = box.querySelector('.tvx__guide');
+  const now = box.querySelector('.tvx__now'), fill = box.querySelector('.tvx__fill'), knob = box.querySelector('.tvx__knob');
+  const time = box.querySelector('.tvx__time'), playBtn = box.querySelector('.tvx__play'), muteBtn = box.querySelector('.tvx__mute');
+  const scrub = box.querySelector('.tvx__scrub');
+
+  // keep it glued to the 3D screen
+  function place() {
+    raf = requestAnimationFrame(place);
+    if (rect) { const r = rect(); if (r) Object.assign(box.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); }
+    const d = v.duration || 0, f = d ? v.currentTime / d : 0;
+    fill.style.width = f * 100 + '%'; knob.style.left = f * 100 + '%';
+    time.textContent = `${fmt(v.currentTime)} / ${fmt(d)}`;
   }
-  function play(i) {
-    const c = TV_CHANNELS[i];
-    onChannel && onChannel(i);
-    guideBtn.hidden = false;
-    if (c.src) screen.innerHTML = `<video src="${esc(c.src)}" controls autoplay playsinline></video>`;
-    else if (c.embed) screen.innerHTML = `<iframe src="${esc(embedUrl(c.embed))}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(c.title)}"></iframe>`;
-    else screen.innerHTML = `<div class="tv__static" style="--c:${esc(c.color)}"><b>${esc(c.title)}</b><span>add a video in js/content.js → TV_CHANNELS</span></div>`;
+  place();
+
+  // the control bar: shows while you move the mouse over the video (and whenever it's paused)
+  function poke() {
+    if (guideOn) return;
+    box.classList.add('ui-on'); clearTimeout(hideT);
+    hideT = setTimeout(() => { if (!v.paused && !dragging && !box.querySelector('.tvx__bar:hover')) box.classList.remove('ui-on'); }, 2200);
   }
-  screen.addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (b) play(+b.dataset.ch); });
-  guideBtn.addEventListener('click', guide);
-  guide();
+  box.addEventListener('pointermove', poke);
+  box.addEventListener('pointerdown', poke);
+  box.addEventListener('pointerleave', () => { if (!v.paused && !dragging) box.classList.remove('ui-on'); });
+  box.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });   // no page scrolling under the TV
+
+  const syncPlay = () => { playBtn.textContent = v.paused ? '▶' : '❚❚'; if (v.paused && !guideOn) box.classList.add('ui-on'); };
+  const syncMute = () => { v.muted = muted; muteBtn.textContent = muted ? 'SOUND OFF' : 'SOUND ON'; };
+  v.addEventListener('play', syncPlay); v.addEventListener('pause', syncPlay);
+  v.addEventListener('ended', () => play((ch + 1) % TV_CHANNELS.length));
+  const go = () => v.play().catch(() => { muted = true; syncMute(); v.play().catch(() => {}); });
+  const toggle = () => (v.paused ? go() : v.pause());
+  const seek = (t) => { if (v.duration) v.currentTime = Math.max(0, Math.min(v.duration - 0.05, t)); poke(); };
+
+  function play(i, at = 0) {
+    hideGuide();
+    ch = i; const c = TV_CHANNELS[i];
+    now.textContent = `CH ${String(i + 1).padStart(2, '0')} · ${c.title}`;
+    if (!c.src) { showGuide(); return; }
+    v.src = c.src; syncMute();
+    if (at > 0) v.addEventListener('loadedmetadata', () => { try { v.currentTime = Math.min(at, v.duration - 0.1); } catch (e) {} }, { once: true });
+    go(); poke();
+  }
+  function showGuide() {
+    guideOn = true; box.classList.add('guide-on'); v.pause(); box.classList.remove('ui-on');
+    guideEl.innerHTML = `
+      <div class="tvx__ghead"><h3>GWYN TV · CHANNELS</h3>
+        <div class="tvx__gbtns">${v.src ? '<button class="tvx__btn" data-k="resume">▶ BACK TO VIDEO</button>' : ''}<button class="tvx__btn" data-close>BACK TO ROOM ✕</button></div></div>
+      <div class="tvx__ggrid">${TV_CHANNELS.map((c, i) => `
+        <button class="tv__ch" data-ch="${i}" style="--c:${esc(c.color)}" data-cursor="watch">
+          <span class="tv__num">CH ${String(i + 1).padStart(2, '0')}</span>${i === ch && v.src ? '<span class="tvx__nowtag">NOW</span>' : ''}
+          <b>${esc(c.title)}</b><i>${esc(c.sub)}</i>
+        </button>`).join('')}</div>`;
+    guideEl.hidden = false;
+  }
+  function hideGuide() { guideOn = false; box.classList.remove('guide-on'); guideEl.hidden = true; }
+
+  box.addEventListener('click', (e) => {
+    const chB = e.target.closest('[data-ch]'); if (chB) return play(+chB.dataset.ch);
+    const k = e.target.closest('[data-k]'); const key = k && k.dataset.k;
+    if (key === 'guide') showGuide();
+    else if (key === 'resume') { hideGuide(); go(); poke(); }
+    else if (key === 'back') seek(v.currentTime - 10);
+    else if (key === 'fwd') seek(v.currentTime + 10);
+    else if (key === 'play') toggle();
+    else if (key === 'mute') { muted = !muted; syncMute(); }
+    else if (e.target === v) toggle();
+  });
+
+  // scrubbing: click or drag along the bar
+  const at = (e) => { const r = scrub.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (v.duration || 0); };
+  scrub.addEventListener('pointerdown', (e) => { dragging = true; scrub.classList.add('drag'); scrub.setPointerCapture(e.pointerId); seek(at(e)); });
+  scrub.addEventListener('pointermove', (e) => { if (dragging) seek(at(e)); });
+  const endDrag = () => { dragging = false; scrub.classList.remove('drag'); poke(); };
+  scrub.addEventListener('pointerup', endDrag); scrub.addEventListener('pointercancel', endDrag);
+
+  const keys = (e) => {
+    if (guideOn || (e.target.closest && e.target.closest('input, textarea'))) return;
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); poke(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seek(v.currentTime - 10); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); seek(v.currentTime + 10); }
+  };
+  addEventListener('keydown', keys);
+  function cleanup() { cancelAnimationFrame(raf); clearTimeout(hideT); removeEventListener('keydown', keys); v.pause(); }
+
+  play(ch, start.time || 0);
   return p;
 }
 
