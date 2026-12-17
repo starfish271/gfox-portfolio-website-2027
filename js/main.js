@@ -54,12 +54,22 @@ addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
 addEventListener('pointerdown', () => cursor.classList.add('down'));
 addEventListener('pointerup', () => cursor.classList.remove('down'));
 function setLabel(t) { if (t) cLabel.textContent = t; cursor.classList.toggle('has-label', !!t); }
+// the arrow turns into a pointing hand over anything you can click (and over hoverable things in the 3D room)
+const CLICKABLE = 'a[href], button:not(:disabled), [role="button"], [role="slider"], summary, label[for], select, input[type="range"], input[type="checkbox"], input[type="file"], [data-cursor], .tvx__vid';
+let overClickable = false;
+const syncHand = () => cursor.classList.toggle('is-hand', overClickable || !!roomLabel);
 addEventListener('pointerover', (e) => {
+  overClickable = !!(e.target.closest && e.target.closest(CLICKABLE)); syncHand();
   if (roomLabel) return;
   const el = e.target.closest('[data-cursor]');
   setLabel(el ? el.dataset.cursor : '');
 });
-addEventListener('cursor:label', (e) => { roomLabel = e.detail || ''; setLabel(roomLabel); });
+addEventListener('cursor:label', (e) => {
+  const d = e.detail;   // a label, or { text, side } (side 'left' puts the bubble on the left of the cursor)
+  roomLabel = (typeof d === 'string' ? d : d && d.text) || '';
+  cursor.classList.toggle('label-left', !!(d && d.side === 'left'));
+  setLabel(roomLabel); syncHand();
+});
 
 /* ---------- hero: mouse parallax + scroll drift ---------- */
 const photo = $('#heroPhoto');

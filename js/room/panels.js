@@ -216,24 +216,24 @@ export function openFridge({ onType, onClose, onSent }) {
   let text = '';
   const p = panel('rp-fridge', `
     <div class="fr" role="dialog" aria-label="Leave a fridge magnet note">
-      <div class="fr__head"><span class="label">( ${esc(WALL_TEXT.fridgeHint)} )</span><span class="label fr__n" id="frN">0 / 80</span></div>
-      <div class="fr__preview" id="frPrev" aria-live="polite"></div>
+      <div class="fr__head">
+        <button class="pill rp-close" data-close><span data-roll>← BACK TO ROOM</span></button>
+        <span class="fr__tr"><span class="label">( ${esc(WALL_TEXT.fridgeHint)} )</span><span class="label fr__n" id="frN">0 / 80</span></span>
+      </div>
       <div class="fr__keys">
         ${rows.map((r) => `<div class="fr__row">${[...r].map((ch, k) => `<button class="mag" data-k="${ch}" style="--m:${magnetColor(ch, k)}">${ch}</button>`).join('')}</div>`).join('')}
         <div class="fr__row">
-          <button class="mag mag--wide" data-k="⌫" style="--m:#ddd">⌫</button>
+          <button class="mag mag--wide" data-k="⌫" style="--m:#ddd" aria-label="Delete">⌫</button>
           <button class="mag mag--space" data-k=" " style="--m:#fff">SPACE</button>
           <button class="mag mag--send" data-send style="--m:#0e0e0e">SEND ✉</button>
         </div>
       </div>
       <input class="fr__from" id="frFrom" maxlength="60" placeholder="sign it (optional): your name or @">
-      <p class="fr__status" id="frStatus">${isLive() ? 'Type with the magnets (or your keyboard). Only I can read these.' : 'DEMO MODE: notes stay in your browser until the backend is set up.'}</p>
-      <button class="pill rp-close" data-close><span data-roll>← BACK TO ROOM</span></button>
+      <p class="fr__status" id="frStatus" aria-live="polite"></p>
     </div>`, () => { removeEventListener('keydown', key); onClose && onClose(); });
-  const prev = p.el.querySelector('#frPrev'), n = p.el.querySelector('#frN'), status = p.el.querySelector('#frStatus'), from = p.el.querySelector('#frFrom');
+  const n = p.el.querySelector('#frN'), status = p.el.querySelector('#frStatus'), from = p.el.querySelector('#frFrom');
   function set(t) {
     text = t.slice(0, 80);
-    prev.innerHTML = [...text].map((c, k) => c === ' ' ? '<i class="sp"></i>' : `<span style="--m:${magnetColor(c, k)};--r:${((c.charCodeAt(0) * 13 + k * 7) % 14) - 7}deg">${esc(c)}</span>`).join('') || '<em>your note shows up here + on the freezer door</em>';
     n.textContent = `${text.length} / 80`;
     onType && onType(text);
   }
@@ -297,13 +297,14 @@ export function openEmail({ onClose }) {
 }
 
 /* ---------- rug tools (import a picture onto the e-rug) ---------- */
-export function openRugTools({ onImage, onReset, onClose }) {
+export function openRugTools({ onImage, onReset, onClose, title = 'WOVEN CARPET', what = 'CARPET',
+  text = "A tabby + twill weave with a thermochromic finish: hover to warm it up and change its colour. Weave your own picture into it and hovering shows the picture's inverse colours. Nothing is saved or uploaded." } = {}) {
   const p = panel('rp-rug', `
-    <div class="rugtools" role="dialog" aria-label="Carpet tools">
-      <span class="label">( WOVEN CARPET )</span>
-      <p>A tabby + twill weave with a thermochromic finish: hover to warm it up and change its colour. Weave your own picture into it and hovering shows the picture's inverse colours. Nothing is saved or uploaded.</p>
+    <div class="rugtools" role="dialog" aria-label="${esc(title)}">
+      <span class="label">( ${esc(title)} )</span>
+      <p>${esc(text)}</p>
       <label class="pill rug__file"><input type="file" accept="image/*" hidden><span data-roll>IMPORT A PICTURE</span></label>
-      <button class="pill" data-reset><span data-roll>RESET CARPET</span></button>
+      <button class="pill" data-reset><span data-roll>RESET ${esc(what)}</span></button>
       <button class="pill" data-close><span data-roll>DONE ✓</span></button>
     </div>`, onClose);
   p.el.querySelector('input').addEventListener('change', (e) => {

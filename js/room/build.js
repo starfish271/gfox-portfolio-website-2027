@@ -2,6 +2,7 @@
    Placeholder shapes are drawn for everything; set `model` in content.js to swap in a scan. */
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Cloth } from './cloth.js';
+import { loadStl } from './stl.js';
 import * as C from '../content.js';
 import { magnetColor } from './panels.js';
 
@@ -175,14 +176,17 @@ export function buildWorld({ THREE, room, T, hot }) {
      ===================================================== */
   const wood = texMat(T.woodTex(), { color: '#ffffff' });
   const woodDark = texMat(T.woodTex('#8a5a35', '#6e4527'), { color: '#ffffff' });
+  // table woods: light pine boards + the dark brown legs/rails (also the bed frame)
+  const pine = texMat(T.woodTex('#d8c690', '#c4ae74'), { color: '#ffffff' });
+  const stain = texMat(T.woodTex('#7a4326', '#663519'), { color: '#ffffff' });
 
   // bed
   let mattressBox, frameBox;
   const bed = slot('bed', (p) => {
-    box(p, 1.78, 0.26, 2.28, wood, 0, 0.19, 0);
+    box(p, 1.78, 0.26, 2.28, stain, 0, 0.19, 0);   // same dark brown as the downstairs tables
     [[-0.82, -1.06], [0.82, -1.06], [-0.82, 1.06], [0.82, 1.06]].forEach(([x, z]) => box(p, 0.1, 0.08, 0.1, woodDark, x, 0.04, z));
     box(p, 1.62, 0.3, 2.14, '#f6f3ee', 0, 0.47, 0.02);
-    box(p, 1.84, 1.05, 0.1, wood, 0, 0.62, -1.08);
+    box(p, 1.84, 1.05, 0.1, stain, 0, 0.62, -1.08);
     ball(p, 0.32, '#ffffff', -0.4, 0.69, -0.78, [1, 0.32, 0.58]);
     ball(p, 0.32, '#fde3d6', 0.4, 0.69, -0.78, [1, 0.32, 0.58]);
   });
@@ -304,18 +308,48 @@ export function buildWorld({ THREE, room, T, hot }) {
   });
 
   // wooden table (from the form project) + aspen tree sculpture on top
-  function tableShape(p, { w = 0.8, d = 0.6, h = 0.7, shelf = true, round = false } = {}) {
-    if (round) cyl(p, w / 2, w / 2, 0.05, wood, 0, h - 0.025, 0, 32);
-    else box(p, w, 0.06, d, wood, 0, h - 0.03, 0);
-    if (round) { cyl(p, 0.04, 0.05, h - 0.05, woodDark, 0, (h - 0.05) / 2, 0); cyl(p, w * 0.32, w * 0.36, 0.04, woodDark, 0, 0.02, 0, 24); }
-    else [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
-      const l = cyl(p, 0.028, 0.02, h - 0.06, woodDark, sx * (w / 2 - 0.07), (h - 0.06) / 2, sz * (d / 2 - 0.07), 10);
-      l.rotation.z = sx * 0.06; l.rotation.x = -sz * 0.06;
-    });
-    if (shelf && !round) box(p, w - 0.12, 0.035, d - 0.12, wood, 0, h * 0.32, 0);
+  /* the slatted wooden tables (STL models in assets/models). They load in the background and drop
+     into their spots; each is scaled so its top sits at the given height (the long side runs along x).
+     fit: { h } keeps the model's proportions · { w, d, h } stretches it to that size. */
+  const stlCache = {};
+  const _bs = new THREE.Vector3();
+  // light pine for the boards along the slats, dark stained wood for the legs + cross rails (like the SketchUp model)
+  // the finished bedside table: blue-gray boards + light pink boards
+  const slate = texMat(T.woodTex('#a3a7ae', '#9096a0'), { color: '#ffffff' });   // the bed sheet's grey
+  const rose = texMat(T.woodTex('#f6c1d3', '#eeb0c5'), { color: '#ffffff' });   // light pink
+  const LUMBER = 0.58 / 18;                                        // metres per model unit, taken from the TV console's height (0.58 m for 18 units)
+  // table heights at that scale (model heights 18 / 20 units), for whatever sits on top
+  const TOP = { side: 18 * LUMBER, tall: 20 * LUMBER };
+  W.tableTop = TOP;
+  function stlTable(p, file, fit = {}, mat = [pine, stain]) {
+    (stlCache[file] ||= loadStl(THREE, 'assets/models/' + file + '.stl')).then((g0) => {
+      const g = g0.clone();
+      g.rotateX(-Math.PI / 2);                                     // the files are Z-up
+      g.computeBoundingBox(); g.boundingBox.getSize(_bs);
+      if (_bs.z > _bs.x) { g.rotateY(Math.PI / 2); g.computeBoundingBox(); g.boundingBox.getSize(_bs); }
+      const b = g.boundingBox;
+      g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
+      // every table shares one lumber scale (metres per model unit) so the 2x2 boards match everywhere;
+      // n > 1 sets that many copies end to end (the TV console is two units side by side)
+      const k = LUMBER, n = fit.n || 1;
+      g.scale(fit.w ? fit.w / _bs.x : k, k, fit.d ? fit.d / _bs.z : k);   // the TV console is stretched to the TV's width
+      // wood grain without UVs in the file: project the texture from whichever side each face points
+      const P = g.attributes.position, N = g.attributes.normal, uv = new Float32Array(P.count * 2), U = 0.7;
+      for (let i = 0; i < P.count; i++) {
+        const ax = Math.abs(N.getX(i)), ay = Math.abs(N.getY(i)), az = Math.abs(N.getZ(i));
+        const [a, c] = ay >= ax && ay >= az ? [P.getX(i), P.getZ(i)] : ax >= az ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getY(i)];
+        uv[i * 2] = a / U; uv[i * 2 + 1] = c / U;
+      }
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      for (let c = 0; c < n; c++) {
+        const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true;
+        m.position.x = (c - (n - 1) / 2) * _bs.x * k; p.add(m);
+      }
+      for (let o = p; o; o = o.parent) delete o.userData.mats;   // hover glow re-collects its materials now the table is here
+    }).catch((e) => console.warn('table model', file, e));
   }
   const bedTable = slot('bedTable', (p, g) => {
-    tableShape(p, { w: 0.78, d: 0.62, h: 0.72 });
+    stlTable(p, 'side-table');   // same slatted table as the ones by the couch
     hot(g, {
       key: 'bedTable', tip: 'Wooden table · from my form project', cursor: 'open',
       click: () => A.card(g, 'form-table', ROOM_ORDER, 4.2),
@@ -329,14 +363,17 @@ export function buildWorld({ THREE, room, T, hot }) {
       const b = cyl(p, 0.012, 0.022, 0.42, texMat(bark), Math.sin(rz) * 0.18, y + 0.18, Math.sin(rx) * 0.15, 8);
       b.rotation.z = -rz; b.rotation.x = rx;
     });
-    const leaves = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 6), new THREE.MeshStandardMaterial({ roughness: 0.95 }), 160);
+    // leaves are little round mirrors: thin discs, fully metallic, catching the room's lights as they turn
+    const mirror = new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: 0.04 });
+    mirror.userData.mirror = true;   // index.js gives these a dark reflection map with a few bright lights to glint with
+    const leaves = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.004, 24), mirror, 160);
     const r = T.rng(12), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color();
-    const golds = ['#f2c94c', '#f7d774', '#e9a93b', '#f5b942', '#cfd96a'];
+    const tints = ['#ffffff', '#f4f6fa', '#eef1f6', '#fbf7f2'];
     for (let i = 0; i < 160; i++) {
-      const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * 0.36, y = 1.0 + (r() - 0.4) * 0.5;
+      const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * 0.36, y = 1.0 + (r() - 0.4) * 0.5, sc = 0.8 + r() * 0.4;
       e.set(r() * 3, r() * 3, r() * 3); q.setFromEuler(e);
-      m4.compose(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr), q, new THREE.Vector3(1, 0.35, 0.8));
-      leaves.setMatrixAt(i, m4); leaves.setColorAt(i, col.set(golds[i % golds.length]));
+      m4.compose(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr), q, new THREE.Vector3(sc, 1, sc));
+      leaves.setMatrixAt(i, m4); leaves.setColorAt(i, col.set(tints[i % tints.length]));
     }
     leaves.castShadow = true; p.add(leaves);
     hot(g, {
@@ -529,15 +566,13 @@ export function buildWorld({ THREE, room, T, hot }) {
       art.castShadow = false;
       hot(fg, {
         sub: 'gallery', key: 'frame-' + f.project, tip: `${p.title} · ${p.kind}`, cursor: 'look',
-        click: () => A.galleryFrame(f.project, C.GALLERY.map((x) => x.project)),
-        anim(h, t) { inner.rotation.z = Math.sin(t * 5 + i) * 0.035 * Math.max(h, galleryHot.h * 0.5); inner.position.z = 0.06 * h; inner.scale.setScalar(1 + 0.05 * h); },
+        // from the room: zooms into the wall · once you're at the wall: opens the project
+        click: () => A.galleryFrame(f.project, C.GALLERY.map((x) => x.project), gallery),
+        anim(h, t) { inner.rotation.z = Math.sin(t * 5 + i) * 0.035 * h; inner.position.z = 0.06 * h; inner.scale.setScalar(1 + 0.05 * h); },
       });
     });
   }
-  const galleryHot = hot(gallery, {
-    key: 'gallery', tip: 'Visual art + digital design gallery · click to look closer', cursor: 'look closer',
-    click: () => A.gallery(gallery),
-  });
+  // (the wall itself isn't clickable: only the pictures are)
 
   /* =====================================================
      LIVING ROOM (downstairs)
@@ -562,14 +597,11 @@ export function buildWorld({ THREE, room, T, hot }) {
       anim(h, t) { const s = Math.sin(t * 11) * h; p.scale.set(1 + 0.07 * s, 1 - 0.09 * s, 1 + 0.07 * s); p.position.y = Math.abs(Math.sin(t * 5.5)) * 0.1 * h; glow(p, h, '#ffd6e2', 0.15); },
     });
   });
-  slot('sideTableL', (p) => tableShape(p, { w: 0.5, d: 0.5, h: 0.55, shelf: false, round: true }));
-  slot('sideTableR', (p) => tableShape(p, { w: 0.46, d: 0.46, h: 0.52 }));
+  slot('sideTableL', (p) => stlTable(p, 'side-table'));
+  slot('sideTableR', (p) => stlTable(p, 'side-table'));
   // coffee table in front of the couch: low and wide, magazines stacked on the shelf, the zine on top
   slot('zineTable', (p) => {
-    tableShape(p, { w: 1.15, d: 0.6, h: 0.42 });
-    ['#F85D8E', '#7aa7ff', '#f2c94c', '#151515'].forEach((c, i) => {
-      box(p, 0.3, 0.018, 0.4, c, -0.28 + (i % 2) * 0.03, 0.155 + i * 0.019, 0.01 * i).rotation.y = (i - 1.5) * 0.12;
-    });
+    stlTable(p, 'coffee-table', { w: 40 * LUMBER * 1.3, d: 30 * LUMBER * 1.3 });   // 30% larger across, same height
   });
   // the zine, lying face down so its back cover shows (the zine section hands over to it on scroll).
   // The cover is unlit so it matches the page version exactly.
@@ -587,13 +619,14 @@ export function buildWorld({ THREE, room, T, hot }) {
     zineCoverMesh.updateWorldMatrix(true, false);
     const pos = new THREE.Vector3(0, 0.003, 0).applyMatrix4(zineCoverMesh.matrixWorld);
     const q = zineCoverMesh.getWorldQuaternion(new THREE.Quaternion());
-    return { pos, up: new THREE.Vector3(0, 0, -1).applyQuaternion(q).setY(0).normalize(), h: 0.42 };
+    return { pos, up: new THREE.Vector3(0, 0, -1).applyQuaternion(q).setY(0).normalize(), h: 0.336 };
   };
   const zine = slot('zine', (p, g) => {
     const page = std('#fffdf8');
-    box(p, 0.3, 0.014, 0.42, page, 0, 0.007, 0);
-    const hinge = new THREE.Group(); hinge.position.set(-0.15, 0.016, 0); p.add(hinge);
-    zineCoverMesh = box(hinge, 0.3, 0.006, 0.42, [page, page, zineCoverMat, page, page, page], 0.15, 0, 0);
+    // 20% smaller than the first version (0.3 × 0.42 m)
+    box(p, 0.24, 0.014, 0.336, page, 0, 0.007, 0);
+    const hinge = new THREE.Group(); hinge.position.set(-0.12, 0.016, 0); p.add(hinge);
+    zineCoverMesh = box(hinge, 0.24, 0.006, 0.336, [page, page, zineCoverMat, page, page, page], 0.12, 0, 0);
     zineCoverMesh.userData.noGlow = true;
     hot(g, {
       key: 'zine', tip: 'The zine · click to flip through it', cursor: 'read me',
@@ -619,11 +652,9 @@ export function buildWorld({ THREE, room, T, hot }) {
   let tvCh = 0, tvClock = 0, tvLight;
   // TV on a little stand, sitting on a low wooden console against the wall
   slot('tv', (p, g) => {
-    const D = 0.55, LEG = 0.08, CH = 0.5, top = LEG + CH;
-    box(p, 4.3, CH, D, wood, 0, LEG + CH / 2, D / 2);                              // console body
-    [-1.43, 1.43].forEach((x) => box(p, 0.02, CH - 0.08, 0.01, '#6e4a2c', x, LEG + CH / 2, D + 0.002));   // door seams
-    [-0.72, 0.72, -1.8, 1.8].forEach((x) => box(p, 0.16, 0.025, 0.01, '#3a2a1e', x, LEG + CH * 0.62, D + 0.004)); // handles
-    [[-2.05, 0.08], [2.05, 0.08], [-2.05, D - 0.08], [2.05, D - 0.08]].forEach(([x, z]) => box(p, 0.06, LEG, 0.06, '#3a2a1e', x, LEG / 2, z));
+    const D = 0.55, top = TOP.side;
+    // the long two-bay slatted table, stretched a little lengthways so the wide TV sits on it
+    { const tg = new THREE.Group(); tg.position.set(0, 0, D / 2); p.add(tg); stlTable(tg, 'tv-table', { w: 2.6, d: D }); }
     const metal = std('#4a4950');                                                   // same dark grey as the frame
     box(p, 0.75, 0.03, 0.3, metal, 0, top + 0.015, D / 2);                         // stand foot
     box(p, 0.14, 0.26, 0.06, metal, 0, top + 0.15, D / 2 - 0.04);                 // stand neck
@@ -749,23 +780,78 @@ export function buildWorld({ THREE, room, T, hot }) {
     });
   });
 
-  // the big "want to connect?" e-rug
+  // the big floor rug: drag it around, or click to put your own photo on it
   const fr = C.OBJECTS.floorRug.pos;
   const frTex = new THREE.CanvasTexture(T.connectRug(C.WALL_TEXT.rug)); frTex.colorSpace = THREE.SRGBColorSpace; frTex.anisotropy = 8;
   const floorRug = new Cloth({
-    width: 3.0, height: 3.75, segX: 18, segY: 23, layout: 'floor', bend: 0.55, friction: 0.65,
+    width: 3.0, height: 3.75 * (1280 + T.RUG_FRINGE * 2) / 1280, segX: 18, segY: 25, layout: 'floor', bend: 0.55, friction: 0.65,   // the extra length is the fringe
     origin: new THREE.Vector3(fr[0], fr[1] + 0.01, fr[2]), rotY: deg((C.OBJECTS.floorRug.rot || [0, 0, 0])[1]),
-    material: new THREE.MeshStandardMaterial({ map: frTex, side: THREE.DoubleSide, roughness: 1 }),
+    material: new THREE.MeshStandardMaterial({ map: frTex, side: THREE.DoubleSide, roughness: 1, alphaTest: 0.5 }),
     planes: [
       { n: new THREE.Vector3(0, 1, 0), d: 0 }, { n: new THREE.Vector3(1, 0, 0), d: -4.96 }, { n: new THREE.Vector3(-1, 0, 0), d: -4.96 },
       { n: new THREE.Vector3(0, 0, 1), d: -0.35 }, { n: new THREE.Vector3(0, 0, -1), d: -4.96 },
     ],
   });
   room.add(floorRug.mesh);
+  const setFloorRugImage = (img) => {
+    const src = T.connectRug(C.WALL_TEXT.rug, undefined, undefined, img || null);
+    const cx = frTex.image.getContext('2d'); cx.clearRect(0, 0, src.width, src.height); cx.drawImage(src, 0, 0); frTex.needsUpdate = true;
+  };
   hot(floorRug.mesh, {
-    key: 'floorRug', tip: 'Want to connect? · drag the rug, or click to leave me a note', cursor: 'connect',
-    cloth: floorRug, lift: 0.5, click: () => A.connect(),
+    key: 'floorRug', tip: 'Make it yours · drag the rug around, or click to put your own photo on it', cursor: 'add photo',
+    cloth: floorRug, lift: 0.5,
+    click: () => A.rugTools(floorRug.mesh, floorRug, setFloorRugImage, { title: 'YOUR RUG', what: 'RUG',
+      text: 'Put your own photo on the rug, then drag it around the room. Your photo stays on your device: nothing is saved or uploaded.' }),
   });
+
+  /* ---------- the "connect" lamp: unplugged until you hover, then it plugs itself in and lights up ---------- */
+  {
+    const tbl = room.getObjectByName('sideTableR');
+    const lamp = new THREE.Group(); tbl.userData.pivot.add(lamp); lamp.position.set(0.03, TOP.side, -0.06);
+    const brass = std('#b08a4a');
+    cyl(lamp, 0.085, 0.095, 0.03, brass, 0, 0.015, 0, 24);                 // base
+    cyl(lamp, 0.012, 0.012, 0.34, brass, 0, 0.2, 0, 8);                    // stem
+    const bulbM = new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#ffcf80', emissiveIntensity: 0 });
+    const bulb = mesh(new THREE.SphereGeometry(0.04, 16, 12), bulbM, 0, 0.39, 0, lamp); bulb.userData.noGlow = true;
+    const shadeM = new THREE.MeshStandardMaterial({ color: '#f1e3c8', emissive: '#ffbf66', emissiveIntensity: 0, side: THREE.DoubleSide, roughness: 0.9 });
+    const shade = mesh(new THREE.CylinderGeometry(0.1, 0.165, 0.2, 28, 1, true), shadeM, 0, 0.42, 0, lamp); shade.userData.noGlow = true;
+    const glow = new THREE.PointLight('#ffc477', 0, 4.5, 1.6); glow.position.set(0, 0.4, 0); lamp.add(glow);
+    // wall socket low on the stair wall behind the table
+    tbl.updateWorldMatrix(true, true);
+    const WALLZ = SZ + SD / 2 + 0.006, base = lamp.localToWorld(new THREE.Vector3(0, 0.01, -0.07));
+    const socket = new THREE.Vector3(base.x + 0.28, 0.24, WALLZ);
+    box(room, 0.11, 0.15, 0.012, '#f4f1ea', socket.x, socket.y, WALLZ + 0.006);
+    [-0.02, 0.02].forEach((dx) => box(room, 0.008, 0.022, 0.004, '#555', socket.x + dx, socket.y, WALLZ + 0.014));
+    // the plug + cord: lying on the floor when off, pushed into the socket when on
+    const plug = new THREE.Group(); room.add(plug);
+    box(plug, 0.05, 0.034, 0.07, '#efeae0', 0, 0, 0);
+    [-0.012, 0.012].forEach((dx) => box(plug, 0.005, 0.01, 0.03, '#c9c3b5', dx, 0, -0.05));
+    const plugOff = new THREE.Vector3(base.x + 0.45, 0.018, WALLZ + 0.32), plugOn = new THREE.Vector3(socket.x, socket.y, WALLZ + 0.07);
+    const cordM = std('#232227');
+    let cord = null, lastH = -1;
+    const P0 = new THREE.Vector3(), P1 = new THREE.Vector3();
+    function layCord(h) {
+      plug.position.lerpVectors(plugOff, plugOn, h); plug.position.y += Math.sin(h * Math.PI) * 0.12;
+      plug.rotation.set(-Math.PI / 2 * (1 - h), 0, 0);            // lying flat → pointing at the wall
+      const tail = plug.localToWorld(P0.set(0, 0, 0.035));
+      const pts = [base.clone(), base.clone().add(new THREE.Vector3(0, 0, -0.06)), new THREE.Vector3(base.x, 0.02, WALLZ + 0.05)];
+      pts.push(P1.set((base.x + tail.x) / 2, 0.015, WALLZ + 0.05 + (1 - h) * 0.22).clone(), tail.clone());
+      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.007, 6);
+      if (cord) { cord.geometry.dispose(); cord.geometry = geo; } else { cord = new THREE.Mesh(geo, cordM); room.add(cord); }
+    }
+    layCord(0);
+    hot(lamp, {
+      key: 'lamp', tip: 'Want to connect? · click to leave me a note on the fridge', cursor: 'connect', cursorSide: 'left',   // keeps the plug + socket in view
+      click: () => A.connect(),
+      anim(h, t) {
+        plug.updateMatrixWorld();
+        const hh = Math.round(h * 100) / 100; if (hh !== lastH) { lastH = hh; layCord(Math.min(1, h * 1.6)); }
+        const on = Math.max(0, Math.min(1, (h - 0.55) / 0.3));       // lights up once the plug is in
+        bulbM.emissiveIntensity = on * 3; shadeM.emissiveIntensity = on * (1.1 + Math.sin(t * 11) * 0.04);
+        glow.intensity = on * 4.5;
+      },
+    });
+  }
 
   /* ---------- per-frame ---------- */
   const cloths = [sheet, tapestry, floorRug];
@@ -801,7 +887,7 @@ export function buildWorld({ THREE, room, T, hot }) {
     updateFloorHeat(dt);
     // the picture frame under the pointer glows (from the room view or the zoomed-in gallery)
     let lit = null;
-    if (hovered && (hovered === galleryHot || hovered.sub === 'gallery')) {
+    if (hovered && hovered.sub === 'gallery') {
       ray.setFromCamera(ndc, camera);
       const hh = ray.intersectObject(W.galleryFrames, true)[0];
       if (hh) lit = frameList.find((f) => { let o = hh.object; while (o) { if (o === f.fg) return true; o = o.parent; } return false; });

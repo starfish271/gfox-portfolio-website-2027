@@ -109,7 +109,7 @@ export function initZine({ onOpen, onFind }) {
     // fade-out screen: 0 → 1 once the book is done
     const f = clamp((-r.top - total) / innerHeight, 0, 1);
     section.style.setProperty('--zf', f.toFixed(3));
-    section.classList.toggle('is-gone', f > 0.9);
+    section.classList.toggle('is-gone', f > 0.55);   // let the room under it take the mouse as soon as it shows through
     const raw = clamp(-r.top / total, 0, 1) * n;
     const k = Math.floor(raw), fr = raw - k;
     // hold each spread for a moment, then turn the page

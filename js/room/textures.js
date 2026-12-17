@@ -175,23 +175,53 @@ export function persianRug(w = 1024, h = 720) {
   x.restore();
   return c;
 }
-export function connectRug(lines, w = 1024, h = 1280) {
-  const c = makeCanvas(w, h), x = c.getContext('2d'), r = rng(9);
-  x.fillStyle = '#f3ece0'; x.fillRect(0, 0, w, h);
-  for (let i = 0; i < 3000; i++) { x.fillStyle = `rgba(80,60,40,${r() * 0.07})`; x.fillRect(r() * w, r() * h, 2, 6 + r() * 10); }
-  x.strokeStyle = INK; x.lineWidth = 14; x.strokeRect(40, 40, w - 80, h - 80);
-  x.lineWidth = 4; x.strokeRect(70, 70, w - 140, h - 140);
-  // tufted checker strip
-  for (let i = 0; i < 12; i++) { x.fillStyle = i % 2 ? ACCENT : INK; x.fillRect(70 + (i * (w - 140)) / 12, h - 190, (w - 140) / 12, 50); }
-  // arrow pointing to the kitchen (towards the back of the room = top of texture)
-  x.fillStyle = INK;
-  x.beginPath(); x.moveTo(w / 2, 150); x.lineTo(w / 2 + 110, 300); x.lineTo(w / 2 + 40, 300); x.lineTo(w / 2 + 40, 420);
-  x.lineTo(w / 2 - 40, 420); x.lineTo(w / 2 - 40, 300); x.lineTo(w / 2 - 110, 300); x.closePath(); x.fill();
+// the floor rug: a woven body with a black/pink stripe at each end, and loose warp ends (fringe)
+// past both short edges. The fringe area is transparent between the strands.
+export const RUG_FRINGE = 64;                     // px of fringe at each end (rug body is 1280 tall)
+export function connectRug(lines, w = 1024, h = 1280 + RUG_FRINGE * 2, photo = null) {
+  const c = makeCanvas(w, h), x = c.getContext('2d'), r = rng(9), F = RUG_FRINGE, bh = h - F * 2;
+  x.clearRect(0, 0, w, h);
+  // warp ends: pairs of cream threads, knotted at the rug edge, a little uneven at the tips
+  const fringe = (y0, dir) => {
+    x.lineCap = 'round';
+    for (let k = 0, X = 22; X < w - 18; X += 15, k++) {
+      const len = F * (0.78 + r() * 0.2), sway = (r() - 0.5) * 6;
+      x.strokeStyle = k % 2 ? '#e9dfcc' : '#f3ece0'; x.lineWidth = 4.5;
+      [-2.5, 2.5].forEach((o) => { x.beginPath(); x.moveTo(X + o, y0); x.quadraticCurveTo(X + o + sway * 0.5, y0 + dir * len * 0.5, X + o + sway, y0 + dir * len); x.stroke(); });
+      if (k % 2 === 0) { x.fillStyle = '#ddd2bd'; x.beginPath(); x.arc(X + 7, y0 + dir * 9, 6, 0, Math.PI * 2); x.fill(); }
+    }
+  };
+  fringe(F, -1); fringe(h - F, 1);
+  x.save(); x.translate(0, F);
+  x.fillStyle = '#f3ece0'; x.fillRect(0, 0, w, bh);
+  for (let i = 0; i < 3000; i++) { x.fillStyle = `rgba(80,60,40,${r() * 0.07})`; x.fillRect(r() * w, r() * bh, 2, 6 + r() * 10); }
+  // your own photo, woven in edge to edge inside the border
+  if (photo) {
+    const iw = w - 140, ih = bh - 140, s = Math.max(iw / photo.width, ih / photo.height);
+    x.save(); x.beginPath(); x.rect(70, 70, iw, ih); x.clip();
+    x.drawImage(photo, 70 + (iw - photo.width * s) / 2, 70 + (ih - photo.height * s) / 2, photo.width * s, photo.height * s);
+    x.globalAlpha = 0.16; for (let yy = 70; yy < bh - 70; yy += 6) { x.fillStyle = yy % 12 ? '#000' : '#fff'; x.fillRect(70, yy, iw, 2); }
+    x.restore();
+  }
+  x.strokeStyle = INK; x.lineWidth = 14; x.strokeRect(40, 40, w - 80, bh - 80);
+  x.lineWidth = 4; x.strokeRect(70, 70, w - 140, bh - 140);
+  if (photo) { x.restore(); return c; }
+  // tufted checker stripe at both ends
+  const SY = 140, SH = 50;
+  [SY, bh - SY - SH].forEach((y) => { for (let i = 0; i < 12; i++) { x.fillStyle = i % 2 ? ACCENT : INK; x.fillRect(70 + (i * (w - 140)) / 12, y, (w - 140) / 12, SH); } });
+  // the words (with a little picture icon), centred between the stripes
+  const top = SY + SH, bottom = bh - SY - SH, blockH = 200 + 60 + 125 + 180 + 110 + 15;
+  const T0 = top + (bottom - top - blockH) / 2;
+  x.strokeStyle = INK; x.lineWidth = 16; x.lineJoin = 'round';
+  x.strokeRect(w / 2 - 130, T0, 260, 200);
+  x.fillStyle = ACCENT; x.beginPath(); x.arc(w / 2 + 60, T0 + 55, 26, 0, Math.PI * 2); x.fill();
+  x.fillStyle = INK; x.beginPath(); x.moveTo(w / 2 - 122, T0 + 192); x.lineTo(w / 2 - 40, T0 + 95); x.lineTo(w / 2 + 20, T0 + 160); x.lineTo(w / 2 + 60, T0 + 125); x.lineTo(w / 2 + 122, T0 + 192); x.closePath(); x.fill();
   x.font = `700 170px ${FONT.sans}`; x.textBaseline = 'alphabetic';
-  lines.forEach((l, i) => { const tw = measureTracked(x, l, -10); tracked(x, l, (w - tw) / 2, 640 + i * 180, -10); });
+  lines.forEach((l, i) => { const tw = measureTracked(x, l, -10); tracked(x, l, (w - tw) / 2, T0 + 385 + i * 180, -10); });
   x.font = `italic 400 64px ${FONT.serif}`;
-  const sub = 'drag me · or click to leave a note';
-  x.fillText(sub, (w - x.measureText(sub).width) / 2, h - 250);
+  const sub = 'drag me · or click to add your photo';
+  x.fillText(sub, (w - x.measureText(sub).width) / 2, T0 + 675);
+  x.restore();
   return c;
 }
 export function fringeTex() {
