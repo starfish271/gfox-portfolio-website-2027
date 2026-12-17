@@ -634,35 +634,24 @@ export function buildWorld({ THREE, room, T, hot }) {
   /* =====================================================
      LIVING ROOM (downstairs)
      ===================================================== */
-  // thermochromic couch: light pink leather that turns grey where the pointer passes, then fades back.
-  // a short trail of warm spots (world positions) is fed to the material's shader
-  const COUCH_N = 12, couchHot = { p: Array.from({ length: COUCH_N }, () => new THREE.Vector3(0, -99, 0)), a: new Array(COUCH_N).fill(0), i: 0, last: new THREE.Vector3(0, -99, 0) };
-  const couchU = { hotP: { value: couchHot.p }, hotA: { value: couchHot.a }, hotCol: { value: new THREE.Color('#8c8f96') } };
-  const thermo = (m) => {
-    m.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, couchU);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;')
-        .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vWP; uniform vec3 hotP[${COUCH_N}]; uniform float hotA[${COUCH_N}]; uniform vec3 hotCol;`)
-        .replace('#include <map_fragment>', `#include <map_fragment>
-{ float ht = 0.0; for (int i = 0; i < ${COUCH_N}; i++) ht += hotA[i] * smoothstep(0.42, 0.16, distance(vWP, hotP[i]));
-  diffuseColor.rgb = mix(diffuseColor.rgb, hotCol, clamp(ht, 0.0, 1.0)); }`);
-    };
-    m.customProgramCacheKey = () => 'couch-thermo';
-    return m;
+  // couch: upholstered in the same tan-and-white shag as the cowhide rug (pink speckles included).
+  // one metre of fur tiles across every face, so the pattern keeps its real size on the big and small pieces
+  const couchFur = (() => {
+    const t = new THREE.CanvasTexture(T.furHide(300, 300, 300, 6, 0, { shag: true, full: true }).base);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 });
+  })();
+  const furBox = (p, w, h, d, x, y, z) => {
+    const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv;
+    const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];          // faces: ±x, ±y, ±z
+    for (let i = 0; i < uv.count; i++) { const [a, b] = dims[Math.floor(i / 4)]; uv.setXY(i, uv.getX(i) * a + x * 0.37, uv.getY(i) * b + y * 0.53); }
+    return mesh(g, couchFur, x, y, z, p);
   };
-  const couchWarm = (pt) => {
-    if (pt.distanceTo(couchHot.last) < 0.06) { couchHot.a[(couchHot.i + COUCH_N - 1) % COUCH_N] = 1; return; }
-    couchHot.last.copy(pt); couchHot.p[couchHot.i].copy(pt); couchHot.a[couchHot.i] = 1; couchHot.i = (couchHot.i + 1) % COUCH_N;
-  };
-  const couchCool = (dt) => { for (let i = 0; i < COUCH_N; i++) couchHot.a[i] = Math.max(0, couchHot.a[i] - dt * 0.4); };
   slot('couch', (p) => {
-    const fabric = thermo(leather('#f6c1d3')), cushion = thermo(leather('#f9cbda'));   // light pink leather, warms to grey
-    box(p, 1.8, 0.34, 0.85, fabric, 0, 0.25, 0);
-    [-0.43, 0.43].forEach((x) => box(p, 0.85, 0.16, 0.7, cushion, x, 0.5, 0.06));
-    box(p, 1.8, 0.56, 0.22, fabric, 0, 0.62, -0.32);
-    [-0.92, 0.92].forEach((x) => box(p, 0.18, 0.56, 0.85, fabric, x, 0.36, 0));
+    furBox(p, 1.8, 0.34, 0.85, 0, 0.25, 0);
+    [-0.43, 0.43].forEach((x) => furBox(p, 0.85, 0.16, 0.7, x, 0.5, 0.06));
+    furBox(p, 1.8, 0.56, 0.22, 0, 0.62, -0.32);
+    [-0.92, 0.92].forEach((x) => furBox(p, 0.18, 0.56, 0.85, x, 0.36, 0));
     [[-0.8, -0.35], [0.8, -0.35], [-0.8, 0.35], [0.8, 0.35]].forEach(([x, z]) => cyl(p, 0.03, 0.02, 0.08, woodDark, x, 0.04, z, 8));
     ball(p, 0.17, '#e8578a', -0.62, 0.68, -0.12, [1, 1, 0.45]).rotation.z = 0.3; // throw pillow (hot pink, so it shows on the light couch)
   });
@@ -957,7 +946,6 @@ varying vec3 vWP; uniform vec3 hotP[${COUCH_N}]; uniform float hotA[${COUCH_N}];
 
   /* ---------- per-frame ---------- */
   const cloths = [sheet, tapestry, floorRug];
-  const couchMeshes = new Set(); W.slots.couch.traverse((o) => { if (o.isMesh && o.material.customProgramCacheKey) couchMeshes.add(o); });
   const hitList = [];
   let tvAcc = 0;
   W.setPractical = (k) => { W.practical = k; };
@@ -980,7 +968,6 @@ varying vec3 vWP; uniform vec3 hotP[${COUCH_N}]; uniform float hotA[${COUCH_N}];
       if (hitList[0] && hitList[0].uv) carpetHeatAt(hitList[0].uv);
     }
     updateCarpetHeat(dt);
-    couchCool(dt);
     // the floor isn't clickable, so warm it when the pointer is over it and nothing else
     if (cell && cell.hold && (!inside || hovered)) cell.hold = null;        // pointer left the floor
     if (inside && !hovered && (ndc.x !== lastFx || ndc.y !== lastFy)) {
@@ -988,10 +975,7 @@ varying vec3 vWP; uniform vec3 hotP[${COUCH_N}]; uniform float hotA[${COUCH_N}];
       ray.setFromCamera(ndc, camera);
       const h = ray.intersectObject(room, true).find((i) => i.object.visible && !i.object.userData.noPick);
       if (h && h.object === floorTop && h.uv) floorHeatAt(h.uv);
-      else {
-        if (cell) cell.hold = null;
-        if (h && couchMeshes.has(h.object)) couchWarm(h.point);
-      }
+      else if (cell) cell.hold = null;
     }
     updateFloorHeat(dt);
     // the picture frame under the pointer glows (from the room view or the zoomed-in gallery)

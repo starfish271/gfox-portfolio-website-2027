@@ -586,12 +586,20 @@ export function furHide(w, h, pxPerM, N = 6, layers = 4, opts = {}) {
     const t = sm(0.4, 0.55, n), deep = sm(0.6, 0.74, n);
     return WHITE.map((c, k) => { const v = c + (TAN[k] - c) * t; return v + (CARAMEL[k] - v) * deep; });
   };
-  const col = shag ? shagCol : (px, py) => { const d = sm(-0.08, 0.3, field(px / pxPerM, py / pxPerM)); return WH.map((c, k) => c + (BK[k] - c) * d); };
+  // light pink speckles: small tufts scattered over the hide (on top of the tan/white, which stays as it is)
+  const PINK = [[249, 196, 214], [244, 178, 202]], SP = 0.035;          // tuft size ~3 cm
+  const speckled = (px, py) => {
+    const X = px / pxPerM / SP, Y = py / pxPerM / SP, ci = Math.floor(X), cj = Math.floor(Y), hv = hsh(ci + 31.7, cj - 12.3);
+    if (hv > 0.07) return shagCol(px, py);
+    const cx = ci + 0.5 + (hsh(ci, cj + 5) - 0.5) * 0.4, cy = cj + 0.5 + (hsh(ci + 9, cj) - 0.5) * 0.4;
+    return Math.hypot(X - cx, Y - cy) < 0.42 ? PINK[hv < 0.035 ? 0 : 1] : shagCol(px, py);
+  };
+  const col = shag ? speckled : (px, py) => { const d = sm(-0.08, 0.3, field(px / pxPerM, py / pxPerM)); return WH.map((c, k) => c + (BK[k] - c) * d); };
   const dir = shag ? () => { const a = r() * Math.PI * 2; return [Math.cos(a), Math.sin(a)]; } : (px, py) => { const ax = (px - w / 2) / (w / 2), sx = Math.sign(ax) || 1;   // combed out from the spine, back toward the tail
     const dx = sx * Math.min(1, Math.abs(ax) * 4), dy = 0.55 + 0.3 * (py / h), l = Math.hypot(dx, dy); return [dx / l, dy / l]; };
   // outline mask, with hairs sticking out past the edge
   const mask = makeCanvas(w, h), mx = mask.getContext('2d');
-  mx.fillStyle = '#000'; hidePath(mx, w, h); mx.fill();
+  mx.fillStyle = '#000'; if (opts.full) mx.fillRect(0, 0, w, h); else { hidePath(mx, w, h); mx.fill(); }   // full: no hide outline (upholstery)
   const md = mx.getImageData(0, 0, w, h).data, inside = (x, y) => x >= 0 && y >= 0 && x < w && y < h && md[((y | 0) * w + (x | 0)) * 4 + 3] > 0;
   const hl = pxPerM * (shag ? 0.04 : 0.018);                         // hair length: 4 cm shag, 1.8 cm hide                                          // hair length ~1.8 cm
   mx.strokeStyle = '#000'; mx.lineCap = 'round';
